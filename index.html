@@ -188,10 +188,22 @@ body.arrastando{cursor:grabbing}
 .next{font-size:12px;font-weight:600;color:var(--ink);background:var(--accent-soft);border-radius:999px;padding:1px 9px;flex:none;align-self:center}
 .reset{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 
+/* Assuntos recorrentes */
+.rec .subj-head{cursor:default}
+.recl{list-style:none;margin:0;padding:0 16px 12px 22px;display:flex;flex-direction:column}
+.recl li{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.recl .rn{font-family:var(--display);font-weight:600;font-size:18px;color:var(--muted);min-width:16px;font-variant-numeric:tabular-nums}
+.recl .rt{flex:1;min-width:0}
+.recl .rt .bar{display:block;margin-top:6px}
+.recl .rp{display:flex;flex-direction:column;align-items:flex-end;flex:none;font-variant-numeric:tabular-nums}
+.recl .rp b{font-family:var(--display);font-size:20px;font-weight:600;line-height:1}
+.recl .rp small{font-size:12px;color:var(--muted)}
+.recl .rone{color:var(--muted);font-size:14px}
+
 /* Abas */
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line)}
 .tabs div{max-width:540px;margin:0 auto;display:flex}
-.tab{flex:1;background:transparent;border:0;border-top:3px solid transparent;padding:12px 4px 14px;font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tab{flex:1;background:transparent;border:0;border-top:3px solid transparent;padding:12px 2px 14px;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
 .tab[aria-current="page"]{color:var(--ink);border-top-color:var(--accent)}
 /* --g: cor da listra; --gt: versão legível para texto e barras; --ge: contorno do marcador; --gl: fio ao lado da listra */
 [data-g="jur"]{--g:var(--esp);--gt:var(--esp);--ge:var(--esp);--gl:var(--esp)}
@@ -329,8 +341,11 @@ function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){
 
 var state = normalizar(lsGet(KEY));
 var timer = lsGet(TKEY) || {run:false, base:0, t0:0};
+/* Assuntos recorrentes: 5 provas de Agente/Investigador de Polícia Civil do Cebraspe (PC-PE 2024, PC-PB 2022, PC-RO 2022, PC-AL 2021, PC-SE 2021), 460 questões. */
+var RECORR = [{"id": "pt", "g": "bas", "nome": "Língua Portuguesa", "q": 65, "pv": 5, "c": [["Interpretação de texto", 15], ["Reescrita e substituição", 13], ["Coesão (conectores e referência)", 6], ["Redação oficial", 6], ["Sintaxe", 6], ["Pontuação", 5]]}, {"id": "pp", "g": "jur", "nome": "Processo Penal", "q": 45, "pv": 5, "c": [["Inquérito policial", 22], ["Prisões e medidas cautelares", 14], ["Provas", 4], ["Princípios e normas gerais", 2], ["Ação penal", 1], ["Juizados Especiais Criminais", 1]]}, {"id": "inf", "g": "bas", "nome": "Informática", "q": 44, "pv": 5, "c": [["Office (Word, Excel, PowerPoint)", 10], ["Segurança da informação", 9], ["Redes e internet", 8], ["Computação em nuvem", 5], ["Windows", 4], ["IA e ciência de dados", 2]]}, {"id": "dp", "g": "jur", "nome": "Direito Penal", "q": 39, "pv": 5, "c": [["Crimes contra a pessoa", 10], ["Crimes contra a Administração Pública", 9], ["Crimes contra o patrimônio", 6], ["Teoria do crime (dolo, erro, excludentes, concurso)", 6], ["Aplicação da lei penal", 2], ["Crimes contra a dignidade sexual", 2]]}, {"id": "ct", "g": "bas", "nome": "Contabilidade", "q": 38, "pv": 4, "c": [["Operações (depreciação, provisões)", 6], ["Conceitos e patrimônio", 5], ["Atos e fatos administrativos", 4], ["Balancete", 4], ["Balanço patrimonial", 4], ["DRE", 4]]}, {"id": "dc", "g": "jur", "nome": "Direito Constitucional", "q": 37, "pv": 5, "c": [["Direitos e garantias fundamentais", 12], ["Segurança pública (art. 144)", 9], ["Direitos sociais", 4], ["Ordem social", 4], ["Organização do Estado e princípios fundamentais", 4], ["Direitos políticos", 2]]}, {"id": "adm", "g": "jur", "nome": "Direito Administrativo", "q": 29, "pv": 5, "c": [["Poderes administrativos", 7], ["Responsabilidade civil do Estado", 7], ["Licitações", 4], ["Organização administrativa", 4], ["Agentes públicos", 2], ["Atos administrativos", 2]]}, {"id": "lpc", "g": "jur", "nome": "Legislação estadual (PC-TO)", "q": 27, "pv": 5, "c": [["Legislação estadual", 27]]}, {"id": "es", "g": "bas", "nome": "Estatística", "q": 23, "pv": 4, "c": [["Probabilidade e distribuições", 7], ["Inferência", 6], ["Amostragem", 5], ["Estatística descritiva", 4], ["Correlação e regressão", 1]]}, {"id": "lpe", "g": "jur", "nome": "Legislação Penal Especial", "q": 23, "pv": 3, "c": [["Abuso de autoridade", 5], ["Lei de Drogas", 4], ["Lavagem de dinheiro", 3], ["ECA", 2], ["Organizações criminosas", 2], ["Crimes contra a ordem tributária", 1]]}, {"id": "rl", "g": "bas", "nome": "Raciocínio Lógico", "q": 19, "pv": 4, "c": [["Problemas aritméticos e sequências", 9], ["Lógica proposicional", 6], ["Contagem e probabilidade", 2], ["Argumentação", 1], ["Conjuntos", 1]]}, {"id": "dh", "g": "jur", "nome": "Direitos Humanos", "q": 19, "pv": 4, "c": [["Convenção Americana (Pacto de San José)", 7], ["Direitos humanos na CF", 5], ["Teoria geral e evolução histórica", 5], ["Política Nacional de Direitos Humanos", 1], ["Sistema ONU e tratados internacionais", 1]]}, {"id": "cr", "g": "bas", "nome": "Conhecimentos Regionais", "q": 18, "pv": 2, "c": [["História e geografia do estado", 18]]}];
+var RECORR_TOTAL = 460;
 var ui = {tab: lsGet(UKEY) || 'hoje', concluindo:false, q:'', a:'', erro:'', undo:null, sel:-1, aberta:null, zerar:false};
-if(['hoje','ciclo','materias'].indexOf(ui.tab)<0) ui.tab='hoje';
+if(['hoje','ciclo','materias','assuntos'].indexOf(ui.tab)<0) ui.tab='hoje';
 
 function commit(){ state.ts = Date.now(); lsSet(KEY, state); render(); enviar(); }
 
@@ -513,11 +528,27 @@ function telaMaterias(){
   return h;
 }
 
+function telaAssuntos(){
+  var h='<section class="card"><h2>Assuntos recorrentes</h2><p class="note">Os conteúdos que mais caíram em 5 provas de Agente/Investigador de Polícia Civil do Cebraspe: PC-PE 2024, PC-PB 2022, PC-RO 2022, PC-AL 2021 e PC-SE 2021 ('+RECORR_TOTAL+' questões). A porcentagem é a fatia do conteúdo dentro da matéria.</p></section>';
+  RECORR.forEach(function(m){
+    var max=m.c.length?m.c[0][1]:1;
+    h+='<section class="card subj rec" data-g="'+m.g+'"><div class="subj-head"><span class="what"><b>'+esc(m.nome)+'</b><span>'+m.q+' questões · '+(m.q/RECORR_TOTAL*100).toFixed(1).replace('.',',')+'% das provas · caiu em '+m.pv+' de 5</span></span></div><ol class="recl">';
+    m.c.forEach(function(c,i){
+      var pc=Math.round(c[1]/m.q*100);
+      h+='<li><span class="rn">'+(i+1)+'</span><span class="rt">'+esc(c[0])+'<span class="bar"><i style="width:'+(c[1]/max*100)+'%"></i></span></span><span class="rp"><b>'+pc+'%</b><small>'+c[1]+' de '+m.q+'</small></span></li>';
+    });
+    if(m.c.length===1) h+='<li class="rone">Todas as questões da matéria são deste assunto.</li>';
+    h+='</ol></section>';
+  });
+  h+='<p class="reset">Ficaram de fora Ética, Medicina Legal e Administração Geral, que não estão no seu ciclo.</p>';
+  return h;
+}
+
 function render(){
   var app=document.getElementById('app');
-  app.innerHTML = '<div style="display:flex;flex-direction:column;gap:14px">' + (ui.tab==='ciclo' ? telaCiclo() : ui.tab==='materias' ? telaMaterias() : telaHoje()) + '</div>';
+  app.innerHTML = '<div style="display:flex;flex-direction:column;gap:14px">' + (ui.tab==='ciclo' ? telaCiclo() : ui.tab==='materias' ? telaMaterias() : ui.tab==='assuntos' ? telaAssuntos() : telaHoje()) + '</div>';
   var t='';
-  [['hoje','Hoje'],['ciclo','Ciclo'],['materias','Matérias']].forEach(function(x){
+  [['hoje','Hoje'],['ciclo','Ciclo'],['materias','Matérias'],['assuntos','Assuntos']].forEach(function(x){
     t+='<button class="tab" data-act="tab" data-t="'+x[0]+'"'+(ui.tab===x[0]?' aria-current="page"':'')+'>'+x[1]+'</button>';
   });
   document.getElementById('tabs').innerHTML=t;
