@@ -169,8 +169,19 @@ h2{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.08e
 .count{font-family:var(--display);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
 .bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:var(--gt)}
-.items{list-style:none;margin:0;padding:4px 16px 12px 22px;display:flex;flex-direction:column}
-.items label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.items{list-style:none;margin:0;padding:4px 10px 12px 22px;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.items li{display:flex;align-items:stretch;border-top:1px solid var(--line);background:var(--surface);position:relative}
+.items li label{flex:1;border-top:0 !important}
+.items li.dragging{z-index:5;border-radius:8px;border-top-color:transparent;box-shadow:0 8px 22px rgba(0,0,0,.22),0 0 0 2px var(--accent);transition:none}
+.items li.dragging + li{border-top-color:transparent}
+body.arrastando{cursor:grabbing}
+.grip{flex:none;width:40px;display:grid;place-items:center;background:transparent;border:0;color:var(--muted);touch-action:none;cursor:grab;padding:0}
+.grip svg{fill:currentColor}
+.grip:active{color:var(--ink)}
+.hint{margin:0;padding:0 16px 6px 22px;font-size:13.5px;color:var(--muted)}
+.reorder{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 10px 12px 22px;font-size:13.5px;color:var(--muted)}
+.reorder .btn{min-height:34px;padding:4px 6px;font-size:14px}
+.items label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer}
 .items input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ok)}
 .items .t{flex:1}
 .items .ck .t{color:var(--muted);text-decoration:line-through}
@@ -285,7 +296,7 @@ SUBJ.forEach(function(s){ S[s.id]=s; s.itens.forEach(function(it){ NOME[it[0]]=i
 
 /* ---------- Estado ---------- */
 var KEY='ciclo-pcto-v1', TKEY='ciclo-pcto-timer', UKEY='ciclo-pcto-aba';
-function padrao(){ return {v:2, ts:0, pos:1, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, log:[]}; }
+function padrao(){ return {v:2, ts:0, pos:1, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, ordem:{}, log:[]}; }
 function normalizar(o){
   if(!o || typeof o!=='object') return padrao();
   var antigo = !(o.v>=2), pos0 = o.pos;
@@ -297,8 +308,21 @@ function normalizar(o){
     volta: o.volta>0 ? Math.floor(o.volta) : 1,
     feitos: (o.feitos && typeof o.feitos==='object') ? Object.assign({}, o.feitos) : {},
     obj: {t:(o.obj && o.obj.t)?1:0, q:(o.obj && o.obj.q)?1:0},
+    ordem: limparOrdem(o.ordem),
     log: Array.isArray(o.log) ? o.log.slice(-300).map(function(e){ var c=Object.assign({}, e); if(antigo && Number.isInteger(c.b) && c.b<OLD2NEW.length) c.b=OLD2NEW[c.b]; return c; }) : []
   };
+}
+/* Guarda só ids válidos; conteúdos novos (que não estavam na ordem salva) entram no fim. */
+function limparOrdem(o){
+  var r={}; if(!o || typeof o!=='object') return r;
+  SUBJ.forEach(function(s){
+    if(!Array.isArray(o[s.id])) return;
+    var visto={}, lista=[];
+    o[s.id].forEach(function(id){ if(typeof id==='string' && S[s.id].itens.some(function(it){return it[0]===id;}) && !visto[id]){ visto[id]=1; lista.push(id); } });
+    s.itens.forEach(function(it){ if(!visto[it[0]]) lista.push(it[0]); });
+    r[s.id]=lista;
+  });
+  return r;
 }
 function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -311,7 +335,16 @@ if(['hoje','ciclo','materias'].indexOf(ui.tab)<0) ui.tab='hoje';
 function commit(){ state.ts = Date.now(); lsSet(KEY, state); render(); enviar(); }
 
 /* ---------- Regras do ciclo ---------- */
-function pendentes(sid){ return S[sid].itens.filter(function(it){ return !state.feitos[it[0]]; }); }
+function itensDe(sid){
+  var s=S[sid], o=state.ordem[sid]; if(!o) return s.itens;
+  var m={}; s.itens.forEach(function(it){ m[it[0]]=it; });
+  return o.map(function(id){ return m[id]; }).filter(Boolean);
+}
+function personalizada(sid){
+  var o=state.ordem[sid]; if(!o) return false;
+  return o.some(function(id,i){ return S[sid].itens[i][0]!==id; });
+}
+function pendentes(sid){ return itensDe(sid).filter(function(it){ return !state.feitos[it[0]]; }); }
 function proximo(sid, pular){ return pendentes(sid)[pular||0] || null; }
 function feitosDe(sid){ return S[sid].itens.length - pendentes(sid).length; }
 /* Conteúdo previsto para o bloco que está "dist" blocos à frente do atual. */
@@ -368,7 +401,7 @@ function stars(n){ if(!n) return ''; var t=''; for(var i=1;i<=5;i++) t+=(i<=n?'�
 
 function telaHoje(){
   var sid=CICLO[state.pos], s=S[sid], it=proximo(sid,0);
-  var idx = it ? s.itens.indexOf(it)+1 : 0;
+  var idx = it ? itensDe(sid).indexOf(it)+1 : 0;
   var h='';
   if(ui.undo) h+='<div class="notice" role="status"><span>Bloco registrado. Este é o próximo.</span><button class="btn" data-act="desfazer">Desfazer</button></div>';
   var of=ofensiva(), INI=['D','S','T','Q','Q','S','S'];
@@ -463,12 +496,13 @@ function telaMaterias(){
     h+='<span class="what"><b>'+esc(s.nome)+'</b><span><em class="pr p'+s.p+'">'+PRIO[s.p]+'</em> · '+(ac.q ? ac.q+' questões · '+Math.round(ac.a/ac.q*100)+'% de acerto' : (prox ? 'Próximo: '+esc(prox[1]) : 'Tudo visto'))+'</span>';
     h+='<div class="bar"><i style="width:'+(f/t*100)+'%"></i></div></span><span class="count">'+f+'/'+t+'</span></button>';
     if(aberta){
-      h+='<ul class="items">';
-      s.itens.forEach(function(it){
+      h+='<p class="hint">Segure um conteúdo e arraste para mudar a ordem. O app segue essa ordem nos próximos blocos.</p><ul class="items" data-s="'+s.id+'">';
+      itensDe(s.id).forEach(function(it){
         var ok=!!state.feitos[it[0]];
-        h+='<li><label class="'+(ok?'ck':'')+'" for="c-'+it[0]+'"><input type="checkbox" id="c-'+it[0]+'" data-item="'+it[0]+'"'+(ok?' checked':'')+'><span class="t">'+esc(it[1])+'<br>'+stars(it[2])+'</span>'+(prox && prox[0]===it[0] ? '<span class="next">próximo</span>' : '')+'</label></li>';
+        h+='<li data-id="'+it[0]+'"><label class="'+(ok?'ck':'')+'" for="c-'+it[0]+'"><input type="checkbox" id="c-'+it[0]+'" data-item="'+it[0]+'"'+(ok?' checked':'')+'><span class="t">'+esc(it[1])+'<br>'+stars(it[2])+'</span>'+(prox && prox[0]===it[0] ? '<span class="next">próximo</span>' : '')+'</label><button type="button" class="grip" aria-label="Mover '+esc(it[1])+' (use as setas para cima e para baixo)" title="Arraste para mudar a ordem"><svg viewBox="0 0 12 18" width="12" height="18" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg></button></li>';
       });
       h+='</ul>';
+      if(personalizada(s.id)) h+='<div class="reorder"><span>Ordem personalizada</span><button class="btn ghost" data-act="ordem-padrao" data-s="'+s.id+'">Voltar à ordem original</button></div>';
     }
     h+='</section>';
   });
@@ -539,7 +573,8 @@ document.addEventListener('click', function(ev){
   else if(act==='abre'){ var s=b.getAttribute('data-s'); ui.aberta=(ui.aberta===s?null:s); render(); }
   else if(act==='zerar'){ ui.zerar=true; render(); }
   else if(act==='zerar-nao'){ ui.zerar=false; render(); }
-  else if(act==='zerar-sim'){ state={v:2,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
+  else if(act==='ordem-padrao'){ delete state.ordem[b.getAttribute('data-s')]; ui.undo=null; commit(); }
+  else if(act==='zerar-sim'){ state={v:2,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
 });
 document.addEventListener('change', function(ev){
   var ob=ev.target.getAttribute && ev.target.getAttribute('data-obj');
@@ -551,6 +586,65 @@ document.addEventListener('change', function(ev){
 document.addEventListener('input', function(ev){
   if(ev.target.id==='inq') ui.q=ev.target.value;
   if(ev.target.id==='ina') ui.a=ev.target.value;
+});
+
+/* ---------- Arrastar conteúdos ---------- */
+var drag=null, segura=null, engolirClique=false;
+function salvarOrdemDe(ul){
+  var sid=ul.getAttribute('data-s'), ids=[];
+  ul.querySelectorAll('li[data-id]').forEach(function(li){ ids.push(li.getAttribute('data-id')); });
+  state.ordem[sid]=ids; ui.undo=null; commit();
+}
+function iniciarDrag(li, y){
+  var r=li.getBoundingClientRect();
+  drag={li:li, ul:li.parentNode, dy:y-r.top, antes:Array.prototype.map.call(li.parentNode.children,function(x){return x.getAttribute('data-id');}).join()};
+  li.classList.add('dragging'); document.body.classList.add('arrastando');
+  try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+  moverDrag(y);
+}
+function moverDrag(y){
+  var li=drag.li, ul=drag.ul, irmaos=Array.prototype.filter.call(ul.children,function(x){return x!==li;}), alvo=null;
+  for(var i=0;i<irmaos.length;i++){ var r=irmaos[i].getBoundingClientRect(); if(y < r.top+r.height/2){ alvo=irmaos[i]; break; } }
+  if(alvo){ if(li.nextSibling!==alvo) ul.insertBefore(li, alvo); } else if(ul.lastElementChild!==li) ul.appendChild(li);
+  li.style.transform='none';
+  var top=li.getBoundingClientRect().top;
+  li.style.transform='translateY('+(y-drag.dy-top)+'px)';
+  if(y<70) window.scrollBy(0,-10); else if(y>window.innerHeight-110) window.scrollBy(0,10);
+}
+function fimDrag(salvar){
+  var d=drag; drag=null; if(!d) return;
+  d.li.classList.remove('dragging'); d.li.style.transform=''; document.body.classList.remove('arrastando');
+  var agora=Array.prototype.map.call(d.ul.children,function(x){return x.getAttribute('data-id');}).join();
+  if(salvar && agora!==d.antes) salvarOrdemDe(d.ul); else render();
+}
+function cancelarSegura(){ if(segura){ clearTimeout(segura.t); segura=null; } }
+document.addEventListener('pointerdown', function(ev){
+  var li=ev.target.closest && ev.target.closest('.items li[data-id]'); if(!li || drag) return;
+  if(ev.pointerType==='mouse' && ev.button!==0) return;
+  if(ev.target.closest('.grip')){ ev.preventDefault(); iniciarDrag(li, ev.clientY); return; }
+  if(ev.target.closest('input')) return;
+  cancelarSegura();
+  segura={x:ev.clientX, y0:ev.clientY, y:ev.clientY, t:setTimeout(function(){ var y=segura.y; segura=null; engolirClique=true; iniciarDrag(li, y); }, 380)};
+});
+document.addEventListener('pointermove', function(ev){
+  if(drag){ ev.preventDefault(); moverDrag(ev.clientY); return; }
+  if(segura){ segura.y=ev.clientY; if(Math.abs(ev.clientX-segura.x)>8 || Math.abs(ev.clientY-segura.y0)>8) cancelarSegura(); }
+});
+document.addEventListener('pointerup', function(){ cancelarSegura(); if(drag) fimDrag(true); });
+document.addEventListener('pointercancel', function(){ cancelarSegura(); if(drag) fimDrag(true); });
+document.addEventListener('touchmove', function(ev){ if(drag) ev.preventDefault(); }, {passive:false});
+document.addEventListener('contextmenu', function(ev){ if(drag || (ev.target.closest && ev.target.closest('.items li'))) ev.preventDefault(); });
+document.addEventListener('click', function(ev){ if(engolirClique){ engolirClique=false; ev.preventDefault(); ev.stopPropagation(); } }, true);
+document.addEventListener('keydown', function(ev){
+  var g=ev.target.closest && ev.target.closest('.grip'); if(!g) return;
+  if(ev.key!=='ArrowUp' && ev.key!=='ArrowDown') return;
+  ev.preventDefault();
+  var li=g.parentNode, ul=li.parentNode, id=li.getAttribute('data-id');
+  if(ev.key==='ArrowUp' && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
+  else if(ev.key==='ArrowDown' && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
+  else return;
+  salvarOrdemDe(ul);
+  var novo=document.querySelector('.items li[data-id="'+id+'"] .grip'); if(novo) novo.focus();
 });
 
 /* ---------- Salvar na conta (quando a página oferece) ---------- */
