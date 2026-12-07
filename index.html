@@ -29,6 +29,7 @@
   --warn:#b3412e;
   --btn-bg:#131e2b;
   --btn-ink:#ffffff;
+  --rev:#6b3fd4; --rev-soft:#efe8fd; --rev-ink:#3b1f86; --rev-on:#ffffff;
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -38,6 +39,7 @@
     --bg:#0e151e; --surface:#172130; --ink:#e9eef4; --muted:#93a1b2; --line:#293646;
     --accent:#e2b24c; --accent-soft:#33290f; --esp:#ff5a52; --norm:#ffffff;
     --ok:#62c48a; --warn:#f0826f; --btn-bg:#e2b24c; --btn-ink:#131e2b;
+    --rev:#a98bff; --rev-soft:#271c45; --rev-ink:#d9ccff; --rev-on:#1b1033;
   }
 }
 :root[data-theme="dark"]{
@@ -187,6 +189,23 @@ body.arrastando{cursor:grabbing}
 .items .ck .t{color:var(--muted);text-decoration:line-through}
 .next{font-size:12px;font-weight:600;color:var(--ink);background:var(--accent-soft);border-radius:999px;padding:1px 9px;flex:none;align-self:center}
 .reset{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+
+/* Revisões */
+.revcard{background:var(--rev-soft);border:2px solid var(--rev);}
+.revcard h2{color:var(--rev-ink);display:flex;justify-content:space-between;align-items:center}
+.revcard h2 span{background:var(--rev);color:var(--rev-on);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:15px;letter-spacing:0;padding:0 8px}
+.revtip{margin:0;font-size:14.5px;color:var(--rev-ink);line-height:1.45}
+.revl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.revl li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid color-mix(in srgb, var(--rev) 30%, transparent)}
+.revinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.revinfo b{font-size:17px;color:var(--ink)}
+.revinfo span{font-size:14px;color:var(--muted)}
+.revinfo .revtag{font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--rev)}
+.revbtn{flex:none;background:var(--rev);color:var(--rev-on);border-color:var(--rev)}
+.revnext{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.revnext li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.revnext li:first-child{border-top:0}
+.revnext .rd{font-family:var(--display);font-weight:600;font-size:18px;color:var(--rev);min-width:48px;font-variant-numeric:tabular-nums}
 
 /* Guia do conteúdo e etapas */
 .guia{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
@@ -417,7 +436,7 @@ SUBJ.forEach(function(s){ S[s.id]=s; s.itens.forEach(function(it){ NOME[it[0]]=i
 
 /* ---------- Estado ---------- */
 var KEY='ciclo-pcto-v1', TKEY='ciclo-pcto-timer', UKEY='ciclo-pcto-aba';
-function padrao(){ return {v:2, ts:0, pos:1, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, ordem:{}, log:[]}; }
+function padrao(){ return {v:2, ts:0, pos:1, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, ordem:{}, log:[]}; }
 function normalizar(o){
   if(!o || typeof o!=='object') return padrao();
   var antigo = !(o.v>=2), pos0 = o.pos;
@@ -430,9 +449,15 @@ function normalizar(o){
     feitos: (o.feitos && typeof o.feitos==='object') ? Object.assign({}, o.feitos) : {},
     obj: {t:(o.obj && o.obj.t)?1:0, q:(o.obj && o.obj.q)?1:0},
     etapas: limparEtapas(o.etapas),
+    rev: limparRev(o.rev),
     ordem: limparOrdem(o.ordem),
     log: Array.isArray(o.log) ? o.log.slice(-300).map(function(e){ var c=Object.assign({}, e); if(antigo && Number.isInteger(c.b) && c.b<OLD2NEW.length) c.b=OLD2NEW[c.b]; return c; }) : []
   };
+}
+function limparRev(e){
+  var r={}; if(!e || typeof e!=='object') return r;
+  Object.keys(e).forEach(function(id){ var v=e[id]; if(NOME[id] && v && /^\d{4}-\d{2}-\d{2}$/.test(v.z||'') && v.k>=0 && v.k<=3) r[id]={z:v.z, k:Math.floor(v.k)}; });
+  return r;
 }
 function limparEtapas(e){
   var r={}; if(!e || typeof e!=='object') return r;
@@ -484,6 +509,22 @@ function previsto(dist){
   return proximo(sid, antes);
 }
 function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+/* Revisões espaçadas: 1, 7 e 30 dias depois de zerar o conteúdo. */
+var REV_DIAS=[1,7,30];
+function somaDias(isoStr, n){ var p=isoStr.split('-'); var d=new Date(+p[0], +p[1]-1, +p[2]); d.setDate(d.getDate()+n); return iso(d); }
+function diasEntre(a,b){ var pa=a.split('-'), pb=b.split('-'); return Math.round((new Date(+pb[0],+pb[1]-1,+pb[2]) - new Date(+pa[0],+pa[1]-1,+pa[2]))/86400000); }
+function ddmm(isoStr){ var p=isoStr.split('-'); return p[2]+'/'+p[1]; }
+function sidDe(id){ var r=null; SUBJ.forEach(function(s){ s.itens.forEach(function(it){ if(it[0]===id) r=s.id; }); }); return r; }
+function revisoes(){
+  var hoje=iso(new Date()), l=[];
+  Object.keys(state.rev).forEach(function(id){
+    var v=state.rev[id]; if(v.k>=3) return;
+    var data=somaDias(v.z, REV_DIAS[v.k]);
+    l.push({id:id, k:v.k, data:data, atraso:diasEntre(data,hoje), sid:sidDe(id)});
+  });
+  l.sort(function(a,b){ return a.data<b.data?-1:a.data>b.data?1:0; });
+  return {hoje:l.filter(function(r){ return r.atraso>=0; }), prox:l.filter(function(r){ return r.atraso<0; })};
+}
 function inicioSemana(){ var d=new Date(); d.setDate(d.getDate()-((d.getDay()+6)%7)); return iso(d); }
 /* Ofensiva: dias seguidos com pelo menos um bloco concluído. Hoje ainda sem bloco não quebra a sequência. */
 function ofensiva(){
@@ -538,6 +579,15 @@ function telaHoje(){
     h+='<li class="'+(of.dias[iso(dw)]?'on':'')+(w===0?' today':'')+'"><i></i>'+INI[dw.getDay()]+'</li>';
   }
   h+='</ol></div>';
+  var RV=revisoes();
+  if(RV.hoje.length){
+    h+='<section class="card revcard" aria-label="Revisões de hoje"><h2>Revisões de hoje<span>'+RV.hoje.length+'</span></h2><p class="revtip">Faça antes do conteúdo novo: 10 a 15 questões Cebraspe só deste assunto, sem reler a teoria antes. Volte à teoria só no que errar.'+(RV.hoje.length>2?' Se não der tempo de todas, faça as mais antigas primeiro.':'')+'</p><ul class="revl">';
+    RV.hoje.forEach(function(r){
+      var sm=S[r.sid];
+      h+='<li><div class="revinfo"><span class="revtag">Revisão '+(r.k+1)+' de 3 · '+REV_DIAS[r.k]+(REV_DIAS[r.k]===1?' dia':' dias')+'</span><b>'+esc(NOME[r.id])+'</b><span>'+esc(sm?sm.nome:'')+(r.atraso>0?' · atrasada '+r.atraso+(r.atraso===1?' dia':' dias'):'')+'</span></div><button class="btn revbtn" data-act="revfeita" data-id="'+r.id+'">Revisei</button></li>';
+    });
+    h+='</ul></section>';
+  }
   h+='<section class="card now" data-g="'+s.g+'">';
   h+='<div><div class="eyebrow">Bloco '+(state.pos+1)+' de '+N+' · Volta '+state.volta+' <span class="chip">'+GRUPO[s.g]+'</span><span class="chip p'+s.p+'">'+PRIO[s.p]+'</span></div>';
   h+='<h1>'+esc(s.nome)+'</h1></div>';
@@ -585,6 +635,14 @@ function telaHoje(){
   }
   h+='</ol></section>';
 
+  if(RV.prox.length){
+    h+='<section class="card"><h2>Próximas revisões</h2><ol class="revnext">';
+    RV.prox.slice(0,6).forEach(function(r){
+      var sm=S[r.sid];
+      h+='<li><span class="rd">'+ddmm(r.data)+'</span><span class="what"><b>'+esc(NOME[r.id])+'</b><span>'+esc(sm?sm.nome:'')+' · revisão '+(r.k+1)+' de 3</span></span></li>';
+    });
+    h+='</ol>'+(RV.prox.length>6?'<p class="note">E mais '+(RV.prox.length-6)+'.</p>':'')+'</section>';
+  }
   return h;
 }
 
@@ -690,7 +748,7 @@ function concluir(fim){
   ui.undo=JSON.stringify(state); ui.undoMsg='Conteúdo zerado. Este é o próximo.';
   state.log.push({d:iso(new Date()), v:state.volta, b:state.pos, s:sid, c:it?it[0]:null, q:q, a:a, f:fim?1:0});
   if(state.log.length>300) state.log=state.log.slice(-300);
-  if(fim && it) state.feitos[it[0]]=1;
+  if(fim && it){ state.feitos[it[0]]=1; state.rev[it[0]]={z:iso(new Date()), k:0}; var z0=iso(new Date()); ui.undoMsg='Conteúdo zerado. Revisões marcadas para '+REV_DIAS.map(function(n){ return ddmm(somaDias(z0,n)); }).join(', ')+'.'; }
   state.pos++; if(state.pos>=N){ state.pos=0; state.volta++; }
   state.obj={t:0,q:0};
   ui.concluindo=false; ui.q=''; ui.a=''; ui.erro='';
@@ -703,7 +761,7 @@ function voltar(){
   var np=state.pos-1, nv=state.volta;
   if(np<0){ np=N-1; nv--; }
   var ult=null; for(var k=state.log.length-1;k>=0;k--){ var e=state.log[k]; if(e.b===np && e.v===nv && !e.x){ ult=e; state.log.splice(k,1); break; } }
-  if(ult){ if(ult.f && ult.c) delete state.feitos[ult.c]; }
+  if(ult){ if(ult.f && ult.c){ delete state.feitos[ult.c]; delete state.rev[ult.c]; } }
   state.pos=np; state.volta=nv; state.obj={t:0,q:0};
   ui.undo=null; ui.concluindo=false; ui.q=''; ui.a=''; ui.erro='';
   zerarTimer(); ligarTick(); commit();
@@ -724,6 +782,17 @@ document.addEventListener('click', function(ev){
   else if(act==='voltar'){ voltar(); }
   else if(act==='fim'){ concluir(true); }
   else if(act==='sessao'){ sessao(); }
+  else if(act==='revfeita'){
+    var rid=b.getAttribute('data-id'), rv=state.rev[rid];
+    if(rv && rv.k<3){
+      ui.undo=JSON.stringify(state);
+      state.log.push({d:iso(new Date()), v:state.volta, b:-1, s:sidDe(rid), c:rid, q:0, a:0, f:0, x:1, r:rv.k+1});
+      if(state.log.length>300) state.log=state.log.slice(-300);
+      rv.k++;
+      ui.undoMsg = rv.k>=3 ? 'Última revisão feita. '+NOME[rid]+' está consolidado.' : 'Revisão feita. A próxima é em '+ddmm(somaDias(rv.z, REV_DIAS[rv.k]))+'.';
+      commit();
+    }
+  }
   else if(act==='cont'){ concluir(false); }
   else if(act==='desfazer'){ if(ui.undo){ state=normalizar(JSON.parse(ui.undo)); ui.undo=null; commit(); } }
   else if(act==='sel'){ var i=+b.getAttribute('data-i'); ui.sel=(ui.sel===i?-1:i); render(); }
@@ -732,7 +801,7 @@ document.addEventListener('click', function(ev){
   else if(act==='zerar'){ ui.zerar=true; render(); }
   else if(act==='zerar-nao'){ ui.zerar=false; render(); }
   else if(act==='ordem-padrao'){ delete state.ordem[b.getAttribute('data-s')]; ui.undo=null; commit(); }
-  else if(act==='zerar-sim'){ state={v:2,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
+  else if(act==='zerar-sim'){ state={v:2,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
 });
 document.addEventListener('change', function(ev){
   var ob=ev.target.getAttribute && ev.target.getAttribute('data-obj');
