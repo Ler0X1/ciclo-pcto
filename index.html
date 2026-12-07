@@ -188,6 +188,15 @@ body.arrastando{cursor:grabbing}
 .next{font-size:12px;font-weight:600;color:var(--ink);background:var(--accent-soft);border-radius:999px;padding:1px 9px;flex:none;align-self:center}
 .reset{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 
+/* Guia do conteúdo e etapas */
+.guia{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.guia h3,.etapas h3{margin:0;font-family:var(--display);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.guia p{margin:0 0 6px;font-size:15.5px;line-height:1.5}
+.busca{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.busca a{display:inline-block;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--surface)}
+.etapas{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.etapas .goals label{font-size:16px}
+
 /* Assuntos recorrentes */
 .rec .subj-head{cursor:default}
 .recl{list-style:none;margin:0;padding:0 16px 12px 22px;display:flex;flex-direction:column}
@@ -287,7 +296,7 @@ var SUBJ = [
     ['es6','Variáveis aleatórias e distribuições (binomial, normal)',3],
     ['es7','Inferência: intervalos de confiança e testes de hipóteses',3],['es8','Correlação e regressão linear',2]]},
   {id:'rl', nome:'Raciocínio Lógico', g:'bas', p:3, itens:[
-    ['rl5','Problemas aritméticos, porcentagem e sequências',5],['rl1','Proposições, conectivos e tabela-verdade',5],
+    ['rl5','Problemas aritméticos: regra de três, porcentagem, MMC e PA',5],['rl1','Proposições, conectivos e tabela-verdade',5],
     ['rl2','Negações e equivalências',4],['rl7','Contagem e probabilidade',3],['rl3','Conjuntos e diagramas lógicos',2],
     ['rl4','Argumentação',2]]},
   {id:'lpc', nome:'Legislação PC-TO', g:'jur', p:3, itens:[
@@ -306,6 +315,101 @@ var CICLO = ['pp','dp','pt','inf','dc','lpe','ct','adm','pt','pp','inf','rl','es
 var OLD2NEW = [0,1,2,3,4,5,6,8,9,10,11,12,14,15];
 var FASES = [['Teoria',30],['Questões',20],['Correção',10]];
 var N = CICLO.length, TOTAL = 60*60000, MIN_Q = 15;
+/* O que o Cebraspe cobra em cada conteúdo e o que pesquisar (aula do cursinho, YouTube, TEC). */
+var GUIA = {
+pp1:['CPP, arts. 4º a 23. Características (escrito, sigiloso, inquisitivo, dispensável e indisponível: o delegado não arquiva), notícia-crime anônima (só com apuração preliminar), prazos (10 dias preso / 30 solto), indiciamento (ato privativo do delegado, Lei 12.830/2013), arquivamento pelo MP (art. 28, com o entendimento do STF) e vícios do inquérito que não anulam a ação.',['inquérito policial características','arquivamento do inquérito art. 28 STF','indiciamento Lei 12.830']],
+pp4:['Flagrante: espécies do art. 302 (próprio, impróprio, presumido), preparado x esperado x prorrogado, auto de prisão, nota de culpa em 24 h e audiência de custódia (art. 310). Preventiva (arts. 311 a 316, sem decretação de ofício, revisão a cada 90 dias). Temporária (Lei 7.960/1989: 5+5 dias, hediondos 30+30, só no inquérito). Cautelares do art. 319 e fiança arbitrada pelo delegado (pena máxima até 4 anos).',['prisão em flagrante espécies','prisão preventiva requisitos pacote anticrime','prisão temporária Lei 7.960','fiança pelo delegado art. 322']],
+pp3:['Provas ilícitas e derivadas (art. 157: fonte independente, descoberta inevitável), cadeia de custódia (arts. 158-A a 158-F e suas etapas), exame de corpo de delito (art. 158), reconhecimento de pessoas (art. 226), busca pessoal (fundada suspeita) e domiciliar (flagrante, consentimento, dia com ordem judicial).',['cadeia de custódia etapas art. 158-B','provas ilícitas por derivação','busca domiciliar fundadas razões STJ','reconhecimento de pessoas art. 226']],
+pp2:['Sistema acusatório (art. 3º-A), lei processual no tempo (aplicação imediata, art. 2º; normas mistas retroagem se benéficas), juiz das garantias em noções, presunção de inocência e direito ao silêncio.',['lei processual penal no tempo','sistema acusatório art. 3º-A']],
+pp5:['Ação pública incondicionada x condicionada (representação em 6 meses, retratação até a denúncia) x privada (queixa, decadência, renúncia, perdão, perempção). ANPP do art. 28-A: sem violência ou grave ameaça, pena mínima menor que 4 anos e confissão.',['ação penal pública e privada quadro','ANPP art. 28-A requisitos']],
+pp8:['Lei 9.099/1995: infração de menor potencial ofensivo (pena máxima até 2 anos), termo circunstanciado no lugar do flagrante, composição civil, transação penal e suspensão condicional do processo (pena mínima até 1 ano).',['termo circunstanciado Lei 9.099','transação penal e suspensão condicional do processo']],
+dp1:['Dolo direto e eventual, culpa consciente x dolo eventual, imprudência/negligência/imperícia, crime preterdoloso, nexo causal e concausas (art. 13), erro de tipo (art. 20) x erro de proibição (art. 21), descriminantes putativas. A questão quase sempre é um caso concreto.',['dolo eventual x culpa consciente','erro de tipo e erro de proibição','crime preterdoloso','concausas art. 13']],
+dp2:['Excludentes do art. 23 (legítima defesa, inclusive do agente de segurança pública; estado de necessidade; estrito cumprimento; exercício regular), excesso punível, consentimento do ofendido. Imputabilidade (arts. 26 a 28): menor de 18, doença mental, embriaguez (actio libera in causa), emoção e paixão não excluem.',['legítima defesa requisitos','excludentes de ilicitude art. 23','embriaguez actio libera in causa']],
+dp5:['Tentativa (redução de 1/3 a 2/3), desistência voluntária e arrependimento eficaz (art. 15), arrependimento posterior (art. 16), crime impossível (art. 17). Concurso de pessoas (art. 29): teoria monista, participação de menor importância, cooperação dolosamente distinta, autoria mediata e comunicabilidade das circunstâncias (art. 30).',['desistência voluntária x arrependimento eficaz','crime impossível','concurso de pessoas art. 29 e 30']],
+dp7:['Furto (simples, noturno, privilegiado, qualificado, de uso), roubo (próprio, impróprio, majorantes, latrocínio), extorsão e sequestro-relâmpago, estelionato (fraude eletrônica e representação), apropriação indébita, receptação e imunidades dos arts. 181 a 183 (furto contra o pai, por exemplo).',['furto x roubo x extorsão','estelionato fraude eletrônica','imunidades art. 181 CP','latrocínio consumado e tentado']],
+dp10:['Conceito de funcionário público (art. 327), peculato (apropriação, desvio, furto, culposo), concussão x corrupção passiva x corrupção ativa, prevaricação, condescendência criminosa, advocacia administrativa, resistência, desobediência e desacato.',['concussão x corrupção passiva','peculato espécies','resistência desobediência desacato']],
+dp6:['Homicídio (privilegiado e qualificado) e feminicídio (art. 121-A), induzimento ao suicídio ou à automutilação (art. 122), lesão corporal (grave, gravíssima, violência doméstica), crimes contra a honra (calúnia, difamação, injúria e exceção da verdade), ameaça, perseguição (art. 147-A) e violência psicológica (art. 147-B).',['homicídio qualificadoras','feminicídio art. 121-A','calúnia difamação injúria diferença','lesão corporal grave e gravíssima']],
+dp8:['Estupro, estupro de vulnerável, violação sexual mediante fraude (art. 215), importunação sexual (art. 215-A), assédio sexual, registro não autorizado da intimidade. Ação penal pública incondicionada (Lei 13.718/2018).',['crimes contra a dignidade sexual resumo','importunação sexual x estupro']],
+dp12:['Moeda falsa, falsificação de documento público e particular, falsidade ideológica x material, uso de documento falso e falsa identidade (art. 307).',['falsidade ideológica x falsidade material','falsa identidade art. 307']],
+dp11:['Legalidade e anterioridade, retroatividade da lei benéfica, abolitio criminis, leis temporárias e excepcionais, tempo do crime (atividade) e lugar (ubiquidade), territorialidade e extraterritorialidade (art. 7º).',['lei penal no tempo abolitio criminis','teoria da atividade e ubiquidade','extraterritorialidade art. 7º']],
+pt1:['O Cebraspe pergunta o que o texto diz ou permite concluir. Os erros mais cobrados são extrapolar (afirmar o que o texto não diz), generalizar (trocar "alguns" por "todos") e inverter causa e consequência.',['interpretação de texto Cebraspe','extrapolação generalização interpretação']],
+pt8:['Não estude morfologia inteira. Foque no valor das conjunções (adversativa, concessiva, causal, explicativa, conclusiva, condicional, consecutiva, final), nos pronomes relativos (que, o qual, cujo, onde) e demonstrativos (este, esse, isso), nas preposições e nos tempos e modos verbais.',['valor semântico das conjunções','pronomes relativos cujo onde','tempos e modos verbais concurso']],
+pt3:['Sujeito (inclusive oração sem sujeito com "haver" e "fazer"), objeto direto e indireto, complemento nominal x adjunto adnominal, adjunto adverbial, aposto, vocativo e voz passiva (o "se" apassivador x índice de indeterminação).',['termos da oração','partícula se apassivadora índice de indeterminação','complemento nominal x adjunto adnominal']],
+pt7:['Orações coordenadas e subordinadas. O ponto mais cobrado: adjetiva restritiva x explicativa (pôr ou tirar a vírgula muda o sentido). Funções do "que": pronome relativo, conjunção integrante e expletivo.',['orações adjetivas restritivas e explicativas','funções da palavra que','orações subordinadas adverbiais']],
+pt4:['Vírgula entre sujeito e verbo (proibida), termos intercalados e deslocados (aposto, adjunto adverbial), oração explicativa, vocativo; troca de vírgulas por travessão, parênteses ou dois-pontos mantendo a correção.',['uso da vírgula Cebraspe','vírgula adjunto adverbial deslocado']],
+pt5:['Concordância do verbo com sujeito posposto, "haver" impessoal, verbo com "se"; regência de assistir, visar, aspirar, preferir, implicar; crase obrigatória, proibida e facultativa.',['crase casos obrigatórios e proibidos','concordância verbo haver','regência verbal concurso']],
+pt2:['Coesão referencial: a que termo um pronome ou uma expressão se refere ("ele", "isso", "o qual", "tal"). Coesão sequencial: trocar um conector por outro de mesmo valor.',['coesão referencial Cebraspe','conectores e seus valores']],
+pt10:['A pergunta é sempre: a troca mantém a correção gramatical e o sentido? Confira, nesta ordem: sentido do conector, concordância e regência, pontuação, tempo verbal. Se errar, anote em qual dessas bases errou e volte nela.',['reescritura de frases Cebraspe','questões de reescrita comentadas']],
+pt9:['Sinônimo de uma palavra dentro do contexto, sentido denotativo x conotativo e se uma substituição mantém o sentido.',['significação das palavras sinônimo no contexto']],
+pt11:['Manual de Redação da Presidência (3ª ed., 2018): atributos (clareza, concisão, impessoalidade, formalidade), pronomes de tratamento, padrão ofício, fechos (Respeitosamente / Atenciosamente) e e-mail como documento oficial.',['Manual de Redação da Presidência resumo','pronomes de tratamento redação oficial']],
+pt12:['Reconhecer o tipo predominante do texto (narrativo, descritivo, dissertativo-argumentativo, expositivo, injuntivo) e o gênero.',['tipologia textual Cebraspe']],
+dc1:['Art. 5º na letra da lei: inviolabilidade do domicílio (flagrante, desastre, socorro; ordem judicial só de dia), sigilo das comunicações, reunião, direitos do preso, penas proibidas, extradição, júri; remédios constitucionais (HC, MS, HD, MI, ação popular).',['art. 5º CF mais cobrados','remédios constitucionais quadro comparativo']],
+dc2:['Art. 144: rol de órgãos (inclui polícia penal), polícia civil dirigida por delegado de carreira, polícia judiciária e apuração de infrações (exceto militares), subordinação ao governador, guardas municipais e decisões do STF (estado não cria órgão fora do rol).',['art. 144 CF polícia civil','segurança pública jurisprudência STF']],
+dc8:['Arts. 193 a 232: seguridade social (saúde, previdência, assistência), educação, família, criança, adolescente e idoso, indígenas.',['ordem social CF resumo','art. 227 CF criança e adolescente']],
+dc6:['Fundamentos, objetivos e princípios das relações internacionais (arts. 1º a 4º), forma federativa e repartição de competências (legislar sobre direito penal e processual é privativo da União, art. 22).',['princípios fundamentais arts. 1º a 4º','competência privativa da União art. 22']],
+dc4:['Direitos sociais (arts. 6º a 11, inclusive os aplicados aos servidores), nacionalidade (natos x naturalizados, cargos privativos) e direitos políticos (elegibilidade, inelegibilidade, perda e suspensão, art. 15).',['direitos políticos art. 14 e 15','brasileiro nato cargos privativos']],
+dc5:['Arts. 37 a 41: LIMPE, concurso, acumulação de cargos, teto, estabilidade em 3 anos e greve (proibida para policiais, segundo o STF).',['art. 37 CF servidores','estabilidade art. 41']],
+dc7:['Separação de poderes, poderes da CPI, imunidades parlamentares e atribuições do chefe do Executivo.',['CPI poderes STF','imunidade parlamentar material e formal']],
+lpe1:['Lei 11.343/2006: porte para uso (art. 28, sem prisão; STF fixou 40 g de maconha como presunção de uso), tráfico (art. 33) e tráfico privilegiado (§ 4º, não hediondo), associação (art. 35), majorantes (art. 40) e prazos do inquérito (30 dias preso / 90 solto).',['Lei de Drogas art. 28 e 33','tráfico privilegiado','STF porte de maconha 40 gramas']],
+lpe3:['Lei 13.869/2019: exige finalidade específica (prejudicar, beneficiar-se ou capricho), ação pública incondicionada, perda do cargo só com reincidência; crimes de prisão ilegal, deixar de comunicar prisão, constranger preso, entrar em imóvel sem autorização.',['Lei de Abuso de Autoridade esquematizada','abuso de autoridade dolo específico']],
+lpe4:['Lei 10.826/2003: posse x porte, arma de uso permitido x restrito, disparo, comércio ilegal, tráfico internacional; arma desmuniciada também é crime (perigo abstrato).',['Estatuto do Desarmamento posse x porte','porte ilegal de arma de uso permitido']],
+lpe2:['Lei 12.850/2013: conceito de organização criminosa (4 ou mais pessoas, pena máxima acima de 4 anos ou caráter transnacional), colaboração premiada, ação controlada e infiltração de agentes (inclusive virtual).',['Lei 12.850 conceito organização criminosa','colaboração premiada ação controlada infiltração']],
+lpe8:['ECA: ato infracional, apreensão de adolescente e medidas socioeducativas; crimes do ECA (corrupção de menores, art. 244-B; pornografia infantil, arts. 240 a 241-E).',['ECA ato infracional apreensão','crimes do ECA art. 240 241 244-B']],
+lpe5:['Lei 11.340/2006: formas de violência, medidas protetivas (afastamento pelo delegado onde não há juiz, art. 12-C), crime de descumprimento (art. 24-A), não se aplica a Lei 9.099.',['Maria da Penha medidas protetivas art. 12-C','descumprimento de medida protetiva art. 24-A']],
+lpe6:['Lei 8.072/1990: rol de hediondos e equiparados (tortura, tráfico, terrorismo), vedações (anistia, graça, indulto, fiança). Lei 9.455/1997: espécies de tortura e tortura por omissão.',['crimes hediondos rol atualizado','Lei de Tortura espécies']],
+lpe11:['Lei 9.613/1998: fases (colocação, ocultação, integração), crime autônomo e qualquer infração antecedente.',['lavagem de dinheiro fases']],
+lpe7:['Lei 9.296/1996: só o juiz autoriza, crimes punidos com reclusão, prazo de 15 dias renovável, prova indispensável, captação ambiental (art. 8º-A).',['interceptação telefônica requisitos Lei 9.296']],
+lpe10:['Racismo e injúria racial (Lei 7.716/1989 e Lei 14.532/2023), identificação criminal (Lei 12.037/2009: quem tem identidade civil, em regra, não é identificado criminalmente) e crimes de trânsito (art. 302, embriaguez do art. 306, fuga, racha).',['identificação criminal Lei 12.037 hipóteses','injúria racial Lei 14.532','crimes de trânsito CTB embriaguez']],
+inf1:['Malwares (vírus, worm, cavalo de troia, ransomware, spyware, keylogger, botnet), golpes (phishing, pharming, engenharia social), firewall, antivírus, criptografia simétrica x assimétrica, assinatura e certificado digital, backup (completo, incremental, diferencial).',['tipos de malware Cebraspe','criptografia assimétrica assinatura digital','backup incremental x diferencial']],
+inf5:['Excel (fórmulas SOMA, MÉDIA, SE, PROCV, CONT.SE, referência absoluta com $), Word (formatação e atalhos) e PowerPoint (modos de exibição). Office foi o assunto de Informática que mais caiu.',['Excel fórmulas para concurso referência absoluta','atalhos do Word concurso']],
+inf2:['Protocolos (HTTP/HTTPS, TCP/IP, DNS, DHCP, SMTP, POP3, IMAP), tipos de rede, roteador x switch, navegadores (cookies, cache, navegação anônima) e e-mail (CC e CCO).',['protocolos de rede para concurso','navegação anônima o que guarda']],
+inf6:['IaaS, PaaS e SaaS; nuvem pública, privada e híbrida; vantagens e riscos.',['computação em nuvem IaaS PaaS SaaS']],
+inf3:['Windows (atalhos, Explorador de Arquivos, lixeira) e Linux (comandos básicos: ls, cd, cp, mv, rm, chmod, sudo).',['comandos Linux para concurso','atalhos do Windows concurso']],
+inf7:['Banco de dados (tabela, chave primária, SELECT), big data, inteligência artificial e aprendizado de máquina supervisionado x não supervisionado.',['big data Vs concurso','aprendizado supervisionado e não supervisionado']],
+adm5:['Art. 37, § 6º: responsabilidade objetiva (risco administrativo), excludentes, omissão (regra: subjetiva), ação regressiva contra o agente (dolo ou culpa), tese da dupla garantia (a vítima processa o Estado, não o agente).',['responsabilidade civil do Estado Cebraspe','teoria da dupla garantia STF']],
+adm2:['Poder de polícia (atributos e delegação a entidades privadas, Tema 532 do STF), poderes hierárquico, disciplinar e regulamentar, abuso de poder (excesso x desvio de finalidade).',['poder de polícia atributos','abuso de poder excesso x desvio']],
+adm1:['Princípios (LIMPE, supremacia e indisponibilidade), administração direta e indireta (autarquia, fundação, empresa pública, sociedade de economia mista), desconcentração x descentralização.',['administração direta e indireta','desconcentração x descentralização']],
+adm3:['Elementos (competência, finalidade, forma, motivo, objeto), atributos (presunção de legitimidade, imperatividade, autoexecutoriedade), anulação x revogação (Súmula 473) e convalidação.',['atos administrativos elementos e atributos','anulação x revogação']],
+adm7:['Lei 14.133/2021: modalidades (pregão, concorrência, concurso, leilão, diálogo competitivo) e contratação direta (dispensa x inexigibilidade).',['Lei 14.133 modalidades','dispensa x inexigibilidade']],
+adm4:['Cargo, emprego e função; nomeação, posse e exercício; estabilidade; acumulação de cargos.',['agentes públicos classificação','provimento nomeação posse exercício']],
+adm6:['Lei 8.429/1992 depois da Lei 14.230/2021: exige dolo, três espécies (enriquecimento ilícito, dano ao erário e violação de princípios), sanções.',['improbidade administrativa Lei 14.230']],
+ct1:['Objeto da contabilidade (patrimônio), ativo, passivo, patrimônio líquido e a equação A = P + PL.',['equação patrimonial exercícios']],
+ct2:['Atos x fatos administrativos; fatos permutativos, modificativos (aumentativos e diminutivos) e mistos.',['fatos contábeis permutativos modificativos mistos']],
+ct3:['Natureza das contas (devedora e credora), contas patrimoniais x de resultado, partidas dobradas.',['débito e crédito partidas dobradas']],
+ct4:['Lançamentos no diário e razão, regime de competência x regime de caixa.',['regime de competência e caixa exercícios','lançamentos contábeis fórmulas']],
+ct5:['Compra e venda de mercadorias (CMV), juros, depreciação linear e perdas estimadas. Foi o assunto de Contabilidade que mais caiu.',['CMV exercícios','depreciação linear exercício']],
+ct6:['Finalidade do balancete e erros que ele não detecta.',['balancete de verificação erros']],
+ct7:['Grupos do balanço (ativo circulante e não circulante, passivo, PL) e classificação das contas (Lei 6.404, arts. 178 a 182).',['classificação de contas no balanço patrimonial']],
+ct8:['Estrutura da DRE: receita bruta, receita líquida, lucro bruto, resultado operacional e lucro líquido.',['estrutura da DRE Lei 6.404']],
+ct9:['Estrutura conceitual (CPC 00: relevância e representação fidedigna) e demonstrações obrigatórias da Lei 6.404.',['CPC 00 características qualitativas']],
+es4:['Probabilidade clássica, união, interseção, complementar, condicional e independência.',['probabilidade condicional exercícios Cebraspe']],
+es1:['Tipos de variáveis, tabela de frequências, histograma, boxplot, média, mediana e moda.',['boxplot interpretação','média mediana moda tabela de frequência']],
+es5:['Amostragem aleatória simples, sistemática, estratificada e por conglomerados.',['tipos de amostragem estratificada conglomerados']],
+es3:['Amplitude, variância, desvio-padrão, coeficiente de variação e propriedades (somar uma constante não muda a variância).',['variância e desvio padrão propriedades']],
+es6:['Distribuição binomial e normal (padronização Z), esperança e variância.',['distribuição binomial exercícios','distribuição normal padronização Z']],
+es7:['Intervalo de confiança (margem de erro), testes de hipóteses (H0, nível de significância, p-valor, erros tipo I e II).',['intervalo de confiança para a média','erro tipo I e tipo II']],
+es8:['Coeficiente de correlação de Pearson (de -1 a 1), correlação não é causalidade, regressão linear simples.',['correlação de Pearson interpretação']],
+rl5:['Nas provas caiu: regra de três composta (agentes x horas x dias), porcentagem (quanto sobrou, aumentos sucessivos), MMC (coisas que se repetem em ciclos, como luzes que acendem a cada X segundos) e PA (soma: 1, 3, 5 lotes por semana). Progressão é só uma parte.',['regra de três composta','porcentagem aumentos e descontos sucessivos','MMC problemas','soma dos termos da PA']],
+rl1:['Proposição, conectivos (e, ou, se...então, se e somente se), tabela-verdade (número de linhas = 2 elevado ao número de proposições), tautologia e contradição.',['tabela-verdade conectivos','número de linhas da tabela-verdade']],
+rl2:['Negação (De Morgan; a negação de "se A, então B" é "A e não B"), equivalências (contrapositiva; "se A, então B" = "não A ou B") e negação de todo, algum e nenhum.',['negação de proposições compostas','equivalências lógicas contrapositiva']],
+rl7:['Princípio fundamental da contagem, arranjo, combinação, permutação e probabilidade simples.',['análise combinatória arranjo x combinação']],
+rl3:['União, interseção e diferença; diagramas de Venn com 2 ou 3 conjuntos.',['diagrama de Venn 3 conjuntos problemas']],
+rl4:['Argumento válido x inválido, premissas e conclusão.',['validade de argumentos lógica']],
+lpc1:['Lei 14.735/2023: princípios, diretrizes, competências da polícia civil, cargos, direitos, garantias e vedações.',['Lei 14.735/2023 Lei Orgânica Nacional das Polícias Civis']],
+lpc2:['Lei estadual 4.653/2025: atribuições, ingresso e progressão do Oficial Investigador. Confirme no edital.',['Lei 4.653/2025 Tocantins oficial investigador']],
+lpc3:['Estatuto da PC-TO: deveres, proibições, transgressões, penalidades e processo disciplinar. Confirme a lei no edital.',['estatuto Polícia Civil do Tocantins regime disciplinar']],
+dh3:['Pacto de San José: direito à vida, integridade e liberdade pessoal (apresentação sem demora a um juiz, base da audiência de custódia), garantias judiciais, prisão civil só do devedor de alimentos, Comissão e Corte.',['Pacto de San José artigos mais cobrados']],
+dh1:['Características (universalidade, indivisibilidade, historicidade, vedação ao retrocesso), gerações ou dimensões e a DUDH de 1948 (é uma resolução, não um tratado).',['características dos direitos humanos','gerações dos direitos humanos']],
+dh2:['Tratados aprovados com quórum de emenda (3/5, dois turnos) valem como emenda constitucional; os demais são supralegais (STF, depositário infiel). Incidente de deslocamento de competência.',['hierarquia dos tratados de direitos humanos STF']],
+dh4:['Comissão Interamericana x Corte Interamericana (quem pode peticionar e quem julga) e casos contra o Brasil.',['Comissão e Corte Interamericana diferenças']],
+dh5:['Lei 13.060/2014: uso preferencial de instrumentos de menor potencial ofensivo; proibido atirar em pessoa desarmada em fuga ou em veículo que fura bloqueio (salvo risco). Princípios: legalidade, necessidade, proporcionalidade, moderação.',['uso da força Lei 13.060']],
+cr1:['Mineração do ouro no século XVIII (Natividade, Porto Nacional), movimentos separatistas do norte goiano, criação do estado pela CF/88 (art. 13 do ADCT), capital provisória em Miracema e fundação de Palmas.',['história do Tocantins para concurso']],
+cr2:['Localização (Região Norte, Amazônia Legal), Cerrado e Amazônia, rios Araguaia e Tocantins, Ilha do Bananal, Jalapão, clima e relevo.',['geografia do Tocantins para concurso']],
+cr3:['Agronegócio (soja, pecuária), MATOPIBA, Ferrovia Norte-Sul e hidrelétricas.',['economia do Tocantins MATOPIBA']],
+cr4:['Organização política do estado e municípios (139), regiões e símbolos.',['municípios e regiões do Tocantins']],
+cr5:['Povos indígenas (Karajá, Javaé, Xerente, Krahô, Apinajé), quilombolas, festas e manifestações (Cavalhadas de Taguatinga, Romaria do Bonfim), capim dourado.',['cultura do Tocantins povos indígenas']]
+};
+
 var GRUPO = {jur:'Específica', bas:'Básica'};
 var PRIO = {1:'Dominar', 2:'Muito importante', 3:'Complementar'};
 var S = {}, NOME = {}, EST = {};
@@ -313,7 +417,7 @@ SUBJ.forEach(function(s){ S[s.id]=s; s.itens.forEach(function(it){ NOME[it[0]]=i
 
 /* ---------- Estado ---------- */
 var KEY='ciclo-pcto-v1', TKEY='ciclo-pcto-timer', UKEY='ciclo-pcto-aba';
-function padrao(){ return {v:2, ts:0, pos:1, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, ordem:{}, log:[]}; }
+function padrao(){ return {v:2, ts:0, pos:1, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, ordem:{}, log:[]}; }
 function normalizar(o){
   if(!o || typeof o!=='object') return padrao();
   var antigo = !(o.v>=2), pos0 = o.pos;
@@ -325,9 +429,15 @@ function normalizar(o){
     volta: o.volta>0 ? Math.floor(o.volta) : 1,
     feitos: (o.feitos && typeof o.feitos==='object') ? Object.assign({}, o.feitos) : {},
     obj: {t:(o.obj && o.obj.t)?1:0, q:(o.obj && o.obj.q)?1:0},
+    etapas: limparEtapas(o.etapas),
     ordem: limparOrdem(o.ordem),
     log: Array.isArray(o.log) ? o.log.slice(-300).map(function(e){ var c=Object.assign({}, e); if(antigo && Number.isInteger(c.b) && c.b<OLD2NEW.length) c.b=OLD2NEW[c.b]; return c; }) : []
   };
+}
+function limparEtapas(e){
+  var r={}; if(!e || typeof e!=='object') return r;
+  Object.keys(e).forEach(function(id){ if(NOME[id] && e[id] && typeof e[id]==='object') r[id]={t:e[id].t?1:0, q:e[id].q?1:0, r:e[id].r?1:0}; });
+  return r;
 }
 /* Guarda só ids válidos; conteúdos novos (que não estavam na ordem salva) entram no fim. */
 function limparOrdem(o){
@@ -392,10 +502,7 @@ function acertos(sid){
 function decorrido(){ return Math.min(TOTAL, timer.base + (timer.run ? Date.now()-timer.t0 : 0)); }
 function zerarTimer(){ timer={run:false, base:0, t0:0}; lsSet(TKEY,timer); }
 var tick=null;
-function ligarTick(){
-  clearInterval(tick); tick=null;
-  if(timer.run) tick=setInterval(pintarTimer, 1000);
-}
+function ligarTick(){ clearInterval(tick); tick=null; }
 function pintarTimer(){
   var el=decorrido();
   if(el>=TOTAL && timer.run){ timer={run:false, base:TOTAL, t0:0}; lsSet(TKEY,timer); ligarTick(); render(); return; }
@@ -423,35 +530,41 @@ function telaHoje(){
   var sid=CICLO[state.pos], s=S[sid], it=proximo(sid,0);
   var idx = it ? itensDe(sid).indexOf(it)+1 : 0;
   var h='';
-  if(ui.undo) h+='<div class="notice" role="status"><span>Bloco registrado. Este é o próximo.</span><button class="btn" data-act="desfazer">Desfazer</button></div>';
+  if(ui.undo) h+='<div class="notice" role="status"><span>'+(ui.undoMsg||'Conteúdo zerado. Este é o próximo.')+'</span><button class="btn" data-act="desfazer">Desfazer</button></div>';
   var of=ofensiva(), INI=['D','S','T','Q','Q','S','S'];
-  h+='<div class="streak'+(of.n?' on':'')+'"><div class="streak-n"><b>'+of.n+'</b><span>'+(of.n===1?'dia seguido':'dias seguidos')+'<small>'+(of.hoje?'Hoje já conta':(of.n?'Conclua um bloco hoje para manter':'Conclua um bloco hoje para começar'))+'</small></span></div><ol class="week" aria-label="Últimos 7 dias">';
+  h+='<div class="streak'+(of.n?' on':'')+'"><div class="streak-n"><b>'+of.n+'</b><span>'+(of.n===1?'dia seguido':'dias seguidos')+'<small>'+(of.hoje?'Hoje já conta':(of.n?'Registre um estudo hoje para manter':'Registre um estudo hoje para começar'))+'</small></span></div><ol class="week" aria-label="Últimos 7 dias">';
   for(var w=6; w>=0; w--){
     var dw=new Date(); dw.setDate(dw.getDate()-w);
     h+='<li class="'+(of.dias[iso(dw)]?'on':'')+(w===0?' today':'')+'"><i></i>'+INI[dw.getDay()]+'</li>';
   }
   h+='</ol></div>';
-  var OBJ=[['t','Estudo teórico'],['q','Mínimo de '+MIN_Q+' questões']], nObj=(state.obj.t?1:0)+(state.obj.q?1:0);
-  h+='<section class="card"><h2 class="goals-head">Objetivos mínimos<span>'+nObj+' de 2</span></h2><ul class="goals">';
-  OBJ.forEach(function(o){
-    var ok=!!state.obj[o[0]];
-    h+='<li><label class="'+(ok?'ck':'')+'" for="obj-'+o[0]+'"><input type="checkbox" id="obj-'+o[0]+'" data-obj="'+o[0]+'"'+(ok?' checked':'')+'><span>'+o[1]+'</span></label></li>';
-  });
-  h+='</ul></section>';
   h+='<section class="card now" data-g="'+s.g+'">';
   h+='<div><div class="eyebrow">Bloco '+(state.pos+1)+' de '+N+' · Volta '+state.volta+' <span class="chip">'+GRUPO[s.g]+'</span><span class="chip p'+s.p+'">'+PRIO[s.p]+'</span></div>';
   h+='<h1>'+esc(s.nome)+'</h1></div>';
-  h+='<p class="topic">'+esc(nomeItem(it))+(it?' '+stars(it[2]):'')+'<small>'+(it ? 'Conteúdo '+idx+' de '+s.itens.length+' da matéria' : 'Todos os conteúdos desta matéria já foram vistos')+'</small></p>';
-  h+='<div class="timer"><div class="timer-row"><div><div class="clock" id="clock">60:00</div><div class="phase" id="phase"></div></div>';
-  h+='<div class="tbtns"><button class="btn" data-act="timer">'+(timer.run?'Pausar':(decorrido()>0&&decorrido()<TOTAL?'Continuar':'Iniciar 60 min'))+'</button>';
-  if(decorrido()>0) h+='<button class="btn ghost" data-act="timer-zerar">Zerar</button>';
-  h+='</div></div><div class="segs">';
-  FASES.forEach(function(f,i){ h+='<div class="seg" style="flex:'+f[1]+'"><i id="seg'+i+'"></i></div>'; });
-  h+='</div><div class="seg-labels">';
-  FASES.forEach(function(f){ h+='<span style="flex:'+f[1]+'">'+f[0]+' '+f[1]+'</span>'; });
-  h+='</div></div>';
+  h+='<p class="topic">'+esc(nomeItem(it))+(it?' '+stars(it[2]):'')+'<small>'+(it ? 'Conteúdo '+idx+' de '+s.itens.length+' da matéria. Fique nele até zerar.' : 'Todos os conteúdos desta matéria já foram zerados. Faça questões de revisão e avance.')+'</small></p>';
+  var gu = it ? GUIA[it[0]] : null;
+  if(gu){
+    h+='<div class="guia"><h3>O que o Cebraspe cobra</h3><p>'+esc(gu[0])+'</p><h3>Pesquise exatamente</h3><ul class="busca">';
+    gu[1].forEach(function(t){ h+='<li><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(t)+'" target="_blank" rel="noopener">'+esc(t)+'</a></li>'; });
+    h+='</ul></div>';
+  }
+  if(it){
+    var et=state.etapas[it[0]]||{}, ETP=[['t','Teoria só deste tópico (aula ou PDF)'],['q','Questões Cebraspe deste assunto no TEC'],['r','Revisar os erros e anotar o porquê']];
+    var nEt=(et.t?1:0)+(et.q?1:0)+(et.r?1:0);
+    h+='<div class="etapas"><h3 class="goals-head">Para zerar este conteúdo<span>'+nEt+' de 3</span></h3><ul class="goals">';
+    ETP.forEach(function(o){
+      var ok=!!et[o[0]];
+      h+='<li><label class="'+(ok?'ck':'')+'" for="et-'+o[0]+'"><input type="checkbox" id="et-'+o[0]+'" data-et="'+o[0]+'" data-id="'+it[0]+'"'+(ok?' checked':'')+'><span>'+o[1]+'</span></label></li>';
+    });
+    h+='</ul></div>';
+  }
   if(!ui.concluindo){
-    h+='<button class="btn primary" data-act="abrir">Concluir bloco</button>';
+    if(it){
+      h+='<button class="btn primary" data-act="abrir" data-m="zerar">Zerei este conteúdo</button>';
+      h+='<button class="btn" data-act="abrir" data-m="sessao">Registrar o estudo de hoje (continuo nele)</button>';
+    } else {
+      h+='<button class="btn primary" data-act="abrir" data-m="zerar">Avançar para a próxima matéria</button>';
+    }
     if(state.pos>0 || state.volta>1) h+='<button class="btn ghost back" data-act="voltar">← Voltar ao bloco anterior</button>';
   } else {
     h+='<div class="finish"><p>Quantas questões você fez? (opcional)</p><div class="fields">';
@@ -459,12 +572,8 @@ function telaHoje(){
     h+='<label class="field" for="ina">Acertos<input id="ina" type="number" inputmode="numeric" min="0" value="'+esc(ui.a)+'"></label></div>';
     if(ui.erro) h+='<p class="err" role="alert">'+esc(ui.erro)+'</p>';
     h+='<div class="choices">';
-    if(it){
-      h+='<button class="btn primary" data-act="fim">Terminei este conteúdo</button>';
-      h+='<button class="btn" data-act="cont">Continuo nele no próximo bloco de '+esc(s.nome)+'</button>';
-    } else {
-      h+='<button class="btn primary" data-act="cont">Registrar e avançar</button>';
-    }
+    if(ui.modo==='sessao') h+='<button class="btn primary" data-act="sessao">Registrar e continuar neste conteúdo</button>';
+    else h+='<button class="btn primary" data-act="fim">'+(it?'Confirmar: zerei e vou para o próximo':'Registrar e avançar')+'</button>';
     h+='<button class="btn ghost" data-act="cancelar">Cancelar</button></div></div>';
   }
   h+='</section>';
@@ -480,7 +589,7 @@ function telaHoje(){
 }
 
 function telaCiclo(){
-  var h='<section class="card"><h2>Volta '+state.volta+' · 1 bloco = 1 hora</h2><div class="rows">';
+  var h='<section class="card"><h2>Volta '+state.volta+' · 1 bloco = 1 conteúdo zerado</h2><div class="rows">';
   for(var i=0;i<N;i++){
     var s=S[CICLO[i]], cls=i<state.pos?'done':(i===state.pos?'cur':''), sub, st, subSt=0;
     if(i<state.pos){
@@ -499,7 +608,7 @@ function telaCiclo(){
     h+='</div>';
   }
   h+='</div></section>';
-  h+='<p class="reset">Terminou o bloco '+N+'? O ciclo volta ao 1. Dia perdido não vira dívida: siga do próximo bloco.</p>';
+  h+='<p class="reset">O ciclo só anda quando você zera o conteúdo, sem relógio. Terminou o bloco '+N+'? Ele volta ao 1.</p>';
   return h;
 }
 
@@ -561,12 +670,24 @@ function render(){
 }
 
 /* ---------- Ações ---------- */
+function sessao(){
+  var q=parseInt(ui.q,10)||0, a=parseInt(ui.a,10)||0;
+  if(q<0||a<0){ ui.erro='Use números a partir de zero.'; render(); return; }
+  if(a>q){ ui.erro='Os acertos não podem passar do número de questões.'; render(); return; }
+  var sid=CICLO[state.pos], it=proximo(sid,0);
+  ui.undo=JSON.stringify(state); ui.undoMsg='Estudo de hoje registrado. Você continua neste conteúdo.';
+  state.log.push({d:iso(new Date()), v:state.volta, b:state.pos, s:sid, c:it?it[0]:null, q:q, a:a, f:0, x:1});
+  if(state.log.length>300) state.log=state.log.slice(-300);
+  ui.concluindo=false; ui.q=''; ui.a=''; ui.erro='';
+  commit(); window.scrollTo(0,0);
+}
+
 function concluir(fim){
   var q=parseInt(ui.q,10)||0, a=parseInt(ui.a,10)||0;
   if(q<0||a<0){ ui.erro='Use números a partir de zero.'; render(); return; }
   if(a>q){ ui.erro='Os acertos não podem passar do número de questões.'; render(); return; }
   var sid=CICLO[state.pos], it=proximo(sid,0);
-  ui.undo=JSON.stringify(state);
+  ui.undo=JSON.stringify(state); ui.undoMsg='Conteúdo zerado. Este é o próximo.';
   state.log.push({d:iso(new Date()), v:state.volta, b:state.pos, s:sid, c:it?it[0]:null, q:q, a:a, f:fim?1:0});
   if(state.log.length>300) state.log=state.log.slice(-300);
   if(fim && it) state.feitos[it[0]]=1;
@@ -581,8 +702,8 @@ function voltar(){
   if(state.pos===0 && state.volta<=1) return;
   var np=state.pos-1, nv=state.volta;
   if(np<0){ np=N-1; nv--; }
-  var ult=state.log[state.log.length-1];
-  if(ult && ult.b===np && ult.v===nv){ state.log.pop(); if(ult.f && ult.c) delete state.feitos[ult.c]; }
+  var ult=null; for(var k=state.log.length-1;k>=0;k--){ var e=state.log[k]; if(e.b===np && e.v===nv && !e.x){ ult=e; state.log.splice(k,1); break; } }
+  if(ult){ if(ult.f && ult.c) delete state.feitos[ult.c]; }
   state.pos=np; state.volta=nv; state.obj={t:0,q:0};
   ui.undo=null; ui.concluindo=false; ui.q=''; ui.a=''; ui.erro='';
   zerarTimer(); ligarTick(); commit();
@@ -598,10 +719,11 @@ document.addEventListener('click', function(ev){
     lsSet(TKEY,timer); ligarTick(); render();
   }
   else if(act==='timer-zerar'){ zerarTimer(); ligarTick(); render(); }
-  else if(act==='abrir'){ ui.concluindo=true; ui.erro=''; render(); }
+  else if(act==='abrir'){ ui.concluindo=true; ui.modo=b.getAttribute('data-m')||'zerar'; ui.erro=''; render(); }
   else if(act==='cancelar'){ ui.concluindo=false; ui.erro=''; render(); }
   else if(act==='voltar'){ voltar(); }
   else if(act==='fim'){ concluir(true); }
+  else if(act==='sessao'){ sessao(); }
   else if(act==='cont'){ concluir(false); }
   else if(act==='desfazer'){ if(ui.undo){ state=normalizar(JSON.parse(ui.undo)); ui.undo=null; commit(); } }
   else if(act==='sel'){ var i=+b.getAttribute('data-i'); ui.sel=(ui.sel===i?-1:i); render(); }
@@ -610,11 +732,13 @@ document.addEventListener('click', function(ev){
   else if(act==='zerar'){ ui.zerar=true; render(); }
   else if(act==='zerar-nao'){ ui.zerar=false; render(); }
   else if(act==='ordem-padrao'){ delete state.ordem[b.getAttribute('data-s')]; ui.undo=null; commit(); }
-  else if(act==='zerar-sim'){ state={v:2,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
+  else if(act==='zerar-sim'){ state={v:2,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
 });
 document.addEventListener('change', function(ev){
   var ob=ev.target.getAttribute && ev.target.getAttribute('data-obj');
   if(ob){ state.obj[ob]=ev.target.checked?1:0; commit(); return; }
+  var etp=ev.target.getAttribute && ev.target.getAttribute('data-et');
+  if(etp){ var eid=ev.target.getAttribute('data-id'); var e=state.etapas[eid]||{t:0,q:0,r:0}; e[etp]=ev.target.checked?1:0; state.etapas[eid]=e; commit(); return; }
   var id=ev.target.getAttribute && ev.target.getAttribute('data-item'); if(!id) return;
   if(ev.target.checked) state.feitos[id]=1; else delete state.feitos[id];
   ui.undo=null; commit();
