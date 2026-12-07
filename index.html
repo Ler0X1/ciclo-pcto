@@ -54,7 +54,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:540px;margin:0 auto;padding:14px 16px 96px;display:flex;flex-direction:column;gap:14px}
+.wrap{max-width:540px;margin:0 auto;padding:14px 16px 160px;display:flex;flex-direction:column;gap:14px}
 
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
@@ -228,6 +228,15 @@ body.arrastando{cursor:grabbing}
 .recl .rp small{font-size:12px;color:var(--muted)}
 .recl .rone{color:var(--muted);font-size:14px}
 
+/* Caixa flutuante "Estudei hoje" */
+.hojebox{position:fixed;left:0;right:0;bottom:62px;pointer-events:none;z-index:20}
+.hojebox .inner{max-width:540px;margin:0 auto;padding:0 16px;display:flex;justify-content:flex-end}
+.estudei{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;border:2px solid var(--warn);background:var(--surface);color:var(--warn);font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.estudei input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:2px solid currentColor;border-radius:6px;display:grid;place-content:center;background:transparent;cursor:pointer}
+.estudei input:checked{background:var(--ok);border-color:var(--ok)}
+.estudei input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.estudei.on{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb, var(--ok) 12%, var(--surface))}
+
 /* Abas */
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line)}
 .tabs div{max-width:540px;margin:0 auto;display:flex}
@@ -257,6 +266,7 @@ body.arrastando{cursor:grabbing}
   <div class="install" id="install" hidden><span>Instale o app no celular</span><button class="btn" id="installBtn" type="button">Instalar</button></div>
   <main id="app"></main>
 </div>
+<div class="hojebox" id="hojebox"></div>
 <nav class="tabs" aria-label="Seções"><div id="tabs"></div></nav>
 
 <script>
@@ -436,7 +446,7 @@ SUBJ.forEach(function(s){ S[s.id]=s; s.itens.forEach(function(it){ NOME[it[0]]=i
 
 /* ---------- Estado ---------- */
 var KEY='ciclo-pcto-v1', TKEY='ciclo-pcto-timer', UKEY='ciclo-pcto-aba';
-function padrao(){ return {v:2, ts:0, pos:1, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, ordem:{}, log:[]}; }
+function padrao(){ return {v:2, ts:0, pos:1, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, log:[]}; }
 function normalizar(o){
   if(!o || typeof o!=='object') return padrao();
   var antigo = !(o.v>=2), pos0 = o.pos;
@@ -450,9 +460,15 @@ function normalizar(o){
     obj: {t:(o.obj && o.obj.t)?1:0, q:(o.obj && o.obj.q)?1:0},
     etapas: limparEtapas(o.etapas),
     rev: limparRev(o.rev),
+    dias: limparDias(o.dias),
     ordem: limparOrdem(o.ordem),
     log: Array.isArray(o.log) ? o.log.slice(-300).map(function(e){ var c=Object.assign({}, e); if(antigo && Number.isInteger(c.b) && c.b<OLD2NEW.length) c.b=OLD2NEW[c.b]; return c; }) : []
   };
+}
+function limparDias(e){
+  var r={}; if(!e || typeof e!=='object') return r;
+  Object.keys(e).forEach(function(k){ if(/^\d{4}-\d{2}-\d{2}$/.test(k) && e[k]) r[k]=1; });
+  return r;
 }
 function limparRev(e){
   var r={}; if(!e || typeof e!=='object') return r;
@@ -528,8 +544,10 @@ function revisoes(){
 function inicioSemana(){ var d=new Date(); d.setDate(d.getDate()-((d.getDay()+6)%7)); return iso(d); }
 /* Ofensiva: dias seguidos com pelo menos um bloco concluído. Hoje ainda sem bloco não quebra a sequência. */
 function ofensiva(){
-  var dias={}; state.log.forEach(function(e){ if(e.d) dias[e.d]=1; });
-  var d=new Date(), hoje=!!dias[iso(d)], n=0;
+  var dias={}, h0=iso(new Date());
+  state.log.forEach(function(e){ if(e.d && e.d!==h0) dias[e.d]=1; });
+  Object.keys(state.dias).forEach(function(k){ dias[k]=1; });
+  var d=new Date(), hoje=!!dias[h0], n=0;
   if(!hoje) d.setDate(d.getDate()-1);
   while(dias[iso(d)]){ n++; d.setDate(d.getDate()-1); }
   return {n:n, hoje:hoje, dias:dias};
@@ -573,7 +591,7 @@ function telaHoje(){
   var h='';
   if(ui.undo) h+='<div class="notice" role="status"><span>'+(ui.undoMsg||'Conteúdo zerado. Este é o próximo.')+'</span><button class="btn" data-act="desfazer">Desfazer</button></div>';
   var of=ofensiva(), INI=['D','S','T','Q','Q','S','S'];
-  h+='<div class="streak'+(of.n?' on':'')+'"><div class="streak-n"><b>'+of.n+'</b><span>'+(of.n===1?'dia seguido':'dias seguidos')+'<small>'+(of.hoje?'Hoje já conta':(of.n?'Registre um estudo hoje para manter':'Registre um estudo hoje para começar'))+'</small></span></div><ol class="week" aria-label="Últimos 7 dias">';
+  h+='<div class="streak'+(of.n?' on':'')+'"><div class="streak-n"><b>'+of.n+'</b><span>'+(of.n===1?'dia seguido':'dias seguidos')+'<small>'+(of.hoje?'Hoje já conta':(of.n?'Marque “Estudei hoje” para manter':'Marque “Estudei hoje” para começar'))+'</small></span></div><ol class="week" aria-label="Últimos 7 dias">';
   for(var w=6; w>=0; w--){
     var dw=new Date(); dw.setDate(dw.getDate()-w);
     h+='<li class="'+(of.dias[iso(dw)]?'on':'')+(w===0?' today':'')+'"><i></i>'+INI[dw.getDay()]+'</li>';
@@ -724,6 +742,8 @@ function render(){
     t+='<button class="tab" data-act="tab" data-t="'+x[0]+'"'+(ui.tab===x[0]?' aria-current="page"':'')+'>'+x[1]+'</button>';
   });
   document.getElementById('tabs').innerHTML=t;
+  var hj=!!state.dias[iso(new Date())];
+  document.getElementById('hojebox').innerHTML='<div class="inner"><label class="estudei'+(hj?' on':'')+'" for="estudei"><input type="checkbox" id="estudei" data-estudei="1"'+(hj?' checked':'')+'><span>'+(hj?'Estudei hoje':'Não estudei hoje')+'</span></label></div>';
   pintarTimer();
 }
 
@@ -735,6 +755,7 @@ function sessao(){
   var sid=CICLO[state.pos], it=proximo(sid,0);
   ui.undo=JSON.stringify(state); ui.undoMsg='Estudo de hoje registrado. Você continua neste conteúdo.';
   state.log.push({d:iso(new Date()), v:state.volta, b:state.pos, s:sid, c:it?it[0]:null, q:q, a:a, f:0, x:1});
+  state.dias[iso(new Date())]=1;
   if(state.log.length>300) state.log=state.log.slice(-300);
   ui.concluindo=false; ui.q=''; ui.a=''; ui.erro='';
   commit(); window.scrollTo(0,0);
@@ -747,6 +768,7 @@ function concluir(fim){
   var sid=CICLO[state.pos], it=proximo(sid,0);
   ui.undo=JSON.stringify(state); ui.undoMsg='Conteúdo zerado. Este é o próximo.';
   state.log.push({d:iso(new Date()), v:state.volta, b:state.pos, s:sid, c:it?it[0]:null, q:q, a:a, f:fim?1:0});
+  state.dias[iso(new Date())]=1;
   if(state.log.length>300) state.log=state.log.slice(-300);
   if(fim && it){ state.feitos[it[0]]=1; state.rev[it[0]]={z:iso(new Date()), k:0}; var z0=iso(new Date()); ui.undoMsg='Conteúdo zerado. Revisões marcadas para '+REV_DIAS.map(function(n){ return ddmm(somaDias(z0,n)); }).join(', ')+'.'; }
   state.pos++; if(state.pos>=N){ state.pos=0; state.volta++; }
@@ -788,7 +810,7 @@ document.addEventListener('click', function(ev){
       ui.undo=JSON.stringify(state);
       state.log.push({d:iso(new Date()), v:state.volta, b:-1, s:sidDe(rid), c:rid, q:0, a:0, f:0, x:1, r:rv.k+1});
       if(state.log.length>300) state.log=state.log.slice(-300);
-      rv.k++;
+      rv.k++; state.dias[iso(new Date())]=1;
       ui.undoMsg = rv.k>=3 ? 'Última revisão feita. '+NOME[rid]+' está consolidado.' : 'Revisão feita. A próxima é em '+ddmm(somaDias(rv.z, REV_DIAS[rv.k]))+'.';
       commit();
     }
@@ -801,11 +823,12 @@ document.addEventListener('click', function(ev){
   else if(act==='zerar'){ ui.zerar=true; render(); }
   else if(act==='zerar-nao'){ ui.zerar=false; render(); }
   else if(act==='ordem-padrao'){ delete state.ordem[b.getAttribute('data-s')]; ui.undo=null; commit(); }
-  else if(act==='zerar-sim'){ state={v:2,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
+  else if(act==='zerar-sim'){ state={v:2,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
 });
 document.addEventListener('change', function(ev){
   var ob=ev.target.getAttribute && ev.target.getAttribute('data-obj');
   if(ob){ state.obj[ob]=ev.target.checked?1:0; commit(); return; }
+  if(ev.target.getAttribute && ev.target.getAttribute('data-estudei')){ var hk=iso(new Date()); if(ev.target.checked) state.dias[hk]=1; else delete state.dias[hk]; commit(); return; }
   var etp=ev.target.getAttribute && ev.target.getAttribute('data-et');
   if(etp){ var eid=ev.target.getAttribute('data-id'); var e=state.etapas[eid]||{t:0,q:0,r:0}; e[etp]=ev.target.checked?1:0; state.etapas[eid]=e; commit(); return; }
   var id=ev.target.getAttribute && ev.target.getAttribute('data-item'); if(!id) return;
