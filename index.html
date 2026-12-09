@@ -190,6 +190,9 @@ body.arrastando{cursor:grabbing}
 .next{font-size:12px;font-weight:600;color:var(--ink);background:var(--accent-soft);border-radius:999px;padding:1px 9px;flex:none;align-self:center}
 .reset{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 
+/* Resumo */
+.resumo{width:100%;box-sizing:border-box;margin-top:10px;font:13px/1.45 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+
 /* Revisões */
 .revcard{background:var(--rev-soft);border:2px solid var(--rev);}
 .revcard h2{color:var(--rev-ink);display:flex;justify-content:space-between;align-items:center}
@@ -685,6 +688,7 @@ function telaCiclo(){
   }
   h+='</div></section>';
   h+='<p class="reset">O ciclo só anda quando você zera o conteúdo, sem relógio. Terminou o bloco '+N+'? Ele volta ao 1.</p>';
+  h+='<section class="card"><h2>Mandar meu progresso para o Claude</h2><p class="note">Copia um resumo do seu andamento (conteúdos zerados, dias estudados, questões e revisões) para você colar na conversa.</p><button class="btn" data-act="exportar">Copiar resumo</button>'+(ui.resumo?'<textarea class="resumo" readonly rows="10">'+esc(ui.resumo)+'</textarea>':'')+'</section>';
   return h;
 }
 
@@ -732,6 +736,30 @@ function telaAssuntos(){
   });
   h+='<p class="reset">Ficaram de fora Ética, Medicina Legal e Administração Geral, que não estão no seu ciclo.</p>';
   return h;
+}
+
+function resumoProgresso(){
+  var hoje=iso(new Date()), L=[];
+  var tot=0, fz=0;
+  SUBJ.forEach(function(s){ var f=s.itens.filter(function(it){ return state.feitos[it[0]]; }).length; tot+=s.itens.length; fz+=f; });
+  L.push('PROGRESSO CICLO PC-TO ('+hoje+')');
+  L.push('Volta '+state.volta+', bloco '+(state.pos+1)+' de '+CICLO.length+' ('+(S[CICLO[state.pos]]?S[CICLO[state.pos]].nome:'')+')');
+  L.push('Conteúdos zerados: '+fz+' de '+tot);
+  SUBJ.forEach(function(s){
+    var f=s.itens.filter(function(it){ return state.feitos[it[0]]; });
+    L.push('- '+s.nome+': '+f.length+'/'+s.itens.length+(f.length?' ('+f.map(function(it){ return it[1]; }).join('; ')+')':''));
+  });
+  var dias={}; Object.keys(state.dias).forEach(function(k){ dias[k]=1; }); state.log.forEach(function(e){ if(e.d) dias[e.d]=1; });
+  var ks=Object.keys(dias).sort();
+  var n14=0, n30=0; for(var i=0;i<30;i++){ var d=somaDias(hoje,-i); if(dias[d]){ n30++; if(i<14) n14++; } }
+  L.push('Dias com estudo: '+n14+' nos últimos 14, '+n30+' nos últimos 30 (primeiro registro: '+(ks[0]||'nenhum')+')');
+  var zer=state.log.filter(function(e){ return e.f && e.c; });
+  L.push('Conteúdos zerados pelo app (com data): '+zer.length+(zer.length?' — '+zer.slice(-10).map(function(e){ return e.d+' '+NOME[e.c]; }).join('; '):''));
+  var q=0,a=0; state.log.forEach(function(e){ q+=e.q||0; a+=e.a||0; });
+  L.push('Questões registradas: '+q+(q?' ('+Math.round(a/q*100)+'% de acerto)':''));
+  var RV=revisoes(), feitas=state.log.filter(function(e){ return e.r; }).length;
+  L.push('Revisões: '+feitas+' feitas, '+RV.hoje.length+' pendentes hoje ou atrasadas, '+RV.prox.length+' agendadas');
+  return L.join('\n');
 }
 
 function render(){
@@ -804,6 +832,11 @@ document.addEventListener('click', function(ev){
   else if(act==='voltar'){ voltar(); }
   else if(act==='fim'){ concluir(true); }
   else if(act==='sessao'){ sessao(); }
+  else if(act==='exportar'){
+    ui.resumo=resumoProgresso();
+    try{ navigator.clipboard.writeText(ui.resumo).then(function(){ ui.copiado=1; }, function(){}); }catch(e){}
+    render();
+  }
   else if(act==='revfeita'){
     var rid=b.getAttribute('data-id'), rv=state.rev[rid];
     if(rv && rv.k<3){
