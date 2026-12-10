@@ -313,7 +313,7 @@ var SUBJ = [
     ['pt9','Significação das palavras',2],['pt11','Redação oficial (Manual de Redação da Presidência)',3],
     ['pt12','Tipologia e gêneros textuais',2]]},
   {id:'dc', nome:'Direito Constitucional', g:'jur', p:2, itens:[
-    ['dc1','Direitos e garantias fundamentais (art. 5º e remédios)',5],['dc2','Segurança pública (art. 144)',5],
+    ['dc1','Direitos e garantias fundamentais (art. 5º)',5],['dc9','Remédios constitucionais (HC, MS, HD, MI e ação popular)',5],['dc2','Segurança pública (art. 144)',5],
     ['dc8','Ordem social (seguridade, família, criança e indígenas)',3],['dc6','Organização do Estado e princípios fundamentais',3],
     ['dc4','Direitos sociais, nacionalidade e direitos políticos',3],['dc5','Administração pública (arts. 37 a 41)',2],['dc7','Poderes',2]]},
   {id:'lpe', nome:'Legislação Penal Especial', g:'jur', p:2, itens:[
@@ -389,7 +389,8 @@ pt10:['A pergunta é sempre: a troca mantém a correção gramatical e o sentido
 pt9:['Sinônimo de uma palavra dentro do contexto, sentido denotativo x conotativo e se uma substituição mantém o sentido.',['significação das palavras sinônimo no contexto']],
 pt11:['Manual de Redação da Presidência (3ª ed., 2018): atributos (clareza, concisão, impessoalidade, formalidade), pronomes de tratamento, padrão ofício, fechos (Respeitosamente / Atenciosamente) e e-mail como documento oficial.',['Manual de Redação da Presidência resumo','pronomes de tratamento redação oficial']],
 pt12:['Reconhecer o tipo predominante do texto (narrativo, descritivo, dissertativo-argumentativo, expositivo, injuntivo) e o gênero.',['tipologia textual Cebraspe']],
-dc1:['Art. 5º na letra da lei: inviolabilidade do domicílio (flagrante, desastre, socorro; ordem judicial só de dia), sigilo das comunicações, reunião, direitos do preso, penas proibidas, extradição, júri; remédios constitucionais (HC, MS, HD, MI, ação popular).',['art. 5º CF mais cobrados','remédios constitucionais quadro comparativo']],
+dc1:['Art. 5º na letra da lei: titulares (inclusive estrangeiros e pessoas jurídicas), igualdade, legalidade, inviolabilidade do domicílio (flagrante, desastre, socorro; com ordem judicial só de dia), sigilo das comunicações (interceptação só por ordem judicial, para investigação criminal), liberdade de reunião e de associação, direitos do preso (silêncio, comunicação da prisão, identificação), penas proibidas, extradição, júri, crimes inafiançáveis e imprescritíveis.',['art. 5º CF mais cobrados','inviolabilidade de domicílio art. 5º XI','crimes inafiançáveis e imprescritíveis CF']],
+dc9:['Habeas corpus (liberdade de locomoção, gratuito, qualquer pessoa impetra, sem advogado), mandado de segurança (direito líquido e certo, prazo de 120 dias; coletivo: quem pode impetrar), habeas data (informações pessoais), mandado de injunção (falta de norma regulamentadora) e ação popular (qualquer cidadão, isenta de custas salvo má-fé). O Cebraspe troca as características de um remédio pelas de outro.',['remédios constitucionais quadro comparativo','mandado de segurança coletivo legitimados','habeas data x mandado de injunção']],
 dc2:['Art. 144: rol de órgãos (inclui polícia penal), polícia civil dirigida por delegado de carreira, polícia judiciária e apuração de infrações (exceto militares), subordinação ao governador, guardas municipais e decisões do STF (estado não cria órgão fora do rol).',['art. 144 CF polícia civil','segurança pública jurisprudência STF']],
 dc8:['Arts. 193 a 232: seguridade social (saúde, previdência, assistência), educação, família, criança, adolescente e idoso, indígenas.',['ordem social CF resumo','art. 227 CF criança e adolescente']],
 dc6:['Fundamentos, objetivos e princípios das relações internacionais (arts. 1º a 4º), forma federativa e repartição de competências (legislar sobre direito penal e processual é privativo da União, art. 22).',['princípios fundamentais arts. 1º a 4º','competência privativa da União art. 22']],
@@ -463,24 +464,39 @@ SUBJ.forEach(function(s){ S[s.id]=s; s.itens.forEach(function(it){ NOME[it[0]]=i
 
 /* ---------- Estado ---------- */
 var KEY='ciclo-pcto-v1', TKEY='ciclo-pcto-timer', UKEY='ciclo-pcto-aba';
-function padrao(){ return {v:2, ts:0, pos:1, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, log:[]}; }
+function padrao(){ return {v:2, mig:1, ts:0, pos:1, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, log:[]}; }
 function normalizar(o){
   if(!o || typeof o!=='object') return padrao();
   var antigo = !(o.v>=2), pos0 = o.pos;
+  var mig = Number(o.mig)||0;
   if(antigo && Number.isInteger(pos0) && pos0>=0 && pos0<OLD2NEW.length) pos0 = OLD2NEW[pos0];
   return {
     v:2,
     ts: Number(o.ts)||0,
     pos: (Number.isInteger(pos0) && pos0>=0 && pos0<N) ? pos0 : 0,
     volta: o.volta>0 ? Math.floor(o.volta) : 1,
-    feitos: (o.feitos && typeof o.feitos==='object') ? Object.assign({}, o.feitos) : {},
+    mig: 1,
+    feitos: migFeitos(o.feitos, mig),
     obj: {t:(o.obj && o.obj.t)?1:0, q:(o.obj && o.obj.q)?1:0},
     etapas: limparEtapas(o.etapas),
-    rev: limparRev(o.rev),
+    rev: limparRev(mig<1 && o.rev ? Object.assign({}, o.rev, {dc1:null}) : o.rev),
     dias: limparDias(o.dias),
-    ordem: limparOrdem(o.ordem),
+    ordem: limparOrdem(migOrdem(o.ordem, mig)),
     log: Array.isArray(o.log) ? o.log.slice(-300).map(function(e){ var c=Object.assign({}, e); if(antigo && Number.isInteger(c.b) && c.b<OLD2NEW.length) c.b=OLD2NEW[c.b]; return c; }) : []
   };
+}
+/* Migração 1 (10/12/2026): "Direitos fundamentais (art. 5º e remédios)" virou dois conteúdos.
+   O antigo dc1 deixa de contar como zerado e "Remédios constitucionais" (dc9) entra logo depois dele. */
+function migFeitos(f, mig){
+  var r=(f && typeof f==='object') ? Object.assign({}, f) : {};
+  if(mig<1) delete r.dc1;
+  return r;
+}
+function migOrdem(o, mig){
+  if(mig>=1 || !o || !Array.isArray(o.dc)) return o;
+  var r=Object.assign({}, o), l=o.dc.filter(function(id){ return id!=='dc9'; }), i=l.indexOf('dc1');
+  if(i>=0) l.splice(i+1, 0, 'dc9');
+  r.dc=l; return r;
 }
 function limparDias(e){
   var r={}; if(!e || typeof e!=='object') return r;
@@ -513,6 +529,7 @@ function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ r
 function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
 var state = normalizar(lsGet(KEY));
+(function(){ var raw=lsGet(KEY); if(raw && !(raw.mig>=1)) lsSet(KEY, state); })();
 var timer = lsGet(TKEY) || {run:false, base:0, t0:0};
 /* Assuntos recorrentes: 5 provas de Agente/Investigador de Polícia Civil do Cebraspe (PC-PE 2024, PC-PB 2022, PC-RO 2022, PC-AL 2021, PC-SE 2021), 460 questões. */
 var RECORR = [{"id": "pt", "g": "bas", "nome": "Língua Portuguesa", "q": 65, "pv": 5, "c": [["Interpretação de texto", 15], ["Reescrita e substituição", 13], ["Coesão (conectores e referência)", 6], ["Redação oficial", 6], ["Sintaxe", 6], ["Pontuação", 5]]}, {"id": "pp", "g": "jur", "nome": "Processo Penal", "q": 45, "pv": 5, "c": [["Inquérito policial", 22], ["Prisões e medidas cautelares", 14], ["Provas", 4], ["Princípios e normas gerais", 2], ["Ação penal", 1], ["Juizados Especiais Criminais", 1]]}, {"id": "inf", "g": "bas", "nome": "Informática", "q": 44, "pv": 5, "c": [["Office (Word, Excel, PowerPoint)", 10], ["Segurança da informação", 9], ["Redes e internet", 8], ["Computação em nuvem", 5], ["Windows", 4], ["IA e ciência de dados", 2]]}, {"id": "dp", "g": "jur", "nome": "Direito Penal", "q": 39, "pv": 5, "c": [["Crimes contra a pessoa", 10], ["Crimes contra a Administração Pública", 9], ["Crimes contra o patrimônio", 6], ["Teoria do crime (dolo, erro, excludentes, concurso)", 6], ["Aplicação da lei penal", 2], ["Crimes contra a dignidade sexual", 2]]}, {"id": "ct", "g": "bas", "nome": "Contabilidade", "q": 38, "pv": 4, "c": [["Operações (depreciação, provisões)", 6], ["Conceitos e patrimônio", 5], ["Atos e fatos administrativos", 4], ["Balancete", 4], ["Balanço patrimonial", 4], ["DRE", 4]]}, {"id": "dc", "g": "jur", "nome": "Direito Constitucional", "q": 37, "pv": 5, "c": [["Direitos e garantias fundamentais", 12], ["Segurança pública (art. 144)", 9], ["Direitos sociais", 4], ["Ordem social", 4], ["Organização do Estado e princípios fundamentais", 4], ["Direitos políticos", 2]]}, {"id": "adm", "g": "jur", "nome": "Direito Administrativo", "q": 29, "pv": 5, "c": [["Poderes administrativos", 7], ["Responsabilidade civil do Estado", 7], ["Licitações", 4], ["Organização administrativa", 4], ["Agentes públicos", 2], ["Atos administrativos", 2]]}, {"id": "lpc", "g": "jur", "nome": "Legislação estadual (PC-TO)", "q": 27, "pv": 5, "c": [["Legislação estadual", 27]]}, {"id": "es", "g": "bas", "nome": "Estatística", "q": 23, "pv": 4, "c": [["Probabilidade e distribuições", 7], ["Inferência", 6], ["Amostragem", 5], ["Estatística descritiva", 4], ["Correlação e regressão", 1]]}, {"id": "lpe", "g": "jur", "nome": "Legislação Penal Especial", "q": 23, "pv": 3, "c": [["Abuso de autoridade", 5], ["Lei de Drogas", 4], ["Lavagem de dinheiro", 3], ["ECA", 2], ["Organizações criminosas", 2], ["Crimes contra a ordem tributária", 1]]}, {"id": "rl", "g": "bas", "nome": "Raciocínio Lógico", "q": 19, "pv": 4, "c": [["Problemas aritméticos e sequências", 9], ["Lógica proposicional", 6], ["Contagem e probabilidade", 2], ["Argumentação", 1], ["Conjuntos", 1]]}, {"id": "dh", "g": "jur", "nome": "Direitos Humanos", "q": 19, "pv": 4, "c": [["Convenção Americana (Pacto de San José)", 7], ["Direitos humanos na CF", 5], ["Teoria geral e evolução histórica", 5], ["Política Nacional de Direitos Humanos", 1], ["Sistema ONU e tratados internacionais", 1]]}, {"id": "cr", "g": "bas", "nome": "Conhecimentos Regionais", "q": 18, "pv": 2, "c": [["História e geografia do estado", 18]]}];
@@ -874,7 +891,7 @@ document.addEventListener('click', function(ev){
   else if(act==='zerar'){ ui.zerar=true; render(); }
   else if(act==='zerar-nao'){ ui.zerar=false; render(); }
   else if(act==='ordem-padrao'){ delete state.ordem[b.getAttribute('data-s')]; ui.undo=null; commit(); }
-  else if(act==='zerar-sim'){ state={v:2,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
+  else if(act==='zerar-sim'){ state={v:2,mig:1,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
 });
 document.addEventListener('change', function(ev){
   var ob=ev.target.getAttribute && ev.target.getAttribute('data-obj');
