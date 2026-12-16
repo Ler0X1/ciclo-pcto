@@ -122,6 +122,7 @@ h2{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.08e
 .streak-n b{font-family:var(--display);font-weight:700;font-size:46px;line-height:.9;color:var(--muted);font-variant-numeric:tabular-nums}
 .streak.on .streak-n b{color:var(--accent)}
 .streak-n span{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;line-height:1.15}
+.streak-n small.total{margin-top:3px;font-size:12.5px}
 .streak-n small{display:block;font-family:var(--body);font-weight:400;font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted)}
 .week{list-style:none;margin:0;padding:0;display:flex;gap:7px}
 .week li{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted)}
@@ -625,7 +626,7 @@ function telaHoje(){
   var h='';
   if(ui.undo) h+='<div class="notice" role="status"><span>'+(ui.undoMsg||'Conteúdo zerado. Este é o próximo.')+'</span><button class="btn" data-act="desfazer">Desfazer</button></div>';
   var of=ofensiva(), INI=['D','S','T','Q','Q','S','S'];
-  h+='<div class="streak'+(of.n?' on':'')+'"><div class="streak-n"><b>'+of.n+'</b><span>'+(of.n===1?'dia seguido':'dias seguidos')+'<small>'+(of.hoje?'Hoje já conta':(of.n?'Marque “Estudei hoje” para manter':'Marque “Estudei hoje” para começar'))+'</small></span></div><ol class="week" aria-label="Últimos 7 dias">';
+  h+='<div class="streak'+(of.n?' on':'')+'"><div class="streak-n"><b>'+of.n+'</b><span>'+(of.n===1?'dia seguido':'dias seguidos')+'<small>'+(of.hoje?'Hoje já conta':(of.n?'Marque “Estudei hoje” para manter':'Marque “Estudei hoje” para começar'))+'</small>'+(function(){ var ks=Object.keys(of.dias).sort(); return ks.length?'<small class="total">'+ks.length+(ks.length===1?' dia estudado':' dias estudados')+' no total, desde '+ddmm(ks[0])+'</small>':''; })()+'</span></div><ol class="week" aria-label="Últimos 7 dias">';
   for(var w=6; w>=0; w--){
     var dw=new Date(); dw.setDate(dw.getDate()-w);
     h+='<li class="'+(of.dias[iso(dw)]?'on':'')+(w===0?' today':'')+'"><i></i>'+INI[dw.getDay()]+'</li>';
