@@ -266,6 +266,8 @@ body.arrastando{cursor:grabbing}
 
 .stars{color:var(--accent);letter-spacing:1px;font-size:.92em;white-space:nowrap;font-weight:400;text-decoration:none;display:inline-block}
 .topic .stars{font-size:16px}
+.novo{display:inline-block;background:#ea580c;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:999px;vertical-align:middle;margin-left:4px;font-style:normal}
+small.caiu{display:inline;color:var(--muted,#888);font-size:11.5px;margin-left:4px}
 .what .stars,.items .stars{display:inline-block;color:var(--accent);font-size:13px;margin-top:2px}
 .items .ck .stars{opacity:.55}
 .note{margin:0;font-size:14.5px;color:var(--muted)}
@@ -294,130 +296,129 @@ body.arrastando{cursor:grabbing}
 /* ---------- Dados do ciclo ---------- */
 var SUBJ = [
   {id:'inf', nome:'Informática', g:'bas', p:1, itens:[
-    ['inf1','Segurança da informação: princípios, autenticação multifator, criptografia, hash e malwares',5],
-    ['inf8','Redes aplicadas à investigação: IPv4/IPv6, portas, NAT/CGNAT, DNS, HTTP(S), SMTP, IMAP, VPN, proxy, Tor e registros de conexão',5],
-    ['inf9','Crimes cibernéticos e fraudes: engenharia social, phishing, invasão, SIM swap, fraudes de pagamento e deepfake',5],
-    ['inf5','Microsoft 365: Excel (fórmulas, funções, filtros, tabela dinâmica), Word e PowerPoint',4],
-    ['inf10','Evidência digital: metadados, preservação de dispositivos, hash e cadeia de custódia digital',4],
-    ['inf11','Legislação digital: Marco Civil, LGPD, Lei 12.737/2012 e Convenção de Budapeste',4],
-    ['inf2','Internet, intranet, navegadores, e-mail, sites de busca, redes sociais, deep e dark web',3],
-    ['inf6','Computação em nuvem e backup',3],
-    ['inf12','Dispositivos móveis: IMEI, SIM, eSIM, ERB, geolocalização e apps de mensagem',3],
-    ['inf13','Investigação em fontes abertas (OSINT)',3],
-    ['inf3','Windows 10 e 11: janelas, atalhos, pastas, compactação, permissões e configurações',3],
-    ['inf7','Dados e IA generativa: dados estruturados, bancos de dados, análise de vínculos e riscos da IA',2],
-    ['inf14','Criptoativos: blockchain, carteiras, chaves pública e privada e exchanges',2]]},
+    ['inf1','Segurança da informação: princípios, autenticação multifator, criptografia, hash e malwares',5,12],
+    ['inf2','Internet, intranet, navegadores, e-mail, sites de busca, redes sociais, deep e dark web',5,12],
+    ['inf8','Redes aplicadas à investigação: IPv4/IPv6, portas, NAT/CGNAT, DNS, HTTP(S), SMTP, IMAP, VPN, proxy, Tor e registros de conexão',4,11],
+    ['inf5','Microsoft 365: Excel (fórmulas, funções, filtros, tabela dinâmica), Word e PowerPoint',4,10],
+    ['inf7','Dados e IA generativa: dados estruturados, bancos de dados, análise de vínculos e riscos da IA',4,7],
+    ['inf6','Computação em nuvem e backup',3,6],
+    ['inf3','Windows 10 e 11: janelas, atalhos, pastas, compactação, permissões e configurações',3,5],
+    ['inf11','Legislação digital: Marco Civil, LGPD, Lei 12.737/2012 e Convenção de Budapeste',2,1],
+    ['inf9','Crimes cibernéticos e fraudes: engenharia social, phishing, invasão, SIM swap, fraudes de pagamento e deepfake',1,0],
+    ['inf10','Evidência digital: metadados, preservação de dispositivos, hash e cadeia de custódia digital',1,0],
+    ['inf12','Dispositivos móveis: IMEI, SIM, eSIM, ERB, geolocalização e apps de mensagem',1,0],
+    ['inf13','Investigação em fontes abertas (OSINT)',1,0],
+    ['inf14','Criptoativos: blockchain, carteiras, chaves pública e privada e exchanges',1,0]]},
   {id:'pt', nome:'Língua Portuguesa', g:'bas', p:1, itens:[
-    ['pt1','Interpretação de texto (treinar em todo bloco)',5],
-    ['pt8','Base: classes de palavras que mudam o sentido (pronomes, conjunções, preposições e verbos)',4],
-    ['pt3','Sintaxe do período simples (sujeito, verbo, complementos)',4],
-    ['pt7','Período composto (coordenação, subordinação e os usos do "que")',4],
-    ['pt4','Pontuação',4],
-    ['pt2','Coesão (referenciação, conectores) e tempos e modos verbais',4],
-    ['pt10','Reescrita de frases e parágrafos (junta tudo o que veio antes)',5],
-    ['pt11','Redação oficial (Manual de Redação da Presidência)',4],
-    ['pt5','Concordância, regência, crase e colocação pronominal',3],
-    ['pt9','Significação das palavras',3],
-    ['pt12','Tipologia, gêneros textuais e ortografia',2]]},
+    ['pt1','Interpretação de texto (treinar em todo bloco)',5,16],
+    ['pt10','Reescrita de frases e parágrafos (junta tudo o que veio antes)',4,14],
+    ['pt2','Coesão (referenciação, conectores) e tempos e modos verbais',4,9],
+    ['pt11','Redação oficial (Manual de Redação da Presidência)',4,9],
+    ['pt3','Sintaxe do período simples (sujeito, verbo, complementos)',3,7],
+    ['pt7','Período composto (coordenação, subordinação e os usos do "que")',3,7],
+    ['pt4','Pontuação',3,6],
+    ['pt5','Concordância, regência, crase e colocação pronominal',3,5],
+    ['pt9','Significação das palavras',3,5],
+    ['pt8','Base: classes de palavras que mudam o sentido (pronomes, conjunções, preposições e verbos)',3,null],
+    ['pt12','Tipologia, gêneros textuais e ortografia',2,4]]},
   {id:'rl', nome:'Matemática e Raciocínio Lógico', g:'bas', p:1, itens:[
-    ['rl5','Problemas aritméticos: regra de três, porcentagem, razão, proporção e divisão proporcional',5],
-    ['rl1','Proposições, conectivos e tabela-verdade',5],
-    ['rl2','Negações, equivalências e leis de De Morgan',4],
-    ['rl7','Princípios de contagem e probabilidade',4],
-    ['rl8','Equações e inequações de 1º e 2º graus e sistemas lineares',3],
-    ['rl3','Conjuntos e diagramas lógicos',3],
-    ['rl9','Lógica de primeira ordem (todo, algum, nenhum)',3],
-    ['rl10','Progressões aritméticas e geométricas',2],
-    ['rl11','Funções e gráficos',2],
-    ['rl12','Geometria, sistema de medidas e problemas matriciais',2],
-    ['rl4','Argumentação: analogias, inferências e conclusões',2]]},
+    ['rl5','Problemas aritméticos: regra de três, porcentagem, razão, proporção e divisão proporcional',5,9],
+    ['rl1','Proposições, conectivos e tabela-verdade',5,7],
+    ['rl2','Negações, equivalências e leis de De Morgan',5,7],
+    ['rl7','Princípios de contagem e probabilidade',4,4],
+    ['rl3','Conjuntos e diagramas lógicos',3,2],
+    ['rl9','Lógica de primeira ordem (todo, algum, nenhum)',2,1],
+    ['rl12','Geometria, sistema de medidas e problemas matriciais',2,1],
+    ['rl4','Argumentação: analogias, inferências e conclusões',2,1],
+    ['rl8','Equações e inequações de 1º e 2º graus e sistemas lineares',1,0],
+    ['rl10','Progressões aritméticas e geométricas',1,0],
+    ['rl11','Funções e gráficos',1,0]]},
   {id:'disc', nome:'Prova discursiva', g:'bas', p:1, itens:[
-    ['disc1','Estrutura do texto dissertativo em até 15 linhas',5],
-    ['disc2','Treino: 1 redação por semana com correção',5],
-    ['disc3','Temas prováveis ligados ao cargo',4]]},
-  {id:'pp', nome:'Processo Penal', g:'jur', p:2, itens:[
-    ['pp1','Inquérito policial',5],
-    ['pp4','Prisões, liberdade provisória, fiança, cautelares e prisão temporária',5],
-    ['pp3','Provas: corpo de delito, interrogatório, testemunhas, reconhecimento, acareação, busca e apreensão',5],
-    ['pp9','Investigação criminal conduzida pelo delegado (Lei 12.830/2013)',4],
-    ['pp8','Juizados Especiais Criminais (Lei 9.099/1995)',3],
-    ['pp2','Aplicação da lei processual no tempo, no espaço e às pessoas',2],
-    ['pp10','Disposições constitucionais aplicáveis ao processo penal',2]]},
-  {id:'dp', nome:'Direito Penal', g:'jur', p:2, itens:[
-    ['dp6','Crimes contra a pessoa (vida, lesões, honra, liberdade)',5],
-    ['dp7','Crimes contra o patrimônio',5],
-    ['dp10','Crimes contra a Administração Pública',5],
-    ['dp8','Crimes contra a dignidade sexual',3],
-    ['dp11','Princípios, crime x contravenção e aplicação da lei penal (tempo, espaço, prazos)',3]]},
-  {id:'lpe', nome:'Legislação Penal Especial', g:'jur', p:2, itens:[
-    ['lpe1','Lei de Drogas (11.343/2006)',5],
-    ['lpe5','Maria da Penha (11.340/2006)',4],
-    ['lpe3','Abuso de Autoridade (13.869/2019)',4],
-    ['lpe4','Estatuto do Desarmamento (10.826/2003)',4],
-    ['lpe8','ECA (crimes, ato infracional e infiltração virtual)',3],
-    ['lpe2','Organizações Criminosas (12.850/2013)',3],
-    ['lpe6','Crimes Hediondos e Tortura',3],
-    ['lpe10','Racismo (7.716/1989) e crimes de trânsito (CTB)',3],
-    ['lpe12','Lei Henry Borel: violência contra criança e adolescente (14.344/2022)',2],
-    ['lpe13','Crimes ambientais (9.605/1998)',2],
-    ['lpe14','Estatuto da Juventude (12.852/2013)',1]]},
-  {id:'dc', nome:'Direito Constitucional', g:'jur', p:2, itens:[
-    ['dc1','Direitos e garantias fundamentais (art. 5º)',5],
-    ['dc9','Remédios constitucionais (HC, MS, HD, MI e ação popular)',5],
-    ['dc2','Defesa do Estado: segurança pública (art. 144), estados de defesa e de sítio',5],
-    ['dc6','Princípios fundamentais e organização do Estado (União, estados, DF, municípios)',4],
-    ['dc5','Administração pública e servidores (arts. 37 a 41)',4],
-    ['dc7','Poderes Executivo, Legislativo e Judiciário',3],
-    ['dc4','Direitos sociais, nacionalidade e direitos políticos',2],
-    ['dc10','Funções essenciais à justiça: MP, advocacia pública e Defensoria',2],
-    ['dc11','Poder constituinte e aplicabilidade das normas constitucionais',2]]},
-  {id:'adm', nome:'Direito Administrativo', g:'jur', p:2, itens:[
-    ['adm5','Responsabilidade civil do Estado',5],
-    ['adm2','Poderes administrativos e abuso de poder',5],
-    ['adm1','Regime jurídico-administrativo, princípios e organização administrativa',4],
-    ['adm3','Atos administrativos',4],
-    ['adm4','Agentes públicos; cargo, emprego e função',3],
-    ['adm7','Licitações e contratos (Lei 14.133/2021)',3],
-    ['adm6','Controle da administração e improbidade administrativa',3],
-    ['adm8','Serviços públicos',2],
-    ['adm9','Processo administrativo (Lei 9.784/1999)',2]]},
-  {id:'ct', nome:'Contabilidade', g:'bas', p:2, itens:[
-    ['ct1','Conceitos, objetivos e patrimônio (equação patrimonial)',4],
-    ['ct2','Atos e fatos administrativos',4],
-    ['ct4','Escrituração e lançamentos; regimes de caixa e competência',4],
-    ['ct5','Operações contábeis (juros, tributos, folha, compras, vendas, provisões, depreciação)',4],
-    ['ct3','Contas, plano de contas, débito e crédito',3],
-    ['ct7','Balanço patrimonial',3],
-    ['ct8','Demonstração do resultado do exercício (DRE)',3],
-    ['ct6','Balancete de verificação',2],
-    ['ct9','Normas Brasileiras de Contabilidade',2]]},
+    ['disc1','Estrutura do texto dissertativo em até 15 linhas',5,null],
+    ['disc2','Treino: 1 redação por semana com correção',5,null],
+    ['disc3','Temas prováveis ligados ao cargo',4,null]]},
+  {id:'pp', nome:'Noções de Direito Processual Penal', g:'jur', p:2, itens:[
+    ['pp1','Inquérito policial',5,23],
+    ['pp4','Prisões, liberdade provisória, fiança, cautelares e prisão temporária',5,17],
+    ['pp3','Provas: corpo de delito, interrogatório, testemunhas, reconhecimento, acareação, busca e apreensão',4,7],
+    ['pp2','Aplicação da lei processual no tempo, no espaço e às pessoas',2,3],
+    ['pp8','Juizados Especiais Criminais (Lei 9.099/1995)',2,1],
+    ['pp9','Investigação criminal conduzida pelo delegado (Lei 12.830/2013)',1,0],
+    ['pp10','Disposições constitucionais aplicáveis ao processo penal',1,0]]},
+  {id:'dp', nome:'Noções de Direito Penal (com leis especiais)', g:'jur', p:2, itens:[
+    ['dp6','Crimes contra a pessoa (vida, lesões, honra, liberdade)',4,14],
+    ['dp10','Crimes contra a Administração Pública',4,11],
+    ['dp7','Crimes contra o patrimônio',3,8],
+    ['lpe1','Lei de Drogas (11.343/2006)',3,5],
+    ['lpe3','Abuso de Autoridade (13.869/2019)',3,5],
+    ['dp8','Crimes contra a dignidade sexual',2,3],
+    ['dp11','Princípios, crime x contravenção e aplicação da lei penal (tempo, espaço, prazos)',2,3],
+    ['lpe8','ECA (crimes, ato infracional e infiltração virtual)',2,3],
+    ['lpe2','Organizações Criminosas (12.850/2013)',2,3],
+    ['lpe10','Racismo (7.716/1989) e crimes de trânsito (CTB)',2,3],
+    ['lpe5','Maria da Penha (11.340/2006)',2,2],
+    ['lpe4','Estatuto do Desarmamento (10.826/2003)',2,2],
+    ['lpe6','Crimes Hediondos e Tortura',2,1],
+    ['lpe12','Lei Henry Borel: violência contra criança e adolescente (14.344/2022)',1,0],
+    ['lpe13','Crimes ambientais (9.605/1998)',1,0],
+    ['lpe14','Estatuto da Juventude (12.852/2013)',1,0]]},
+  {id:'dc', nome:'Noções de Direito Constitucional', g:'jur', p:2, itens:[
+    ['dc1','Direitos e garantias fundamentais (art. 5º)',5,13],
+    ['dc2','Defesa do Estado: segurança pública (art. 144), estados de defesa e de sítio',5,10],
+    ['dc6','Princípios fundamentais e organização do Estado (União, estados, DF, municípios)',4,6],
+    ['dc4','Direitos sociais, nacionalidade e direitos políticos',4,6],
+    ['dc7','Poderes Executivo, Legislativo e Judiciário',2,2],
+    ['dc9','Remédios constitucionais (HC, MS, HD, MI e ação popular)',2,1],
+    ['dc5','Administração pública e servidores (arts. 37 a 41)',2,1],
+    ['dc11','Poder constituinte e aplicabilidade das normas constitucionais',2,1],
+    ['dc10','Funções essenciais à justiça: MP, advocacia pública e Defensoria',1,0]]},
+  {id:'adm', nome:'Noções de Direito Administrativo', g:'jur', p:2, itens:[
+    ['adm5','Responsabilidade civil do Estado',5,8],
+    ['adm2','Poderes administrativos e abuso de poder',5,8],
+    ['adm1','Regime jurídico-administrativo, princípios e organização administrativa',4,6],
+    ['adm7','Licitações e contratos (Lei 14.133/2021)',4,5],
+    ['adm3','Atos administrativos',3,3],
+    ['adm4','Agentes públicos; cargo, emprego e função',3,3],
+    ['adm6','Controle da administração e improbidade administrativa',2,2],
+    ['adm8','Serviços públicos',1,0],
+    ['adm9','Processo administrativo (Lei 9.784/1999)',1,0]]},
+  {id:'ct', nome:'Contabilidade Geral', g:'bas', p:2, itens:[
+    ['ct5','Operações contábeis (juros, tributos, folha, compras, vendas, provisões, depreciação)',4,7],
+    ['ct1','Conceitos, objetivos e patrimônio (equação patrimonial)',4,6],
+    ['ct2','Atos e fatos administrativos',3,5],
+    ['ct7','Balanço patrimonial',3,5],
+    ['ct8','Demonstração do resultado do exercício (DRE)',3,5],
+    ['ct6','Balancete de verificação',3,4],
+    ['ct9','Normas Brasileiras de Contabilidade',3,4],
+    ['ct4','Escrituração e lançamentos; regimes de caixa e competência',3,3],
+    ['ct3','Contas, plano de contas, débito e crédito',3,3]]},
   {id:'dh', nome:'Direitos Humanos', g:'jur', p:2, itens:[
-    ['dh5','Segurança pública e DH: uso da força, prevenção da tortura e direitos do preso',5],
-    ['dh1','Teoria geral: conceito, características, princípios e evolução histórica',4],
-    ['dh3','Sistemas global e interamericano e tratados (Pacto de San José)',4],
-    ['dh2','Direitos humanos na Constituição',4],
-    ['dh6','Grupos vulneráveis: mulheres, idosos, crianças, indígenas, PcD, LGBTQIA+ e refugiados',3],
-    ['dh7','Democracia, cidadania, PNDH e educação em direitos humanos',2]]},
+    ['dh3','Sistemas global e interamericano e tratados (Pacto de San José)',5,9],
+    ['dh2','Direitos humanos na Constituição',5,7],
+    ['dh1','Teoria geral: conceito, características, princípios e evolução histórica',5,6],
+    ['dh5','Segurança pública e DH: uso da força, prevenção da tortura e direitos do preso',2,1],
+    ['dh7','Democracia, cidadania, PNDH e educação em direitos humanos',2,1],
+    ['dh6','Grupos vulneráveis: mulheres, idosos, crianças, indígenas, PcD, LGBTQIA+ e refugiados',1,0]]},
   {id:'es', nome:'Estatística', g:'bas', p:2, itens:[
-    ['es4','Probabilidade: axiomas, condicional e independência',5],
-    ['es1','Estatística descritiva: gráficos, tabelas e medidas de posição',5],
-    ['es5','Técnicas de amostragem e tamanho amostral',4],
-    ['es3','Medidas de dispersão, assimetria e curtose',3]]},
-  {id:'lpc', nome:'Legislação especial (PC-TO)', g:'jur', p:3, itens:[
-    ['lpc1','Lei Orgânica Nacional das Polícias Civis (14.735/2023)',5],
-    ['lpc3','Estatuto dos Servidores da PC-TO (Lei 3.461/2019)',5],
-    ['lpc2','Lei estadual 4.653/2025 (adaptação à Lei Orgânica)',4]]},
+    ['es4','Probabilidade: axiomas, condicional e independência',5,8],
+    ['es5','Técnicas de amostragem e tamanho amostral',5,6],
+    ['es1','Estatística descritiva: gráficos, tabelas e medidas de posição',4,4],
+    ['es3','Medidas de dispersão, assimetria e curtose',4,4]]},
+  {id:'lpc', nome:'Legislação Especial', g:'jur', p:3, itens:[
+    ['lpc1','Lei Orgânica Nacional das Polícias Civis (14.735/2023)',5,null],
+    ['lpc3','Estatuto dos Servidores da PC-TO (Lei 3.461/2019)',5,null],
+    ['lpc2','Lei estadual 4.653/2025 (adaptação à Lei Orgânica)',4,null]]},
   {id:'cr', nome:'História e Geografia do Tocantins', g:'bas', p:3, itens:[
-    ['cr1','Movimento separatista e criação do Estado',5],
-    ['cr2','Clima, vegetação, hidrografia e relevo',4],
-    ['cr4','Organização política e territorial, regiões e símbolos',3],
-    ['cr5','Patrimônio histórico e cultural, povos indígenas e quilombolas',3],
-    ['cr3','Matriz produtiva e matriz energética',3],
-    ['cr6','Dinâmica populacional: migração e estrutura etária',2],
-    ['cr7','Questão ambiental e unidades de conservação',2],
-    ['cr8','Atualidades do Tocantins: economia, política e desenvolvimento',2]]}
+    ['cr1','Movimento separatista e criação do Estado',5,null],
+    ['cr2','Clima, vegetação, hidrografia e relevo',4,null],
+    ['cr4','Organização política e territorial, regiões e símbolos',3,null],
+    ['cr5','Patrimônio histórico e cultural, povos indígenas e quilombolas',3,null],
+    ['cr3','Matriz produtiva e matriz energética',3,null],
+    ['cr6','Dinâmica populacional: migração e estrutura etária',2,null],
+    ['cr7','Questão ambiental e unidades de conservação',2,null],
+    ['cr8','Atualidades do Tocantins: economia, política e desenvolvimento',2,null]]}
 ];
-var CICLO = ['inf','pt','pp','rl','dp','inf','ct','dc','pt','lpe','inf','rl','adm','dh','pt','inf','es','lpc','cr','disc'];
+var CICLO = ['inf','pt','pp','rl','dp','inf','ct','dc','pt','dp','inf','rl','adm','dh','pt','inf','es','lpc','cr','disc'];
 /* Ciclo antigo de 14 blocos (v1) -> posição equivalente no ciclo de 16 (v2). */
 var OLD2NEW = [0,1,2,3,4,5,6,8,9,10,11,12,14,15];
 var FASES = [['Teoria',30],['Questões',20],['Correção',10]];
@@ -585,7 +586,7 @@ SUBJ.forEach(function(s){ S[s.id]=s; s.itens.forEach(function(it){ NOME[it[0]]=i
 
 /* ---------- Estado ---------- */
 var KEY='ciclo-pcto-v1', TKEY='ciclo-pcto-timer', UKEY='ciclo-pcto-aba';
-function padrao(){ return {v:2, mig:2, ts:0, pos:0, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, log:[]}; }
+function padrao(){ return {v:2, mig:3, ts:0, pos:0, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, log:[]}; }
 function normalizar(o){
   if(!o || typeof o!=='object') return padrao();
   var antigo = !(o.v>=2), pos0 = o.pos;
@@ -596,13 +597,13 @@ function normalizar(o){
     ts: Number(o.ts)||0,
     pos: (mig>=2 && Number.isInteger(pos0) && pos0>=0 && pos0<N) ? pos0 : 0,
     volta: o.volta>0 ? Math.floor(o.volta) : 1,
-    mig: 2,
+    mig: 3,
     feitos: migFeitos(o.feitos, mig),
     obj: {t:(o.obj && o.obj.t)?1:0, q:(o.obj && o.obj.q)?1:0},
     etapas: limparEtapas(o.etapas),
     rev: limparRev(mig<1 && o.rev ? Object.assign({}, o.rev, {dc1:null}) : o.rev),
     dias: limparDias(o.dias),
-    ordem: mig>=2 ? limparOrdem(o.ordem) : {},
+    ordem: mig>=3 ? limparOrdem(o.ordem) : {},
     log: Array.isArray(o.log) ? o.log.slice(-300).map(function(e){ var c=Object.assign({}, e); if(antigo && Number.isInteger(c.b) && c.b<OLD2NEW.length) c.b=OLD2NEW[c.b]; return c; }) : []
   };
 }
@@ -650,10 +651,10 @@ function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ r
 function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
 var state = normalizar(lsGet(KEY));
-(function(){ var raw=lsGet(KEY); if(raw && !(raw.mig>=2)) lsSet(KEY, state); })();
+(function(){ var raw=lsGet(KEY); if(raw && !(raw.mig>=3)) lsSet(KEY, state); })();
 var timer = lsGet(TKEY) || {run:false, base:0, t0:0};
 /* Assuntos recorrentes: 6 provas de Agente/Investigador de Polícia Civil do Cebraspe (PC-MA 2026, PC-PE 2024, PC-PB 2022, PC-RO 2022, PC-AL 2021, PC-SE 2021), 560 questões. */
-var RECORR = [{"id": "pt", "g": "bas", "nome": "Língua Portuguesa", "q": 75, "pv": 6, "c": [["Interpretação de texto", 16], ["Reescrita e substituição", 14], ["Redação oficial", 9], ["Coesão (conectores e referência)", 7], ["Sintaxe", 7], ["Pontuação", 6]]}, {"id": "inf", "g": "bas", "nome": "Informática", "q": 56, "pv": 6, "c": [["Segurança da informação", 12], ["Redes e internet", 11], ["Office (Word, Excel, PowerPoint)", 10], ["Computação em nuvem", 6], ["Windows", 5], ["IA e ciência de dados", 3]]}, {"id": "pp", "g": "jur", "nome": "Processo Penal", "q": 53, "pv": 6, "c": [["Inquérito policial", 23], ["Prisões e medidas cautelares", 17], ["Provas", 7], ["Princípios e normas gerais", 3], ["Ação penal", 1], ["Juizados Especiais Criminais", 1]]}, {"id": "dp", "g": "jur", "nome": "Direito Penal", "q": 49, "pv": 6, "c": [["Crimes contra a pessoa", 14], ["Crimes contra a Administração Pública", 11], ["Crimes contra o patrimônio", 8], ["Teoria do crime (dolo, erro, excludentes, concurso)", 7], ["Crimes contra a dignidade sexual", 3], ["Aplicação da lei penal", 2]]}, {"id": "ct", "g": "bas", "nome": "Contabilidade", "q": 44, "pv": 5, "c": [["Operações (depreciação, provisões)", 7], ["Conceitos e patrimônio", 6], ["Atos e fatos administrativos", 5], ["Balanço patrimonial", 5], ["DRE", 5], ["Balancete", 4]]}, {"id": "dc", "g": "jur", "nome": "Direito Constitucional", "q": 45, "pv": 6, "c": [["Direitos e garantias fundamentais", 13], ["Segurança pública (art. 144)", 10], ["Organização do Estado e princípios fundamentais", 6], ["Ordem social", 5], ["Direitos sociais", 4], ["Direitos políticos", 2]]}, {"id": "lpe", "g": "jur", "nome": "Legislação Penal Especial", "q": 31, "pv": 4, "c": [["Abuso de autoridade", 5], ["Lei de Drogas", 5], ["ECA", 3], ["Lavagem de dinheiro", 3], ["Organizações criminosas", 3], ["Estatuto do Desarmamento", 2]]}, {"id": "adm", "g": "jur", "nome": "Direito Administrativo", "q": 35, "pv": 6, "c": [["Poderes administrativos", 8], ["Responsabilidade civil do Estado", 8], ["Licitações", 5], ["Organização administrativa", 4], ["Agentes públicos", 3], ["Atos administrativos", 3]]}, {"id": "es", "g": "bas", "nome": "Estatística", "q": 27, "pv": 5, "c": [["Inferência", 8], ["Probabilidade e distribuições", 8], ["Amostragem", 6], ["Estatística descritiva", 4], ["Correlação e regressão", 1]]}, {"id": "rl", "g": "bas", "nome": "Matemática e Raciocínio Lógico", "q": 25, "pv": 5, "c": [["Problemas aritméticos e sequências", 9], ["Lógica proposicional", 7], ["Contagem e probabilidade", 4], ["Conjuntos", 2], ["Argumentação", 1], ["Geometria", 1]]}, {"id": "lpc", "g": "jur", "nome": "Legislação especial (PC-TO)", "q": 29, "pv": 6, "c": [["Legislação estadual", 29]]}, {"id": "dh", "g": "jur", "nome": "Direitos Humanos", "q": 24, "pv": 5, "c": [["Convenção Americana (Pacto de San José)", 7], ["Direitos humanos na CF", 7], ["Teoria geral e evolução histórica", 6], ["Sistema ONU e tratados internacionais", 2], ["Política Nacional de Direitos Humanos", 1], ["Uso da força", 1]]}, {"id": "cr", "g": "bas", "nome": "História e Geografia do Tocantins", "q": 21, "pv": 3, "c": [["História e geografia do estado", 21]]}];
+var RECORR = [{"id": "inf", "g": "bas", "nome": "Informática", "w": 17, "q": 53, "pv": 6, "c": [["Segurança da informação", 12], ["Redes e internet", 11], ["Office (Word, Excel, PowerPoint)", 10], ["Computação em nuvem", 6], ["Windows", 5], ["IA e ciência de dados", 3]]}, {"id": "pt", "g": "bas", "nome": "Língua Portuguesa", "w": 10, "q": 75, "pv": 6, "c": [["Interpretação de texto", 16], ["Reescrita e substituição", 14], ["Redação oficial", 9], ["Coesão (conectores e referência)", 7], ["Sintaxe", 7], ["Pontuação", 6]]}, {"id": "rl", "g": "bas", "nome": "Matemática e Raciocínio Lógico", "w": 10, "q": 25, "pv": 5, "c": [["Problemas aritméticos e sequências", 9], ["Lógica proposicional", 7], ["Contagem e probabilidade", 4], ["Conjuntos", 2], ["Lógica de primeira ordem", 1], ["Geometria", 1]]}, {"id": "pp", "g": "jur", "nome": "Noções de Direito Processual Penal", "w": 5, "q": 51, "pv": 6, "c": [["Inquérito policial", 23], ["Prisões e medidas cautelares", 17], ["Provas", 7], ["Princípios e normas gerais", 3], ["Juizados Especiais Criminais", 1]]}, {"id": "dp", "g": "jur", "nome": "Noções de Direito Penal (com leis especiais)", "w": 5, "q": 63, "pv": 6, "c": [["Crimes contra a pessoa", 14], ["Crimes contra a Administração Pública", 11], ["Crimes contra o patrimônio", 8], ["Abuso de autoridade", 5], ["Lei de Drogas", 5], ["Crimes contra a dignidade sexual", 3]]}, {"id": "dc", "g": "jur", "nome": "Noções de Direito Constitucional", "w": 5, "q": 40, "pv": 6, "c": [["Direitos e garantias fundamentais", 13], ["Segurança pública (art. 144)", 10], ["Organização do Estado e princípios fundamentais", 6], ["Direitos sociais", 4], ["Poderes", 2], ["Direitos políticos", 2]]}, {"id": "adm", "g": "jur", "nome": "Noções de Direito Administrativo", "w": 5, "q": 35, "pv": 6, "c": [["Responsabilidade civil do Estado", 8], ["Poderes administrativos", 8], ["Licitações", 5], ["Organização administrativa", 4], ["Agentes públicos", 3], ["Atos administrativos", 3]]}, {"id": "ct", "g": "bas", "nome": "Contabilidade Geral", "w": 5, "q": 42, "pv": 5, "c": [["Operações (depreciação, provisões)", 7], ["Conceitos e patrimônio", 6], ["Atos e fatos administrativos", 5], ["Balanço patrimonial", 5], ["DRE", 5], ["Balancete", 4]]}, {"id": "dh", "g": "jur", "nome": "Direitos Humanos", "w": 5, "q": 24, "pv": 5, "c": [["Convenção Americana (Pacto de San José)", 7], ["Direitos humanos na CF", 7], ["Teoria geral e evolução histórica", 6], ["Sistema ONU e tratados internacionais", 2], ["Uso da força", 1], ["Política Nacional de Direitos Humanos", 1]]}, {"id": "es", "g": "bas", "nome": "Estatística", "w": 5, "q": 18, "pv": 4, "c": [["Probabilidade e distribuições", 8], ["Amostragem", 6], ["Estatística descritiva", 4]]}, {"id": "lpc", "g": "jur", "nome": "Legislação Especial", "w": 4, "q": 29, "pv": 6, "c": [["Legislação estadual e institucional", 29]]}, {"id": "cr", "g": "bas", "nome": "História e Geografia do Tocantins", "w": 4, "q": 21, "pv": 3, "c": [["História e geografia do estado", 21]]}];
 var RECORR_TOTAL = 560;
 var ui = {tab: lsGet(UKEY) || 'hoje', concluindo:false, q:'', a:'', erro:'', undo:null, sel:-1, aberta:null, zerar:false};
 if(['hoje','ciclo','materias','assuntos'].indexOf(ui.tab)<0) ui.tab='hoje';
@@ -738,6 +739,7 @@ function pintarTimer(){
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function nomeItem(it){ return it ? it[1] : 'Revisão geral e questões'; }
 /* Importância do conteúdo para a prova (1 a 5), conforme a cobrança do Cebraspe em provas policiais. */
+function selo(it, longo){ if(!it || it[3]===undefined || it[3]===null) return ''; if(it[3]===0) return ' <span class="novo" title="Não caiu em nenhuma das 6 provas antigas do Cebraspe">Novo no edital</span>'; return longo ? ' <small class="caiu">caiu '+it[3]+'× nas 6 provas</small>' : ''; }
 function stars(n){ if(!n) return ''; var t=''; for(var i=1;i<=5;i++) t+=(i<=n?'★':'☆'); return '<span class="stars" role="img" aria-label="Importância '+n+' de 5">'+t+'</span>'; }
 
 function telaHoje(){
@@ -764,7 +766,7 @@ function telaHoje(){
   h+='<section class="card now" data-g="'+s.g+'">';
   h+='<div><div class="eyebrow">Bloco '+(state.pos+1)+' de '+N+' · Volta '+state.volta+' <span class="chip">'+GRUPO[s.g]+'</span><span class="chip p'+s.p+'">'+PRIO[s.p]+'</span></div>';
   h+='<h1>'+esc(s.nome)+'</h1></div>';
-  h+='<p class="topic">'+esc(nomeItem(it))+(it?' '+stars(it[2]):'')+'<small>'+(it ? 'Conteúdo '+idx+' de '+s.itens.length+' da matéria. Fique nele até zerar.' : 'Todos os conteúdos desta matéria já foram zerados. Faça questões de revisão e avance.')+'</small></p>';
+  h+='<p class="topic">'+esc(nomeItem(it))+(it?' '+stars(it[2])+selo(it,true):'')+'<small>'+(it ? 'Conteúdo '+idx+' de '+s.itens.length+' da matéria. Fique nele até zerar.' : 'Todos os conteúdos desta matéria já foram zerados. Faça questões de revisão e avance.')+'</small></p>';
   var gu = it ? GUIA[it[0]] : null;
   if(gu){
     h+='<div class="guia"><h3>O que o Cebraspe cobra</h3><p>'+esc(gu[0])+'</p><h3>Pesquise exatamente</h3><ul class="busca">';
@@ -804,7 +806,7 @@ function telaHoje(){
   h+='<section class="card"><h2>Em seguida</h2><ol class="list">';
   for(var d=1; d<=3; d++){
     var i=(state.pos+d)%N, s2=S[CICLO[i]];
-    h+='<li data-g="'+s2.g+'"><span class="num">'+(i+1)+'</span><span class="dot"></span><span class="what"><b>'+esc(s2.nome)+'</b><span>'+esc(nomeItem(previsto(d)))+(previsto(d)?' '+stars(previsto(d)[2]):'')+'</span></span></li>';
+    h+='<li data-g="'+s2.g+'"><span class="num">'+(i+1)+'</span><span class="dot"></span><span class="what"><b>'+esc(s2.nome)+'</b><span>'+esc(nomeItem(previsto(d)))+(previsto(d)?' '+stars(previsto(d)[2])+selo(previsto(d)):'')+'</span></span></li>';
   }
   h+='</ol></section>';
 
@@ -854,7 +856,7 @@ function telaMaterias(){
     +'<div><dt>Dominar</dt><dd>Informática (17 questões), Português (10), Matemática e Raciocínio Lógico (10) e a prova discursiva.</dd></div>'
     +'<div><dt>Muito importantes</dt><dd>5 questões cada: Processo Penal, Direito Penal com Legislação Penal Especial, Constitucional, Administrativo, Contabilidade, Direitos Humanos e Estatística.</dd></div>'
     +'<div><dt>Complementares</dt><dd>4 questões cada: Legislação especial (PC-TO) e História e Geografia do Tocantins.</dd></div>'
-    +'</dl><p class="note legend">'+stars(5)+' importância do conteúdo para a prova, de 1 a 5</p></section>';
+    +'</dl><p class="note legend">'+stars(5)+' quanto o conteúdo caiu nas 6 provas antigas do Cebraspe, dentro da matéria (5 = 20% ou mais das questões da matéria).</p><p class="note legend"><span class="novo">Novo no edital</span> nunca caiu nessas provas: é assunto novo do edital da PC-TO e o Cebraspe costuma cobrar novidade.</p></section>';
   SUBJ.forEach(function(s){
     var f=feitosDe(s.id), t=s.itens.length, ac=acertos(s.id), prox=proximo(s.id,0), aberta=ui.aberta===s.id;
     h+='<section class="card subj" data-g="'+s.g+'"><button class="subj-head" data-act="abre" data-s="'+s.id+'" aria-expanded="'+aberta+'">';
@@ -864,7 +866,7 @@ function telaMaterias(){
       h+='<p class="hint">Segure um conteúdo e arraste para mudar a ordem. O app segue essa ordem nos próximos blocos.</p><ul class="items" data-s="'+s.id+'">';
       itensDe(s.id).forEach(function(it){
         var ok=!!state.feitos[it[0]];
-        h+='<li data-id="'+it[0]+'"><label class="'+(ok?'ck':'')+'" for="c-'+it[0]+'"><input type="checkbox" id="c-'+it[0]+'" data-item="'+it[0]+'"'+(ok?' checked':'')+'><span class="t">'+esc(it[1])+'<br>'+stars(it[2])+'</span>'+(prox && prox[0]===it[0] ? '<span class="next">próximo</span>' : '')+'</label><button type="button" class="grip" aria-label="Mover '+esc(it[1])+' (use as setas para cima e para baixo)" title="Arraste para mudar a ordem"><svg viewBox="0 0 12 18" width="12" height="18" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg></button></li>';
+        h+='<li data-id="'+it[0]+'"><label class="'+(ok?'ck':'')+'" for="c-'+it[0]+'"><input type="checkbox" id="c-'+it[0]+'" data-item="'+it[0]+'"'+(ok?' checked':'')+'><span class="t">'+esc(it[1])+'<br>'+stars(it[2])+selo(it,true)+'</span>'+(prox && prox[0]===it[0] ? '<span class="next">próximo</span>' : '')+'</label><button type="button" class="grip" aria-label="Mover '+esc(it[1])+' (use as setas para cima e para baixo)" title="Arraste para mudar a ordem"><svg viewBox="0 0 12 18" width="12" height="18" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg></button></li>';
       });
       h+='</ul>';
       if(personalizada(s.id)) h+='<div class="reorder"><span>Ordem personalizada</span><button class="btn ghost" data-act="ordem-padrao" data-s="'+s.id+'">Voltar à ordem original</button></div>';
@@ -879,10 +881,10 @@ function telaMaterias(){
 }
 
 function telaAssuntos(){
-  var h='<section class="card"><h2>Assuntos recorrentes</h2><p class="note">Os conteúdos que mais caíram em 6 provas de Agente/Investigador de Polícia Civil do Cebraspe: PC-MA 2026 (Oficial Investigador), PC-PE 2024, PC-PB 2022, PC-RO 2022, PC-AL 2021 e PC-SE 2021 ('+RECORR_TOTAL+' questões). A porcentagem é a fatia do conteúdo dentro da matéria.</p><p class="note">Fora do edital da PC-TO: teoria do crime, lavagem de dinheiro, inferência e correlação. Pule esses assuntos.</p></section>';
+  var h='<section class="card"><h2>Assuntos recorrentes</h2><p class="note">Os conteúdos que mais caíram em 6 provas de Agente/Investigador de Polícia Civil do Cebraspe: PC-MA 2026 (Oficial Investigador), PC-PE 2024, PC-PB 2022, PC-RO 2022, PC-AL 2021 e PC-SE 2021 ('+RECORR_TOTAL+' questões). Só entram matérias e assuntos do edital da PC-TO. A porcentagem é a fatia do assunto dentro da matéria.</p></section>';
   RECORR.forEach(function(m){
     var max=m.c.length?m.c[0][1]:1;
-    h+='<section class="card subj rec" data-g="'+m.g+'"><div class="subj-head"><span class="what"><b>'+esc(m.nome)+'</b><span>'+m.q+' questões · '+(m.q/RECORR_TOTAL*100).toFixed(1).replace('.',',')+'% das provas · caiu em '+m.pv+' de 6</span></span></div><ol class="recl">';
+    h+='<section class="card subj rec" data-g="'+m.g+'"><div class="subj-head"><span class="what"><b>'+esc(m.nome)+'</b><span>'+m.w+' questões na sua prova · '+m.q+' questões nas provas antigas · caiu em '+m.pv+' de 6</span></span></div><ol class="recl">';
     m.c.forEach(function(c,i){
       var pc=Math.round(c[1]/m.q*100);
       h+='<li><span class="rn">'+(i+1)+'</span><span class="rt">'+esc(c[0])+'<span class="bar"><i style="width:'+(c[1]/max*100)+'%"></i></span></span><span class="rp"><b>'+pc+'%</b><small>'+c[1]+' de '+m.q+'</small></span></li>';
@@ -890,7 +892,7 @@ function telaAssuntos(){
     if(m.c.length===1) h+='<li class="rone">Todas as questões da matéria são deste assunto.</li>';
     h+='</ol></section>';
   });
-  h+='<p class="reset">Ficaram de fora Ética, Medicina Legal e Administração Geral, que não estão no seu ciclo.</p>';
+  h+='<p class="reset">Ficaram de fora as matérias e os assuntos que não estão no edital da PC-TO (Medicina Legal, Criminologia, Ética, teoria do crime, inferência, Linux, entre outros).</p>';
   return h;
 }
 
@@ -1012,7 +1014,7 @@ document.addEventListener('click', function(ev){
   else if(act==='zerar'){ ui.zerar=true; render(); }
   else if(act==='zerar-nao'){ ui.zerar=false; render(); }
   else if(act==='ordem-padrao'){ delete state.ordem[b.getAttribute('data-s')]; ui.undo=null; commit(); }
-  else if(act==='zerar-sim'){ state={v:2,mig:2,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
+  else if(act==='zerar-sim'){ state={v:2,mig:3,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
 });
 document.addEventListener('change', function(ev){
   var ob=ev.target.getAttribute && ev.target.getAttribute('data-obj');
