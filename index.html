@@ -293,71 +293,131 @@ body.arrastando{cursor:grabbing}
 
 /* ---------- Dados do ciclo ---------- */
 var SUBJ = [
-  {id:'pp', nome:'Processo Penal', g:'jur', p:1, itens:[
-    ['pp1','Inquérito policial',5],['pp4','Prisões (flagrante, preventiva e temporária), cautelares, liberdade provisória e fiança',5],
-    ['pp3','Provas, cadeia de custódia e busca e apreensão',4],['pp2','Princípios e aplicação da lei processual penal',2],
-    ['pp5','Ação penal e ANPP',2],['pp8','Procedimentos e JECrim',1]]},
-  {id:'dp', nome:'Direito Penal', g:'jur', p:1, itens:[
-    ['dp1','Teoria do crime: fato típico, dolo, culpa e erro',4],['dp2','Ilicitude, excludentes e imputabilidade',3],
-    ['dp5','Tentativa, consumação e concurso de pessoas',3],
-    ['dp7','Crimes contra o patrimônio',5],['dp10','Crimes contra a Administração Pública',5],
-    ['dp6','Crimes contra a pessoa (vida, lesões e honra)',5],['dp8','Crimes contra a dignidade sexual',3],
-    ['dp12','Crimes contra a fé pública',2],['dp11','Aplicação da lei penal (tempo e espaço)',2]]},
+  {id:'inf', nome:'Informática', g:'bas', p:1, itens:[
+    ['inf1','Segurança da informação: princípios, autenticação multifator, criptografia, hash e malwares',5],
+    ['inf8','Redes aplicadas à investigação: IPv4/IPv6, portas, NAT/CGNAT, DNS, HTTP(S), SMTP, IMAP, VPN, proxy, Tor e registros de conexão',5],
+    ['inf9','Crimes cibernéticos e fraudes: engenharia social, phishing, invasão, SIM swap, fraudes de pagamento e deepfake',5],
+    ['inf5','Microsoft 365: Excel (fórmulas, funções, filtros, tabela dinâmica), Word e PowerPoint',4],
+    ['inf10','Evidência digital: metadados, preservação de dispositivos, hash e cadeia de custódia digital',4],
+    ['inf11','Legislação digital: Marco Civil, LGPD, Lei 12.737/2012 e Convenção de Budapeste',4],
+    ['inf2','Internet, intranet, navegadores, e-mail, sites de busca, redes sociais, deep e dark web',3],
+    ['inf6','Computação em nuvem e backup',3],
+    ['inf12','Dispositivos móveis: IMEI, SIM, eSIM, ERB, geolocalização e apps de mensagem',3],
+    ['inf13','Investigação em fontes abertas (OSINT)',3],
+    ['inf3','Windows 10 e 11: janelas, atalhos, pastas, compactação, permissões e configurações',3],
+    ['inf7','Dados e IA generativa: dados estruturados, bancos de dados, análise de vínculos e riscos da IA',2],
+    ['inf14','Criptoativos: blockchain, carteiras, chaves pública e privada e exchanges',2]]},
   {id:'pt', nome:'Língua Portuguesa', g:'bas', p:1, itens:[
     ['pt1','Interpretação de texto (treinar em todo bloco)',5],
     ['pt8','Base: classes de palavras que mudam o sentido (pronomes, conjunções, preposições e verbos)',4],
     ['pt3','Sintaxe do período simples (sujeito, verbo, complementos)',4],
     ['pt7','Período composto (coordenação, subordinação e os usos do "que")',4],
-    ['pt4','Pontuação',3],['pt5','Concordância, regência e crase',2],
-    ['pt2','Coesão (retomada de termos e conectores) e coerência',4],
-    ['pt10','Reescrita de frases (junta tudo o que veio antes)',5],
-    ['pt9','Significação das palavras',2],['pt11','Redação oficial (Manual de Redação da Presidência)',3],
-    ['pt12','Tipologia e gêneros textuais',2]]},
-  {id:'dc', nome:'Direito Constitucional', g:'jur', p:2, itens:[
-    ['dc1','Direitos e garantias fundamentais (art. 5º)',5],['dc9','Remédios constitucionais (HC, MS, HD, MI e ação popular)',5],['dc2','Segurança pública (art. 144)',5],
-    ['dc8','Ordem social (seguridade, família, criança e indígenas)',3],['dc6','Organização do Estado e princípios fundamentais',3],
-    ['dc4','Direitos sociais, nacionalidade e direitos políticos',3],['dc5','Administração pública (arts. 37 a 41)',2],['dc7','Poderes',2]]},
+    ['pt4','Pontuação',4],
+    ['pt2','Coesão (referenciação, conectores) e tempos e modos verbais',4],
+    ['pt10','Reescrita de frases e parágrafos (junta tudo o que veio antes)',5],
+    ['pt11','Redação oficial (Manual de Redação da Presidência)',4],
+    ['pt5','Concordância, regência, crase e colocação pronominal',3],
+    ['pt9','Significação das palavras',3],
+    ['pt12','Tipologia, gêneros textuais e ortografia',2]]},
+  {id:'rl', nome:'Matemática e Raciocínio Lógico', g:'bas', p:1, itens:[
+    ['rl5','Problemas aritméticos: regra de três, porcentagem, razão, proporção e divisão proporcional',5],
+    ['rl1','Proposições, conectivos e tabela-verdade',5],
+    ['rl2','Negações, equivalências e leis de De Morgan',4],
+    ['rl7','Princípios de contagem e probabilidade',4],
+    ['rl8','Equações e inequações de 1º e 2º graus e sistemas lineares',3],
+    ['rl3','Conjuntos e diagramas lógicos',3],
+    ['rl9','Lógica de primeira ordem (todo, algum, nenhum)',3],
+    ['rl10','Progressões aritméticas e geométricas',2],
+    ['rl11','Funções e gráficos',2],
+    ['rl12','Geometria, sistema de medidas e problemas matriciais',2],
+    ['rl4','Argumentação: analogias, inferências e conclusões',2]]},
+  {id:'disc', nome:'Prova discursiva', g:'bas', p:1, itens:[
+    ['disc1','Estrutura do texto dissertativo em até 15 linhas',5],
+    ['disc2','Treino: 1 redação por semana com correção',5],
+    ['disc3','Temas prováveis ligados ao cargo',4]]},
+  {id:'pp', nome:'Processo Penal', g:'jur', p:2, itens:[
+    ['pp1','Inquérito policial',5],
+    ['pp4','Prisões, liberdade provisória, fiança, cautelares e prisão temporária',5],
+    ['pp3','Provas: corpo de delito, interrogatório, testemunhas, reconhecimento, acareação, busca e apreensão',5],
+    ['pp9','Investigação criminal conduzida pelo delegado (Lei 12.830/2013)',4],
+    ['pp8','Juizados Especiais Criminais (Lei 9.099/1995)',3],
+    ['pp2','Aplicação da lei processual no tempo, no espaço e às pessoas',2],
+    ['pp10','Disposições constitucionais aplicáveis ao processo penal',2]]},
+  {id:'dp', nome:'Direito Penal', g:'jur', p:2, itens:[
+    ['dp6','Crimes contra a pessoa (vida, lesões, honra, liberdade)',5],
+    ['dp7','Crimes contra o patrimônio',5],
+    ['dp10','Crimes contra a Administração Pública',5],
+    ['dp8','Crimes contra a dignidade sexual',3],
+    ['dp11','Princípios, crime x contravenção e aplicação da lei penal (tempo, espaço, prazos)',3]]},
   {id:'lpe', nome:'Legislação Penal Especial', g:'jur', p:2, itens:[
-    ['lpe1','Lei de Drogas (11.343/2006)',5],['lpe3','Abuso de Autoridade (13.869/2019)',5],
-    ['lpe4','Estatuto do Desarmamento (10.826/2003)',4],['lpe2','Organizações Criminosas (12.850/2013)',3],
-    ['lpe8','ECA (crimes e ato infracional)',3],['lpe5','Maria da Penha (11.340/2006)',3],['lpe6','Crimes Hediondos e Tortura',3],
-    ['lpe11','Lavagem de dinheiro (9.613/1998)',2],['lpe7','Interceptação Telefônica (9.296/1996)',2],
-    ['lpe10','Racismo, identificação criminal e crimes de trânsito',1]]},
-  {id:'inf', nome:'Informática', g:'bas', p:1, itens:[
-    ['inf1','Segurança da informação',5],['inf5','Word, Excel e PowerPoint',4],['inf2','Redes, internet, navegadores e e-mail',4],
-    ['inf6','Computação em nuvem',3],['inf3','Windows e Linux',2],['inf7','Dados, banco de dados e inteligência artificial',2]]},
+    ['lpe1','Lei de Drogas (11.343/2006)',5],
+    ['lpe5','Maria da Penha (11.340/2006)',4],
+    ['lpe3','Abuso de Autoridade (13.869/2019)',4],
+    ['lpe4','Estatuto do Desarmamento (10.826/2003)',4],
+    ['lpe8','ECA (crimes, ato infracional e infiltração virtual)',3],
+    ['lpe2','Organizações Criminosas (12.850/2013)',3],
+    ['lpe6','Crimes Hediondos e Tortura',3],
+    ['lpe10','Racismo (7.716/1989) e crimes de trânsito (CTB)',3],
+    ['lpe12','Lei Henry Borel: violência contra criança e adolescente (14.344/2022)',2],
+    ['lpe13','Crimes ambientais (9.605/1998)',2],
+    ['lpe14','Estatuto da Juventude (12.852/2013)',1]]},
+  {id:'dc', nome:'Direito Constitucional', g:'jur', p:2, itens:[
+    ['dc1','Direitos e garantias fundamentais (art. 5º)',5],
+    ['dc9','Remédios constitucionais (HC, MS, HD, MI e ação popular)',5],
+    ['dc2','Defesa do Estado: segurança pública (art. 144), estados de defesa e de sítio',5],
+    ['dc6','Princípios fundamentais e organização do Estado (União, estados, DF, municípios)',4],
+    ['dc5','Administração pública e servidores (arts. 37 a 41)',4],
+    ['dc7','Poderes Executivo, Legislativo e Judiciário',3],
+    ['dc4','Direitos sociais, nacionalidade e direitos políticos',2],
+    ['dc10','Funções essenciais à justiça: MP, advocacia pública e Defensoria',2],
+    ['dc11','Poder constituinte e aplicabilidade das normas constitucionais',2]]},
   {id:'adm', nome:'Direito Administrativo', g:'jur', p:2, itens:[
-    ['adm5','Responsabilidade civil do Estado',5],['adm2','Poderes administrativos e poder de polícia',5],
-    ['adm1','Princípios e organização administrativa',4],['adm3','Atos administrativos',3],
-    ['adm7','Licitações e contratos',3],['adm4','Agentes públicos',3],['adm6','Improbidade administrativa',2]]},
+    ['adm5','Responsabilidade civil do Estado',5],
+    ['adm2','Poderes administrativos e abuso de poder',5],
+    ['adm1','Regime jurídico-administrativo, princípios e organização administrativa',4],
+    ['adm3','Atos administrativos',4],
+    ['adm4','Agentes públicos; cargo, emprego e função',3],
+    ['adm7','Licitações e contratos (Lei 14.133/2021)',3],
+    ['adm6','Controle da administração e improbidade administrativa',3],
+    ['adm8','Serviços públicos',2],
+    ['adm9','Processo administrativo (Lei 9.784/1999)',2]]},
   {id:'ct', nome:'Contabilidade', g:'bas', p:2, itens:[
-    ['ct1','Conceitos, objetivos e patrimônio (equação patrimonial)',4],['ct2','Atos e fatos administrativos',4],
-    ['ct3','Contas, plano de contas, débito e crédito',3],['ct4','Escrituração e lançamentos; regimes de caixa e competência',5],
-    ['ct5','Operações contábeis (compras, vendas, juros, depreciação, provisões)',4],['ct6','Balancete de verificação',3],
-    ['ct7','Balanço patrimonial',4],['ct8','Demonstração do resultado do exercício (DRE)',4],
-    ['ct9','Lei 6.404/1976, CPC e estrutura conceitual',3]]},
-  {id:'es', nome:'Estatística', g:'bas', p:3, itens:[
+    ['ct1','Conceitos, objetivos e patrimônio (equação patrimonial)',4],
+    ['ct2','Atos e fatos administrativos',4],
+    ['ct4','Escrituração e lançamentos; regimes de caixa e competência',4],
+    ['ct5','Operações contábeis (juros, tributos, folha, compras, vendas, provisões, depreciação)',4],
+    ['ct3','Contas, plano de contas, débito e crédito',3],
+    ['ct7','Balanço patrimonial',3],
+    ['ct8','Demonstração do resultado do exercício (DRE)',3],
+    ['ct6','Balancete de verificação',2],
+    ['ct9','Normas Brasileiras de Contabilidade',2]]},
+  {id:'dh', nome:'Direitos Humanos', g:'jur', p:2, itens:[
+    ['dh5','Segurança pública e DH: uso da força, prevenção da tortura e direitos do preso',5],
+    ['dh1','Teoria geral: conceito, características, princípios e evolução histórica',4],
+    ['dh3','Sistemas global e interamericano e tratados (Pacto de San José)',4],
+    ['dh2','Direitos humanos na Constituição',4],
+    ['dh6','Grupos vulneráveis: mulheres, idosos, crianças, indígenas, PcD, LGBTQIA+ e refugiados',3],
+    ['dh7','Democracia, cidadania, PNDH e educação em direitos humanos',2]]},
+  {id:'es', nome:'Estatística', g:'bas', p:2, itens:[
     ['es4','Probabilidade: axiomas, condicional e independência',5],
-    ['es1','Estatística descritiva: tabelas, gráficos, média, mediana e moda',5],
-    ['es5','Técnicas de amostragem',4],['es3','Medidas de dispersão',3],
-    ['es6','Variáveis aleatórias e distribuições (binomial, normal)',3],
-    ['es7','Inferência: intervalos de confiança e testes de hipóteses',3],['es8','Correlação e regressão linear',2]]},
-  {id:'rl', nome:'Raciocínio Lógico', g:'bas', p:3, itens:[
-    ['rl5','Problemas aritméticos: regra de três, porcentagem, MMC e PA',5],['rl1','Proposições, conectivos e tabela-verdade',5],
-    ['rl2','Negações e equivalências',4],['rl7','Contagem e probabilidade',3],['rl3','Conjuntos e diagramas lógicos',2],
-    ['rl4','Argumentação',2]]},
-  {id:'lpc', nome:'Legislação PC-TO', g:'jur', p:3, itens:[
-    ['lpc1','Lei Orgânica Nacional das Polícias Civis (14.735/2023)',4],
-    ['lpc2','Carreira de Oficial Investigador (Lei estadual 4.653/2025)',3],
-    ['lpc3','Estatuto e regime disciplinar da PC-TO',4]]},
-  {id:'dh', nome:'Direitos Humanos', g:'jur', p:3, itens:[
-    ['dh3','Pacto de San José (Convenção Americana)',5],['dh1','Teoria geral, evolução histórica e DUDH',4],
-    ['dh2','Direitos humanos na CF (art. 5º, §§ 2º a 4º)',3],['dh4','Sistema interamericano',2],['dh5','Uso da força (Lei 13.060/2014)',2]]},
-  {id:'cr', nome:'Conhecimentos Regionais', g:'bas', p:3, itens:[
-    ['cr1','História do Tocantins (Lei estadual 4.182/2023)',5],['cr2','Geografia do Tocantins (Lei estadual 4.182/2023)',5],['cr3','Economia',3],
-    ['cr4','Política e municípios',2],['cr5','Cultura e povos',2]]}
+    ['es1','Estatística descritiva: gráficos, tabelas e medidas de posição',5],
+    ['es5','Técnicas de amostragem e tamanho amostral',4],
+    ['es3','Medidas de dispersão, assimetria e curtose',3]]},
+  {id:'lpc', nome:'Legislação especial (PC-TO)', g:'jur', p:3, itens:[
+    ['lpc1','Lei Orgânica Nacional das Polícias Civis (14.735/2023)',5],
+    ['lpc3','Estatuto dos Servidores da PC-TO (Lei 3.461/2019)',5],
+    ['lpc2','Lei estadual 4.653/2025 (adaptação à Lei Orgânica)',4]]},
+  {id:'cr', nome:'História e Geografia do Tocantins', g:'bas', p:3, itens:[
+    ['cr1','Movimento separatista e criação do Estado',5],
+    ['cr2','Clima, vegetação, hidrografia e relevo',4],
+    ['cr4','Organização política e territorial, regiões e símbolos',3],
+    ['cr5','Patrimônio histórico e cultural, povos indígenas e quilombolas',3],
+    ['cr3','Matriz produtiva e matriz energética',3],
+    ['cr6','Dinâmica populacional: migração e estrutura etária',2],
+    ['cr7','Questão ambiental e unidades de conservação',2],
+    ['cr8','Atualidades do Tocantins: economia, política e desenvolvimento',2]]}
 ];
-var CICLO = ['pp','dp','pt','inf','dc','lpe','ct','adm','pt','pp','inf','rl','es','lpc','dh','cr'];
+var CICLO = ['inf','pt','pp','rl','dp','inf','ct','dc','pt','lpe','inf','rl','adm','dh','pt','inf','es','lpc','cr','disc'];
 /* Ciclo antigo de 14 blocos (v1) -> posição equivalente no ciclo de 16 (v2). */
 var OLD2NEW = [0,1,2,3,4,5,6,8,9,10,11,12,14,15];
 var FASES = [['Teoria',30],['Questões',20],['Correção',10]];
@@ -458,6 +518,66 @@ cr4:['Organização política do estado e municípios (139), regiões e símbolo
 cr5:['Povos indígenas (Karajá, Javaé, Xerente, Krahô, Apinajé), quilombolas, festas e manifestações (Cavalhadas de Taguatinga, Romaria do Bonfim), capim dourado.',['cultura do Tocantins povos indígenas']]
 };
 
+/* Guia ajustado ao edital PC-TO (17/12/2026). Substitui ou acrescenta entradas do GUIA acima. */
+Object.assign(GUIA, {
+inf1:['Edital itens 5.1 a 5.4: confidencialidade, integridade, disponibilidade e autenticidade; autenticação multifator; certificado e assinatura digital; criptografia simétrica x assimétrica; função hash; vírus, worm, trojan, spyware, keylogger, ransomware e botnet.',['princípios da segurança da informação CIDA','criptografia simétrica e assimétrica','função hash concurso','tipos de malware Cebraspe']],
+inf8:['Edital itens 3 e 4: endereço IPv4 x IPv6, portas lógicas, NAT e CGNAT (por que o provedor precisa da PORTA para identificar o usuário), DNS, HTTP x HTTPS, SMTP x IMAP, VPN, proxy e rede Tor, registros de conexão e de acesso (IP, data, hora em UTC e porta) e leitura do cabeçalho de e-mail. Caiu IPv6 na PC-MA.',['IPv4 e IPv6 diferenças','CGNAT porta lógica investigação','registros de conexão Marco Civil','cabeçalho de e-mail como ler','rede Tor VPN proxy diferença']],
+inf9:['Edital item 6: engenharia social, phishing e variações (smishing, vishing, spear phishing), invasão de dispositivos e contas, SIM swap, fraudes em meios de pagamento (Pix, cartões) e deepfake: o que é e como identificar.',['phishing smishing vishing','SIM swap golpe','deepfake como identificar','engenharia social concurso']],
+inf5:['Edital item 2: Excel é o mais cobrado (referência absoluta e relativa com $, funções SOMA, MÉDIA, SE, PROCV/PROCX, CONT.SE, funções de data e de texto, filtros, classificação, validação de dados, gráficos e tabela dinâmica). Word: formatação, estilos, cabeçalho e rodapé, exportar PDF. PowerPoint: modos de exibição e integração com Word e Excel.',['Excel referência absoluta e relativa','PROCV PROCX exercícios','tabela dinâmica Excel básico','atalhos Word concurso']],
+inf10:['Edital item 7: o que é evidência digital, metadados, como isolar e preservar um celular ou computador apreendido (modo avião, gaiola de Faraday, não ligar ou desligar sem critério), função hash para provar integridade e cadeia de custódia aplicada a vestígios digitais.',['evidência digital preservação','metadados de arquivo','hash integridade prova digital','cadeia de custódia digital']],
+inf11:['Edital item 12: Marco Civil da Internet (guarda de registros de conexão por 1 ano e de acesso a aplicações por 6 meses, fornecimento só com ordem judicial; dados cadastrais por requisição), LGPD (conceitos e a exceção para segurança pública e investigação penal, art. 4º), Lei 12.737/2012 (invasão de dispositivo informático, art. 154-A do CP) e Convenção de Budapeste.',['Marco Civil guarda de registros prazos','LGPD art. 4º segurança pública','Lei 12.737 invasão de dispositivo','Convenção de Budapeste resumo']],
+inf2:['Edital itens 3.1 a 3.3: internet x intranet, navegadores (cookies, cache, navegação anônima), e-mail (CC, CCO, boas práticas), sites de busca e operadores, redes sociais, deep web x dark web.',['deep web e dark web diferença','navegação anônima o que guarda','e-mail CC e CCO']],
+inf6:['Edital itens 3.1 e 3.5: computação em nuvem (IaaS, PaaS, SaaS; pública, privada, híbrida), backup (completo, incremental, diferencial) e armazenamento em nuvem.',['computação em nuvem IaaS PaaS SaaS','backup incremental x diferencial']],
+inf12:['Edital item 8: IMEI (identifica o aparelho) x SIM/eSIM (identifica a linha), Estação Rádio Base (ERB) e localização aproximada, geolocalização por GPS e Wi-Fi, aplicativos de mensagem e cópias de segurança em nuvem.',['IMEI e SIM diferença','ERB estação rádio base investigação','eSIM o que é']],
+inf13:['Edital item 9: OSINT, operadores avançados de busca (site:, filetype:, aspas, intitle:), pesquisa em redes sociais, verificação de imagens (busca reversa) e preservação de conteúdo publicado (print com URL, data e hora, ata notarial).',['OSINT o que é','operadores de busca Google site filetype','busca reversa de imagem']],
+inf3:['Edital item 1: Windows 10 e 11, janelas, menus, barra de tarefas, atalhos de teclado, Explorador de Arquivos, compactação, permissões básicas de pastas e configurações (tela, impressora, contas, rede, atualizações). Linux não está no edital.',['atalhos do Windows concurso','Explorador de Arquivos Windows 11']],
+inf7:['Edital item 10: dados estruturados x não estruturados, noções de banco de dados, cruzamento de informações e análise de vínculos, IA generativa (usos, limitações, alucinação e riscos de sigilo ao colar dados sigilosos em ferramentas de IA).',['dados estruturados e não estruturados','IA generativa riscos sigilo','análise de vínculos investigação']],
+inf14:['Edital item 11: blockchain, carteiras digitais (wallets), chave pública x chave privada, rastreabilidade das transações e o papel das corretoras (exchanges) no fornecimento de dados à polícia.',['blockchain o que é','chave pública e privada criptomoeda','exchange rastreamento bitcoin investigação']],
+rl5:['Nas provas caiu: regra de três composta (agentes x horas x dias), porcentagem e aumentos sucessivos, razão e proporção e divisão proporcional.',['regra de três composta','porcentagem aumentos sucessivos','divisão proporcional']],
+rl8:['Equações do 1º e do 2º grau (Bhaskara, soma e produto das raízes), inequações e sistemas lineares em problemas do dia a dia.',['equação do 2º grau problemas','sistemas lineares concurso']],
+rl9:['Todo, algum e nenhum: como negar ("nem todo" = "algum não") e como representar em diagramas.',['lógica de primeira ordem quantificadores','negação de todo algum nenhum']],
+rl10:['Termo geral e soma da PA e da PG.',['soma da PA','soma da PG']],
+rl11:['Função de 1º grau (reta) e de 2º grau (parábola), leitura de gráficos.',['função do 1º grau gráfico','função do 2º grau vértice']],
+rl12:['Áreas, perímetros, Pitágoras, conversão de medidas e problemas com matrizes (raciocínio matricial).',['geometria plana concurso','teorema de Pitágoras problemas','conversão de medidas']],
+rl4:['Argumento válido x inválido, analogias, inferências e conclusões.',['validade de argumentos lógica']],
+rl3:['União, interseção e diferença; diagramas de Venn com 2 ou 3 conjuntos; conjuntos numéricos.',['diagrama de Venn 3 conjuntos']],
+disc1:['Até 15 linhas e cada erro de português pesa: nota = conteúdo − 4 × erros ÷ linhas. Estrutura: 1º parágrafo com a tese (2 a 3 linhas), um parágrafo para cada ponto pedido no comando e conclusão curta. Responda exatamente o que o comando pede, na ordem.',['redação Cebraspe 15 linhas','como fazer discursiva Cebraspe']],
+disc2:['Escreva 1 texto por semana, com tempo cronometrado (uns 40 minutos), e mande para correção. Reescreva sempre o texto corrigido.',['temas discursiva polícia civil']],
+disc3:['Temas ligados ao cargo: cadeia de custódia, câmeras corporais (tema da PC-MA 2026), crimes cibernéticos, uso da força, violência contra a mulher, atuação policial e direitos humanos, LGPD na investigação.',['discursiva polícia civil temas','câmeras corporais atividade policial']],
+pp4:['Flagrante (espécies, nota de culpa, audiência de custódia), preventiva, temporária (Lei 7.960/1989: 5+5 dias, hediondos 30+30), cautelares diversas (art. 319), liberdade provisória e fiança (delegado: pena máxima até 4 anos; inafiançáveis do art. 323).',['prisão em flagrante espécies','prisão temporária Lei 7.960','fiança pelo delegado art. 322']],
+pp9:['Lei 12.830/2013: investigação criminal é função jurídica, essencial e exclusiva de Estado; o delegado preside; indiciamento é ato privativo e fundamentado; avocação ou redistribuição só por despacho fundamentado.',['Lei 12.830 resumo','indiciamento ato privativo do delegado']],
+pp10:['Garantias da CF aplicadas ao processo penal: presunção de inocência, silêncio, inviolabilidade do domicílio, provas ilícitas, comunicação da prisão, juiz natural.',['garantias constitucionais processo penal']],
+dc2:['Art. 144 (órgãos, polícia civil dirigida por delegado de carreira, polícia penal), estado de defesa x estado de sítio (quem decreta, prazos, controle do Congresso) e Forças Armadas.',['art. 144 CF polícia civil','estado de defesa e estado de sítio diferença']],
+dc10:['Ministério Público (princípios e garantias), advocacia pública e Defensoria Pública.',['funções essenciais à justiça resumo']],
+dc11:['Poder constituinte originário, derivado e decorrente; normas de eficácia plena, contida e limitada.',['poder constituinte originário derivado decorrente','eficácia das normas constitucionais']],
+adm6:['Controle administrativo, judicial e legislativo; Lei de Improbidade depois da Lei 14.230/2021 (exige dolo).',['controle da administração pública','improbidade Lei 14.230']],
+adm8:['Conceito, princípios do serviço público adequado, concessão e permissão.',['serviços públicos concessão permissão']],
+adm9:['Lei 9.784/1999: princípios, prazos, recursos, anulação em 5 anos.',['Lei 9.784 resumo prazos']],
+dh5:['Uso proporcional da força (Lei 13.060/2014), prevenção da tortura, direitos da pessoa presa (Regras de Mandela) e atuação policial com respeito à dignidade.',['uso da força Lei 13.060','Regras de Mandela resumo','prevenção da tortura']],
+dh3:['Sistema global (ONU, DUDH) e sistema interamericano (Comissão e Corte, Pacto de San José), tratados internacionais e sua hierarquia no Brasil.',['Pacto de San José artigos mais cobrados','Comissão e Corte Interamericana diferenças']],
+dh6:['Proteção de mulheres, idosos, crianças e adolescentes, povos indígenas e comunidades tradicionais, pessoas com deficiência, população LGBTQIA+ e refugiados.',['direitos humanos grupos vulneráveis concurso','Lei de Refúgio 9.474 resumo']],
+dh7:['Democracia, cidadania, Política Nacional de Direitos Humanos (PNDH-3) e educação em direitos humanos.',['PNDH-3 resumo']],
+es5:['Amostragem aleatória simples, estratificada, sistemática e por conglomerados; tamanho da amostra.',['tipos de amostragem','tamanho amostral fórmula']],
+es3:['Amplitude, variância, desvio-padrão, coeficiente de variação, assimetria e curtose.',['assimetria e curtose','variância e desvio padrão propriedades']],
+dp11:['Princípios penais, diferença entre crime e contravenção, lei penal no tempo e no espaço, tempo e lugar do crime, leis excepcionais e temporárias, territorialidade e extraterritorialidade, contagem de prazo penal (inclui o dia do começo).',['crime e contravenção diferença','lei penal no tempo e no espaço','contagem de prazo penal']],
+lpe8:['ECA: ato infracional, apreensão de adolescente, crimes do ECA (corrupção de menores, pornografia infantil) e infiltração virtual de agentes (art. 190-A).',['ECA crimes art. 240 241','infiltração virtual ECA 190-A']],
+lpe10:['Lei 7.716/1989 (racismo; injúria racial equiparada pela Lei 14.532/2023) e crimes de trânsito do CTB (homicídio e lesão culposos, embriaguez do art. 306, fuga, racha).',['injúria racial Lei 14.532','crimes de trânsito CTB art. 306']],
+lpe12:['Lei 14.344/2022 (Lei Henry Borel): violência doméstica contra criança e adolescente, medidas protetivas e crimes da lei.',['Lei Henry Borel resumo']],
+lpe13:['Lei 9.605/1998: responsabilidade da pessoa jurídica, crimes contra a fauna e a flora mais cobrados, transação e suspensão do processo nos crimes ambientais.',['Lei de crimes ambientais resumo']],
+lpe14:['Lei 12.852/2013: quem é jovem (15 a 29 anos) e principais direitos.',['Estatuto da Juventude resumo']],
+lpc1:['Lei 14.735/2023: princípios, diretrizes e competências da polícia civil, cargos (delegado, oficial investigador, perito oficial criminal), ingresso, direitos, garantias e vedações. O edital também descreve competências da LONPC: preservar o local de crime, cadeia de custódia e recognição visuográfica.',['Lei 14.735/2023 Lei Orgânica Nacional das Polícias Civis']],
+lpc3:['Lei estadual 3.461/2019: estatuto dos servidores da PC-TO, deveres, proibições, transgressões, penalidades e processo disciplinar.',['Lei 3.461 2019 Tocantins estatuto polícia civil']],
+lpc2:['Lei estadual 4.653/2025: adaptação da PC-TO à Lei Orgânica Nacional (cargos e carreira do Oficial Investigador).',['Lei 4.653 2025 Tocantins polícia civil']],
+cr1:['Movimento separatista do norte goiano (Teotônio Segurado, CONORTE), criação pela CF/88 (art. 13 do ADCT), capital provisória em Miracema e fundação de Palmas.',['história do Tocantins movimento separatista','criação do estado do Tocantins']],
+cr2:['Clima tropical com estação seca, Cerrado e transição para a Amazônia, rios Tocantins e Araguaia, Ilha do Bananal, Jalapão e relevo.',['geografia do Tocantins clima vegetação hidrografia']],
+cr3:['Atividades extrativas, agricultura empresarial (MATOPIBA, soja), indústria e matriz energética (hidrelétricas).',['economia do Tocantins MATOPIBA','matriz energética Tocantins']],
+cr4:['Divisão política, municípios e regiões administrativas, símbolos do estado (bandeira, brasão, hino).',['regiões administrativas do Tocantins','símbolos do Tocantins']],
+cr5:['Patrimônio histórico e cultural (Natividade, Porto Nacional), povos indígenas (Karajá, Javaé, Xerente, Krahô, Apinajé) e comunidades quilombolas.',['povos indígenas do Tocantins','patrimônio histórico Natividade']],
+cr6:['Migração para o Tocantins e estrutura etária da população.',['população do Tocantins migração']],
+cr7:['Questão ambiental e unidades de conservação (Parque Estadual do Jalapão, Parque Nacional do Araguaia).',['unidades de conservação do Tocantins']],
+cr8:['Atualidades: economia, política e desenvolvimento do estado.',['Tocantins atualidades 2026']]
+});
+
 var GRUPO = {jur:'Específica', bas:'Básica'};
 var PRIO = {1:'Dominar', 2:'Muito importante', 3:'Complementar'};
 var S = {}, NOME = {}, EST = {};
@@ -465,7 +585,7 @@ SUBJ.forEach(function(s){ S[s.id]=s; s.itens.forEach(function(it){ NOME[it[0]]=i
 
 /* ---------- Estado ---------- */
 var KEY='ciclo-pcto-v1', TKEY='ciclo-pcto-timer', UKEY='ciclo-pcto-aba';
-function padrao(){ return {v:2, mig:1, ts:0, pos:1, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, log:[]}; }
+function padrao(){ return {v:2, mig:2, ts:0, pos:0, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, log:[]}; }
 function normalizar(o){
   if(!o || typeof o!=='object') return padrao();
   var antigo = !(o.v>=2), pos0 = o.pos;
@@ -474,15 +594,15 @@ function normalizar(o){
   return {
     v:2,
     ts: Number(o.ts)||0,
-    pos: (Number.isInteger(pos0) && pos0>=0 && pos0<N) ? pos0 : 0,
+    pos: (mig>=2 && Number.isInteger(pos0) && pos0>=0 && pos0<N) ? pos0 : 0,
     volta: o.volta>0 ? Math.floor(o.volta) : 1,
-    mig: 1,
+    mig: 2,
     feitos: migFeitos(o.feitos, mig),
     obj: {t:(o.obj && o.obj.t)?1:0, q:(o.obj && o.obj.q)?1:0},
     etapas: limparEtapas(o.etapas),
     rev: limparRev(mig<1 && o.rev ? Object.assign({}, o.rev, {dc1:null}) : o.rev),
     dias: limparDias(o.dias),
-    ordem: limparOrdem(migOrdem(o.ordem, mig)),
+    ordem: mig>=2 ? limparOrdem(o.ordem) : {},
     log: Array.isArray(o.log) ? o.log.slice(-300).map(function(e){ var c=Object.assign({}, e); if(antigo && Number.isInteger(c.b) && c.b<OLD2NEW.length) c.b=OLD2NEW[c.b]; return c; }) : []
   };
 }
@@ -530,10 +650,10 @@ function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ r
 function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
 var state = normalizar(lsGet(KEY));
-(function(){ var raw=lsGet(KEY); if(raw && !(raw.mig>=1)) lsSet(KEY, state); })();
+(function(){ var raw=lsGet(KEY); if(raw && !(raw.mig>=2)) lsSet(KEY, state); })();
 var timer = lsGet(TKEY) || {run:false, base:0, t0:0};
 /* Assuntos recorrentes: 6 provas de Agente/Investigador de Polícia Civil do Cebraspe (PC-MA 2026, PC-PE 2024, PC-PB 2022, PC-RO 2022, PC-AL 2021, PC-SE 2021), 560 questões. */
-var RECORR = [{"id": "pt", "g": "bas", "nome": "Língua Portuguesa", "q": 75, "pv": 6, "c": [["Interpretação de texto", 16], ["Reescrita e substituição", 14], ["Redação oficial", 9], ["Coesão (conectores e referência)", 7], ["Sintaxe", 7], ["Pontuação", 6]]}, {"id": "inf", "g": "bas", "nome": "Informática", "q": 56, "pv": 6, "c": [["Segurança da informação", 12], ["Redes e internet", 11], ["Office (Word, Excel, PowerPoint)", 10], ["Computação em nuvem", 6], ["Windows", 5], ["IA e ciência de dados", 3]]}, {"id": "pp", "g": "jur", "nome": "Processo Penal", "q": 53, "pv": 6, "c": [["Inquérito policial", 23], ["Prisões e medidas cautelares", 17], ["Provas", 7], ["Princípios e normas gerais", 3], ["Ação penal", 1], ["Juizados Especiais Criminais", 1]]}, {"id": "dp", "g": "jur", "nome": "Direito Penal", "q": 49, "pv": 6, "c": [["Crimes contra a pessoa", 14], ["Crimes contra a Administração Pública", 11], ["Crimes contra o patrimônio", 8], ["Teoria do crime (dolo, erro, excludentes, concurso)", 7], ["Crimes contra a dignidade sexual", 3], ["Aplicação da lei penal", 2]]}, {"id": "ct", "g": "bas", "nome": "Contabilidade", "q": 44, "pv": 5, "c": [["Operações (depreciação, provisões)", 7], ["Conceitos e patrimônio", 6], ["Atos e fatos administrativos", 5], ["Balanço patrimonial", 5], ["DRE", 5], ["Balancete", 4]]}, {"id": "dc", "g": "jur", "nome": "Direito Constitucional", "q": 45, "pv": 6, "c": [["Direitos e garantias fundamentais", 13], ["Segurança pública (art. 144)", 10], ["Organização do Estado e princípios fundamentais", 6], ["Ordem social", 5], ["Direitos sociais", 4], ["Direitos políticos", 2]]}, {"id": "lpe", "g": "jur", "nome": "Legislação Penal Especial", "q": 31, "pv": 4, "c": [["Abuso de autoridade", 5], ["Lei de Drogas", 5], ["ECA", 3], ["Lavagem de dinheiro", 3], ["Organizações criminosas", 3], ["Estatuto do Desarmamento", 2]]}, {"id": "adm", "g": "jur", "nome": "Direito Administrativo", "q": 35, "pv": 6, "c": [["Poderes administrativos", 8], ["Responsabilidade civil do Estado", 8], ["Licitações", 5], ["Organização administrativa", 4], ["Agentes públicos", 3], ["Atos administrativos", 3]]}, {"id": "es", "g": "bas", "nome": "Estatística", "q": 27, "pv": 5, "c": [["Inferência", 8], ["Probabilidade e distribuições", 8], ["Amostragem", 6], ["Estatística descritiva", 4], ["Correlação e regressão", 1]]}, {"id": "rl", "g": "bas", "nome": "Raciocínio Lógico", "q": 25, "pv": 5, "c": [["Problemas aritméticos e sequências", 9], ["Lógica proposicional", 7], ["Contagem e probabilidade", 4], ["Conjuntos", 2], ["Argumentação", 1], ["Geometria", 1]]}, {"id": "lpc", "g": "jur", "nome": "Legislação estadual (PC-TO)", "q": 29, "pv": 6, "c": [["Legislação estadual", 29]]}, {"id": "dh", "g": "jur", "nome": "Direitos Humanos", "q": 24, "pv": 5, "c": [["Convenção Americana (Pacto de San José)", 7], ["Direitos humanos na CF", 7], ["Teoria geral e evolução histórica", 6], ["Sistema ONU e tratados internacionais", 2], ["Política Nacional de Direitos Humanos", 1], ["Uso da força", 1]]}, {"id": "cr", "g": "bas", "nome": "Conhecimentos Regionais", "q": 21, "pv": 3, "c": [["História e geografia do estado", 21]]}];
+var RECORR = [{"id": "pt", "g": "bas", "nome": "Língua Portuguesa", "q": 75, "pv": 6, "c": [["Interpretação de texto", 16], ["Reescrita e substituição", 14], ["Redação oficial", 9], ["Coesão (conectores e referência)", 7], ["Sintaxe", 7], ["Pontuação", 6]]}, {"id": "inf", "g": "bas", "nome": "Informática", "q": 56, "pv": 6, "c": [["Segurança da informação", 12], ["Redes e internet", 11], ["Office (Word, Excel, PowerPoint)", 10], ["Computação em nuvem", 6], ["Windows", 5], ["IA e ciência de dados", 3]]}, {"id": "pp", "g": "jur", "nome": "Processo Penal", "q": 53, "pv": 6, "c": [["Inquérito policial", 23], ["Prisões e medidas cautelares", 17], ["Provas", 7], ["Princípios e normas gerais", 3], ["Ação penal", 1], ["Juizados Especiais Criminais", 1]]}, {"id": "dp", "g": "jur", "nome": "Direito Penal", "q": 49, "pv": 6, "c": [["Crimes contra a pessoa", 14], ["Crimes contra a Administração Pública", 11], ["Crimes contra o patrimônio", 8], ["Teoria do crime (dolo, erro, excludentes, concurso)", 7], ["Crimes contra a dignidade sexual", 3], ["Aplicação da lei penal", 2]]}, {"id": "ct", "g": "bas", "nome": "Contabilidade", "q": 44, "pv": 5, "c": [["Operações (depreciação, provisões)", 7], ["Conceitos e patrimônio", 6], ["Atos e fatos administrativos", 5], ["Balanço patrimonial", 5], ["DRE", 5], ["Balancete", 4]]}, {"id": "dc", "g": "jur", "nome": "Direito Constitucional", "q": 45, "pv": 6, "c": [["Direitos e garantias fundamentais", 13], ["Segurança pública (art. 144)", 10], ["Organização do Estado e princípios fundamentais", 6], ["Ordem social", 5], ["Direitos sociais", 4], ["Direitos políticos", 2]]}, {"id": "lpe", "g": "jur", "nome": "Legislação Penal Especial", "q": 31, "pv": 4, "c": [["Abuso de autoridade", 5], ["Lei de Drogas", 5], ["ECA", 3], ["Lavagem de dinheiro", 3], ["Organizações criminosas", 3], ["Estatuto do Desarmamento", 2]]}, {"id": "adm", "g": "jur", "nome": "Direito Administrativo", "q": 35, "pv": 6, "c": [["Poderes administrativos", 8], ["Responsabilidade civil do Estado", 8], ["Licitações", 5], ["Organização administrativa", 4], ["Agentes públicos", 3], ["Atos administrativos", 3]]}, {"id": "es", "g": "bas", "nome": "Estatística", "q": 27, "pv": 5, "c": [["Inferência", 8], ["Probabilidade e distribuições", 8], ["Amostragem", 6], ["Estatística descritiva", 4], ["Correlação e regressão", 1]]}, {"id": "rl", "g": "bas", "nome": "Matemática e Raciocínio Lógico", "q": 25, "pv": 5, "c": [["Problemas aritméticos e sequências", 9], ["Lógica proposicional", 7], ["Contagem e probabilidade", 4], ["Conjuntos", 2], ["Argumentação", 1], ["Geometria", 1]]}, {"id": "lpc", "g": "jur", "nome": "Legislação especial (PC-TO)", "q": 29, "pv": 6, "c": [["Legislação estadual", 29]]}, {"id": "dh", "g": "jur", "nome": "Direitos Humanos", "q": 24, "pv": 5, "c": [["Convenção Americana (Pacto de San José)", 7], ["Direitos humanos na CF", 7], ["Teoria geral e evolução histórica", 6], ["Sistema ONU e tratados internacionais", 2], ["Política Nacional de Direitos Humanos", 1], ["Uso da força", 1]]}, {"id": "cr", "g": "bas", "nome": "História e Geografia do Tocantins", "q": 21, "pv": 3, "c": [["História e geografia do estado", 21]]}];
 var RECORR_TOTAL = 560;
 var ui = {tab: lsGet(UKEY) || 'hoje', concluindo:false, q:'', a:'', erro:'', undo:null, sel:-1, aberta:null, zerar:false};
 if(['hoje','ciclo','materias','assuntos'].indexOf(ui.tab)<0) ui.tab='hoje';
@@ -729,11 +849,11 @@ function telaMaterias(){
   var falta=tot-fz, pc=tot?Math.round(fz/tot*100):0, R=52, C=2*Math.PI*R;
   var h='<section class="card geral" aria-label="Progresso geral"><div class="ring"><svg viewBox="0 0 128 128" width="128" height="128" aria-hidden="true"><circle cx="64" cy="64" r="'+R+'" class="rbg"/><circle cx="64" cy="64" r="'+R+'" class="rfg" stroke-dasharray="'+(C*fz/Math.max(tot,1)).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 64 64)"/></svg><div class="rtxt"><b>'+pc+'%</b><span>do edital</span></div></div>'
     +'<div class="gnums"><div><b>'+fz+'</b><span>estudados</span></div><div><b>'+falta+'</b><span>faltam</span></div><div><b>'+tot+'</b><span>no total</span></div></div></section>'
-    +'<section class="card"><h2>Banca: Cebraspe</h2><p class="note">Contrato assinado em 16/11/2026. Referência mais próxima: Oficial Investigador PC-MA 2026, também do Cebraspe, com múltipla escolha (A a E), sem desconto por erro, e redação de até 30 linhas. O formato da PC-TO só será confirmado no edital.</p><p class="note">Lei estadual 4.182/2023: concursos do Estado devem ter no mínimo 10% das questões objetivas sobre História e Geografia do Tocantins (cerca de 8 de 80). O secretário da SSP citou essa lei ao falar do conteúdo em 25/11/2026.</p></section>'
+    +'<section class="card"><h2>Edital PC-TO (17/12/2026)</h2><p class="note"><b>Prova em 25/04/2027'+(function(){ var d=diasEntre(iso(new Date()),'2027-04-25'); return d>0?' · faltam '+d+' dias':''; })()+'</b>. Inscrição de 11/01 a 01/02/2027 (taxa R$ 220,00, boleto até 26/02).</p><p class="note">Objetiva: 80 questões de múltipla escolha (A a E), 1 ponto cada, <b>sem desconto por erro</b>; mínimo de 40 pontos. Discursiva: redação de até 15 linhas, 20 pontos, mínimo de 10.</p><p class="note">Questões: Informática 17 · Português 10 · Matemática e RL 10 · Contabilidade, Direitos Humanos, Estatística, Administrativo, Constitucional, Penal (com leis especiais) e Processo Penal 5 cada · História e Geografia do TO 4 · Legislação especial 4.</p><p class="note">TAF (homens): 25 flexões e 35 abdominais em 1 min, corrida de ir e vir em até 12 s e 2.200 m em 12 min.</p></section>'
     +'<section class="card"><h2>Prioridade</h2><dl class="prio">'
-    +'<div><dt>Dominar</dt><dd>Português, Processo Penal, Informática e Direito Penal.</dd></div>'
-    +'<div><dt>Muito importantes</dt><dd>Contabilidade, Constitucional, Administrativo e Legislação Penal Especial.</dd></div>'
-    +'<div><dt>Complementares</dt><dd>Estatística, Direitos Humanos, Legislação PC-TO, Conhecimentos Regionais e Raciocínio Lógico.</dd></div>'
+    +'<div><dt>Dominar</dt><dd>Informática (17 questões), Português (10), Matemática e Raciocínio Lógico (10) e a prova discursiva.</dd></div>'
+    +'<div><dt>Muito importantes</dt><dd>5 questões cada: Processo Penal, Direito Penal com Legislação Penal Especial, Constitucional, Administrativo, Contabilidade, Direitos Humanos e Estatística.</dd></div>'
+    +'<div><dt>Complementares</dt><dd>4 questões cada: Legislação especial (PC-TO) e História e Geografia do Tocantins.</dd></div>'
     +'</dl><p class="note legend">'+stars(5)+' importância do conteúdo para a prova, de 1 a 5</p></section>';
   SUBJ.forEach(function(s){
     var f=feitosDe(s.id), t=s.itens.length, ac=acertos(s.id), prox=proximo(s.id,0), aberta=ui.aberta===s.id;
@@ -759,7 +879,7 @@ function telaMaterias(){
 }
 
 function telaAssuntos(){
-  var h='<section class="card"><h2>Assuntos recorrentes</h2><p class="note">Os conteúdos que mais caíram em 6 provas de Agente/Investigador de Polícia Civil do Cebraspe: PC-MA 2026 (Oficial Investigador), PC-PE 2024, PC-PB 2022, PC-RO 2022, PC-AL 2021 e PC-SE 2021 ('+RECORR_TOTAL+' questões). A porcentagem é a fatia do conteúdo dentro da matéria.</p></section>';
+  var h='<section class="card"><h2>Assuntos recorrentes</h2><p class="note">Os conteúdos que mais caíram em 6 provas de Agente/Investigador de Polícia Civil do Cebraspe: PC-MA 2026 (Oficial Investigador), PC-PE 2024, PC-PB 2022, PC-RO 2022, PC-AL 2021 e PC-SE 2021 ('+RECORR_TOTAL+' questões). A porcentagem é a fatia do conteúdo dentro da matéria.</p><p class="note">Fora do edital da PC-TO: teoria do crime, lavagem de dinheiro, inferência e correlação. Pule esses assuntos.</p></section>';
   RECORR.forEach(function(m){
     var max=m.c.length?m.c[0][1]:1;
     h+='<section class="card subj rec" data-g="'+m.g+'"><div class="subj-head"><span class="what"><b>'+esc(m.nome)+'</b><span>'+m.q+' questões · '+(m.q/RECORR_TOTAL*100).toFixed(1).replace('.',',')+'% das provas · caiu em '+m.pv+' de 6</span></span></div><ol class="recl">';
@@ -892,7 +1012,7 @@ document.addEventListener('click', function(ev){
   else if(act==='zerar'){ ui.zerar=true; render(); }
   else if(act==='zerar-nao'){ ui.zerar=false; render(); }
   else if(act==='ordem-padrao'){ delete state.ordem[b.getAttribute('data-s')]; ui.undo=null; commit(); }
-  else if(act==='zerar-sim'){ state={v:2,mig:1,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
+  else if(act==='zerar-sim'){ state={v:2,mig:2,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
 });
 document.addEventListener('change', function(ev){
   var ob=ev.target.getAttribute && ev.target.getAttribute('data-obj');
