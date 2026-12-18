@@ -96,6 +96,33 @@ h2{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.08e
 .finish{display:flex;flex-direction:column;gap:12px;background:var(--bg);border-radius:8px;padding:14px}
 .finish p{margin:0;font-weight:600}
 .fields{display:flex;gap:10px}
+.qform{display:flex;flex-direction:column;gap:12px}
+.qform select,.qform input[type=date]{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px;width:100%;color:var(--ink);font-family:inherit}
+.qform .ask{font-weight:600;font-size:15px;color:var(--ink);margin:2px 0 -4px}
+.qerr{color:var(--warn);font-size:14px;margin:0}
+.qtot{display:flex;gap:8px;text-align:center}
+.qtot div{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 4px}
+.qtot b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.qtot small{color:var(--muted);font-size:12px}
+.qrow{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:10px 0;color:var(--ink);font:inherit}
+.qrow>span{display:block}
+.qrow>span.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.qrow .nm{flex:1;min-width:0}
+.qrow .nm{font-weight:600;font-size:15px}
+.qrow .pc{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qrow .sub{color:var(--muted);font-size:12.5px}
+.qbar{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}
+.qbar i{display:block;height:100%}
+.q-bom{color:var(--ok)} .q-med{color:var(--accent)} .q-ruim{color:var(--warn)}
+.qbar i.q-bom{background:var(--ok)} .qbar i.q-med{background:var(--accent)} .qbar i.q-ruim{background:var(--warn)}
+.qcont{margin:2px 0 8px 10px;padding-left:10px;border-left:2px solid var(--line)}
+.qcont .qrow{padding:7px 0}
+.qcont .qrow .nm{font-weight:500;font-size:14px}
+.qhist li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0;list-style:none}
+.qhist ul{margin:0;padding:0}
+.qhist .txt{flex:1;font-size:14px}
+.qhist .txt small{display:block;color:var(--muted);font-size:12px}
+.qhist .btn{min-height:34px;padding:4px 10px;font-size:13px}
 .field{flex:1;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
 .field input{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:17px;width:100%;color:var(--ink);font-variant-numeric:tabular-nums}
 .choices{display:flex;flex-direction:column;gap:8px}
@@ -258,7 +285,7 @@ body.arrastando{cursor:grabbing}
 /* Abas */
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line)}
 .tabs div{max-width:540px;margin:0 auto;display:flex}
-.tab{flex:1;background:transparent;border:0;border-top:3px solid transparent;padding:12px 2px 14px;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.tab{flex:1;background:transparent;border:0;border-top:3px solid transparent;padding:12px 1px 14px;font-family:var(--display);font-weight:600;font-size:13.5px;letter-spacing:.01em;text-transform:uppercase;color:var(--muted)}
 .tab[aria-current="page"]{color:var(--ink);border-top-color:var(--accent)}
 /* --g: cor da listra; --gt: versão legível para texto e barras; --ge: contorno do marcador; --gl: fio ao lado da listra */
 [data-g="jur"]{--g:var(--esp);--gt:var(--esp);--ge:var(--esp);--gl:var(--esp)}
@@ -586,7 +613,7 @@ SUBJ.forEach(function(s){ S[s.id]=s; s.itens.forEach(function(it){ NOME[it[0]]=i
 
 /* ---------- Estado ---------- */
 var KEY='ciclo-pcto-v1', TKEY='ciclo-pcto-timer', UKEY='ciclo-pcto-aba';
-function padrao(){ return {v:2, mig:3, ts:0, pos:0, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, log:[]}; }
+function padrao(){ return {v:2, mig:3, ts:0, pos:0, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, qs:[], log:[]}; }
 function normalizar(o){
   if(!o || typeof o!=='object') return padrao();
   var antigo = !(o.v>=2), pos0 = o.pos;
@@ -604,8 +631,14 @@ function normalizar(o){
     rev: limparRev(mig<1 && o.rev ? Object.assign({}, o.rev, {dc1:null}) : o.rev),
     dias: limparDias(o.dias),
     ordem: mig>=3 ? limparOrdem(o.ordem) : {},
+    qs: limparQs(o.qs),
     log: Array.isArray(o.log) ? o.log.slice(-300).map(function(e){ var c=Object.assign({}, e); if(antigo && Number.isInteger(c.b) && c.b<OLD2NEW.length) c.b=OLD2NEW[c.b]; return c; }) : []
   };
+}
+function limparQs(l){
+  if(!Array.isArray(l)) return [];
+  return l.filter(function(e){ return e && NOME[e.i] && /^\d{4}-\d{2}-\d{2}$/.test(e.d||'') && e.r>0 && e.a>=0 && e.a<=e.r; })
+    .slice(-3000).map(function(e){ return {k:String(e.k||(Date.now()+Math.random())), d:e.d, i:e.i, r:Math.floor(e.r), a:Math.floor(e.a)}; });
 }
 /* Migração 1 (10/12/2026): "Direitos fundamentais (art. 5º e remédios)" virou dois conteúdos.
    O antigo dc1 deixa de contar como zerado e "Remédios constitucionais" (dc9) entra logo depois dele. */
@@ -657,7 +690,7 @@ var timer = lsGet(TKEY) || {run:false, base:0, t0:0};
 var RECORR = [{"id": "inf", "g": "bas", "nome": "Informática", "w": 17, "q": 53, "pv": 6, "c": [["Segurança da informação", 12], ["Redes e internet", 11], ["Office (Word, Excel, PowerPoint)", 10], ["Computação em nuvem", 6], ["Windows", 5], ["IA e ciência de dados", 3]]}, {"id": "pt", "g": "bas", "nome": "Língua Portuguesa", "w": 10, "q": 75, "pv": 6, "c": [["Interpretação de texto", 16], ["Reescrita e substituição", 14], ["Redação oficial", 9], ["Coesão (conectores e referência)", 7], ["Sintaxe", 7], ["Pontuação", 6]]}, {"id": "rl", "g": "bas", "nome": "Matemática e Raciocínio Lógico", "w": 10, "q": 25, "pv": 5, "c": [["Problemas aritméticos e sequências", 9], ["Lógica proposicional", 7], ["Contagem e probabilidade", 4], ["Conjuntos", 2], ["Lógica de primeira ordem", 1], ["Geometria", 1]]}, {"id": "pp", "g": "jur", "nome": "Noções de Direito Processual Penal", "w": 5, "q": 51, "pv": 6, "c": [["Inquérito policial", 23], ["Prisões e medidas cautelares", 17], ["Provas", 7], ["Princípios e normas gerais", 3], ["Juizados Especiais Criminais", 1]]}, {"id": "dp", "g": "jur", "nome": "Noções de Direito Penal (com leis especiais)", "w": 5, "q": 63, "pv": 6, "c": [["Crimes contra a pessoa", 14], ["Crimes contra a Administração Pública", 11], ["Crimes contra o patrimônio", 8], ["Abuso de autoridade", 5], ["Lei de Drogas", 5], ["Crimes contra a dignidade sexual", 3]]}, {"id": "dc", "g": "jur", "nome": "Noções de Direito Constitucional", "w": 5, "q": 40, "pv": 6, "c": [["Direitos e garantias fundamentais", 13], ["Segurança pública (art. 144)", 10], ["Organização do Estado e princípios fundamentais", 6], ["Direitos sociais", 4], ["Poderes", 2], ["Direitos políticos", 2]]}, {"id": "adm", "g": "jur", "nome": "Noções de Direito Administrativo", "w": 5, "q": 35, "pv": 6, "c": [["Responsabilidade civil do Estado", 8], ["Poderes administrativos", 8], ["Licitações", 5], ["Organização administrativa", 4], ["Agentes públicos", 3], ["Atos administrativos", 3]]}, {"id": "ct", "g": "bas", "nome": "Contabilidade Geral", "w": 5, "q": 42, "pv": 5, "c": [["Operações (depreciação, provisões)", 7], ["Conceitos e patrimônio", 6], ["Atos e fatos administrativos", 5], ["Balanço patrimonial", 5], ["DRE", 5], ["Balancete", 4]]}, {"id": "dh", "g": "jur", "nome": "Direitos Humanos", "w": 5, "q": 24, "pv": 5, "c": [["Convenção Americana (Pacto de San José)", 7], ["Direitos humanos na CF", 7], ["Teoria geral e evolução histórica", 6], ["Sistema ONU e tratados internacionais", 2], ["Uso da força", 1], ["Política Nacional de Direitos Humanos", 1]]}, {"id": "es", "g": "bas", "nome": "Estatística", "w": 5, "q": 18, "pv": 4, "c": [["Probabilidade e distribuições", 8], ["Amostragem", 6], ["Estatística descritiva", 4]]}, {"id": "lpc", "g": "jur", "nome": "Legislação Especial", "w": 4, "q": 29, "pv": 6, "c": [["Legislação estadual e institucional", 29]]}, {"id": "cr", "g": "bas", "nome": "História e Geografia do Tocantins", "w": 4, "q": 21, "pv": 3, "c": [["História e geografia do estado", 21]]}];
 var RECORR_TOTAL = 560;
 var ui = {tab: lsGet(UKEY) || 'hoje', concluindo:false, q:'', a:'', erro:'', undo:null, sel:-1, aberta:null, zerar:false};
-if(['hoje','ciclo','materias','assuntos'].indexOf(ui.tab)<0) ui.tab='hoje';
+if(['hoje','ciclo','materias','questoes','assuntos'].indexOf(ui.tab)<0) ui.tab='hoje';
 
 function commit(){ state.ts = Date.now(); lsSet(KEY, state); render(); enviar(); }
 
@@ -880,6 +913,93 @@ function telaMaterias(){
   return h;
 }
 
+/* ---------- Questões ---------- */
+function qClasse(p){ return p>=80?'q-bom':p>=60?'q-med':'q-ruim'; }
+function qSoma(filtro){ var r=0,a=0; state.qs.forEach(function(e){ if(filtro(e)){ r+=e.r; a+=e.a; } }); return {r:r,a:a,p:r?Math.round(a/r*100):0}; }
+function sidDe(iid){ var f=null; SUBJ.forEach(function(s){ s.itens.forEach(function(it){ if(it[0]===iid) f=s.id; }); }); return f; }
+function qLinha(nome, t, act, extra){
+  var c=qClasse(t.p);
+  return '<button type="button" class="qrow"'+(act?' data-act="'+act+'"'+extra:'')+'><span class="top"><span class="nm">'+esc(nome)+'</span><span class="pc '+c+'">'+t.p+'%</span></span>'
+    +'<span class="sub">'+t.a+' acertos de '+t.r+' questões</span><span class="qbar"><i class="'+c+'" style="width:'+t.p+'%"></i></span></button>';
+}
+function telaQuestoes(){
+  var h='<section class="card"><h2>'+(ui.qedit?'Corrigir registro':'Registrar questões')+'</h2><div class="qform">';
+  h+='<label class="field" for="q-mat">1. Matéria<select id="q-mat"><option value="">Escolha a matéria</option>';
+  SUBJ.forEach(function(s){ if(s.id==='disc') return; h+='<option value="'+s.id+'"'+(ui.qm===s.id?' selected':'')+'>'+esc(s.nome)+'</option>'; });
+  h+='</select></label>';
+  if(ui.qm && S[ui.qm]){
+    h+='<label class="field" for="q-cont">2. Conteúdo<select id="q-cont"><option value="">Escolha o conteúdo</option>';
+    itensDe(ui.qm).forEach(function(it){ h+='<option value="'+it[0]+'"'+(ui.qc===it[0]?' selected':'')+'>'+esc(it[1])+'</option>'; });
+    h+='</select></label>';
+  }
+  if(ui.qc && NOME[ui.qc]){
+    h+='<p class="ask">3. Quantas questões você resolveu e quantas acertou?</p>';
+    h+='<div class="fields"><label class="field" for="q-r">Resolvi<input id="q-r" type="number" inputmode="numeric" min="1" value="'+esc(ui.qr||'')+'"></label>'
+      +'<label class="field" for="q-a">Acertei<input id="q-a" type="number" inputmode="numeric" min="0" value="'+esc(ui.qa||'')+'"></label></div>';
+    h+='<label class="field" for="q-d">Data<input id="q-d" type="date" value="'+esc(ui.qd||iso(new Date()))+'" max="'+iso(new Date())+'"></label>';
+    if(ui.qerr) h+='<p class="qerr">'+esc(ui.qerr)+'</p>';
+    h+='<button type="button" class="btn primary" data-act="q-salvar">'+(ui.qedit?'Salvar correção':'Salvar')+'</button>';
+  }
+  if(ui.qedit || ui.qm) h+='<button type="button" class="btn" data-act="q-limpar">'+(ui.qedit?'Cancelar correção':'Limpar')+'</button>';
+  h+='</div></section>';
+  if(ui.qmsg){
+    h+='<section class="card notice"><p>'+esc(ui.qmsg)+'</p>'+(ui.qundo?'<button type="button" class="btn" data-act="q-desfazer">Desfazer</button>':'')+'</section>';
+  }
+  var tot=qSoma(function(){ return true; });
+  if(!tot.r){
+    h+='<section class="card"><h2>Desempenho</h2><p class="note">Nenhuma questão registrada ainda. Escolha a matéria e o conteúdo acima para começar.</p></section>';
+    return h;
+  }
+  var hoje=iso(new Date()), d7=new Date(); d7.setDate(d7.getDate()-6); var lim=iso(d7);
+  var sem=qSoma(function(e){ return e.d>=lim && e.d<=hoje; }), hj=qSoma(function(e){ return e.d===hoje; });
+  h+='<section class="card"><h2>Desempenho</h2><div class="qtot">'
+    +'<div><b>'+tot.r+'</b><small>questões no total</small></div>'
+    +'<div><b class="'+qClasse(tot.p)+'">'+tot.p+'%</b><small>de acertos</small></div>'
+    +'<div><b>'+sem.r+'</b><small>nos últimos 7 dias'+(sem.r?' · '+sem.p+'%':'')+'</small></div></div>'
+    +(hj.r?'<p class="note">Hoje: '+hj.r+' questões, '+hj.a+' acertos ('+hj.p+'%).</p>':'')
+    +'<p class="note"><span class="q-bom">■ 80% ou mais: bom</span><br><span class="q-med">■ 60 a 79%: atenção</span><br><span class="q-ruim">■ abaixo de 60%: reforçar</span></p></section>';
+  var ms=SUBJ.filter(function(s){ return s.id!=='disc'; }).map(function(s){ var ids={}; s.itens.forEach(function(it){ ids[it[0]]=1; }); return {s:s, t:qSoma(function(e){ return ids[e.i]; })}; }).filter(function(x){ return x.t.r; });
+  ms.sort(function(x,y){ return x.t.p-y.t.p; });
+  h+='<section class="card"><h2>Por matéria</h2><p class="note">Da pior para a melhor. Toque para ver os conteúdos.</p>';
+  ms.forEach(function(x){
+    h+=qLinha(x.s.nome, x.t, 'q-abre', ' data-s="'+x.s.id+'"');
+    if(ui.qab===x.s.id){
+      var cs=x.s.itens.map(function(it){ return {it:it, t:qSoma(function(e){ return e.i===it[0]; })}; }).filter(function(c){ return c.t.r; });
+      cs.sort(function(p,q){ return p.t.p-q.t.p; });
+      h+='<div class="qcont">'; cs.forEach(function(c){ h+=qLinha(c.it[1], c.t); }); h+='</div>';
+    }
+  });
+  h+='</section>';
+  var ult=state.qs.slice().sort(function(p,q){ return p.d<q.d?1:p.d>q.d?-1:(p.k<q.k?1:-1); }).slice(0, ui.qtodos?400:15);
+  h+='<section class="card qhist"><h2>Registros</h2><p class="note">Errou algum? Toque em Corrigir ou Apagar.</p><ul>';
+  ult.forEach(function(e){
+    var p=Math.round(e.a/e.r*100);
+    h+='<li><span class="txt">'+esc(NOME[e.i])+'<small>'+ddmm(e.d)+' · '+e.a+'/'+e.r+' · <span class="'+qClasse(p)+'">'+p+'%</span></small></span>'
+      +'<button type="button" class="btn" data-act="q-editar" data-k="'+esc(e.k)+'">Corrigir</button><button type="button" class="btn danger" data-act="q-apagar" data-k="'+esc(e.k)+'">Apagar</button></li>';
+  });
+  h+='</ul>'+(state.qs.length>15?'<button type="button" class="btn" data-act="q-todos">'+(ui.qtodos?'Mostrar menos':'Ver todos ('+state.qs.length+')')+'</button>':'')+'</section>';
+  return h;
+}
+function qLimpar(){ ui.qm=''; ui.qc=''; ui.qr=''; ui.qa=''; ui.qd=''; ui.qerr=''; ui.qedit=null; }
+function qSalvar(){
+  var r=parseInt(ui.qr,10), a=parseInt(ui.qa,10), d=ui.qd||iso(new Date());
+  if(!(r>0)){ ui.qerr='Informe quantas questões você resolveu.'; render(); return; }
+  if(!(a>=0)){ ui.qerr='Informe quantas você acertou (pode ser 0).'; render(); return; }
+  if(a>r){ ui.qerr='Os acertos não podem passar do número de questões resolvidas.'; render(); return; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d) || d>iso(new Date())){ ui.qerr='Escolha uma data válida, até hoje.'; render(); return; }
+  ui.qundo=JSON.stringify(state.qs);
+  var nome=NOME[ui.qc];
+  if(ui.qedit){
+    state.qs=state.qs.map(function(e){ return e.k===ui.qedit ? {k:e.k,d:d,i:ui.qc,r:r,a:a} : e; });
+    ui.qmsg='Registro corrigido: '+a+' de '+r+' em '+nome+'.';
+  } else {
+    state.qs.push({k:String(Date.now()), d:d, i:ui.qc, r:r, a:a});
+    ui.qmsg='Salvo: '+a+' acertos em '+r+' questões ('+Math.round(a/r*100)+'%) de '+nome+'.';
+    if(d===iso(new Date())) state.dias[d]=1;
+  }
+  var m=ui.qm, c=ui.qc; qLimpar(); if(!ui.qundoEdit){ ui.qm=m; ui.qc=c; }
+  commit();
+}
 function telaAssuntos(){
   var h='<section class="card"><h2>Assuntos recorrentes</h2><p class="note">Os conteúdos que mais caíram em 6 provas de Agente/Investigador de Polícia Civil do Cebraspe: PC-MA 2026 (Oficial Investigador), PC-PE 2024, PC-PB 2022, PC-RO 2022, PC-AL 2021 e PC-SE 2021 ('+RECORR_TOTAL+' questões). Só entram matérias e assuntos do edital da PC-TO. A porcentagem é a fatia do assunto dentro da matéria.</p></section>';
   RECORR.forEach(function(m){
@@ -922,9 +1042,9 @@ function resumoProgresso(){
 
 function render(){
   var app=document.getElementById('app');
-  app.innerHTML = '<div style="display:flex;flex-direction:column;gap:14px">' + (ui.tab==='ciclo' ? telaCiclo() : ui.tab==='materias' ? telaMaterias() : ui.tab==='assuntos' ? telaAssuntos() : telaHoje()) + '</div>';
+  app.innerHTML = '<div style="display:flex;flex-direction:column;gap:14px">' + (ui.tab==='ciclo' ? telaCiclo() : ui.tab==='materias' ? telaMaterias() : ui.tab==='assuntos' ? telaAssuntos() : ui.tab==='questoes' ? telaQuestoes() : telaHoje()) + '</div>';
   var t='';
-  [['hoje','Hoje'],['ciclo','Ciclo'],['materias','Matérias'],['assuntos','Assuntos']].forEach(function(x){
+  [['hoje','Hoje'],['ciclo','Ciclo'],['materias','Matérias'],['questoes','Questões'],['assuntos','Assuntos']].forEach(function(x){
     t+='<button class="tab" data-act="tab" data-t="'+x[0]+'"'+(ui.tab===x[0]?' aria-current="page"':'')+'>'+x[1]+'</button>';
   });
   document.getElementById('tabs').innerHTML=t;
@@ -1011,12 +1131,22 @@ document.addEventListener('click', function(ev){
   else if(act==='sel'){ var i=+b.getAttribute('data-i'); ui.sel=(ui.sel===i?-1:i); render(); }
   else if(act==='ir'){ state.pos=+b.getAttribute('data-i'); state.obj={t:0,q:0}; ui.sel=-1; ui.undo=null; ui.concluindo=false; zerarTimer(); ligarTick(); commit(); }
   else if(act==='abre'){ var s=b.getAttribute('data-s'); ui.aberta=(ui.aberta===s?null:s); render(); }
+  else if(act==='q-salvar'){ qSalvar(); }
+  else if(act==='q-limpar'){ qLimpar(); render(); }
+  else if(act==='q-desfazer'){ if(ui.qundo){ state.qs=JSON.parse(ui.qundo); ui.qundo=null; ui.qmsg='Pronto, desfeito.'; commit(); } }
+  else if(act==='q-abre'){ var qs_=b.getAttribute('data-s'); ui.qab=(ui.qab===qs_?null:qs_); render(); }
+  else if(act==='q-todos'){ ui.qtodos=!ui.qtodos; render(); }
+  else if(act==='q-apagar'){ var kk=b.getAttribute('data-k'); var ee=state.qs.filter(function(e){ return e.k===kk; })[0]; if(ee){ ui.qundo=JSON.stringify(state.qs); state.qs=state.qs.filter(function(e){ return e.k!==kk; }); ui.qmsg='Registro apagado ('+ee.a+'/'+ee.r+' em '+NOME[ee.i]+').'; if(ui.qedit===kk) qLimpar(); commit(); } }
+  else if(act==='q-editar'){ var ke=b.getAttribute('data-k'); var ed=state.qs.filter(function(e){ return e.k===ke; })[0]; if(ed){ ui.qedit=ke; ui.qm=sidDe(ed.i); ui.qc=ed.i; ui.qr=String(ed.r); ui.qa=String(ed.a); ui.qd=ed.d; ui.qerr=''; ui.qmsg=''; render(); window.scrollTo(0,0); } }
   else if(act==='zerar'){ ui.zerar=true; render(); }
   else if(act==='zerar-nao'){ ui.zerar=false; render(); }
   else if(act==='ordem-padrao'){ delete state.ordem[b.getAttribute('data-s')]; ui.undo=null; commit(); }
-  else if(act==='zerar-sim'){ state={v:2,mig:3,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
+  else if(act==='zerar-sim'){ state={v:2,mig:3,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},qs:state.qs||[],log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
 });
 document.addEventListener('change', function(ev){
+  if(ev.target.id==='q-mat'){ ui.qm=ev.target.value; ui.qc=''; ui.qerr=''; render(); return; }
+  if(ev.target.id==='q-cont'){ ui.qc=ev.target.value; ui.qerr=''; render(); var qr=document.getElementById('q-r'); if(qr) qr.focus(); return; }
+  if(ev.target.id==='q-d'){ ui.qd=ev.target.value; return; }
   var ob=ev.target.getAttribute && ev.target.getAttribute('data-obj');
   if(ob){ state.obj[ob]=ev.target.checked?1:0; commit(); return; }
   if(ev.target.getAttribute && ev.target.getAttribute('data-estudei')){ var hk=iso(new Date()); if(ev.target.checked) state.dias[hk]=1; else delete state.dias[hk]; commit(); return; }
@@ -1029,6 +1159,8 @@ document.addEventListener('change', function(ev){
 document.addEventListener('input', function(ev){
   if(ev.target.id==='inq') ui.q=ev.target.value;
   if(ev.target.id==='ina') ui.a=ev.target.value;
+  if(ev.target.id==='q-r') ui.qr=ev.target.value;
+  if(ev.target.id==='q-a') ui.qa=ev.target.value;
 });
 
 /* ---------- Arrastar conteúdos ---------- */
