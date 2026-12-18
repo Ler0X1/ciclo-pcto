@@ -906,6 +906,16 @@ function telaMaterias(){
     }
     h+='</section>';
   });
+  h+='<section class="card"><h2>Transferir dados entre aparelhos</h2>'
+    +'<p class="note">Use para levar seu progresso da versão instalada para a versão no Claude (ou o contrário). No aparelho antigo: Copiar meus dados. No novo: cole abaixo e toque em Carregar.</p>'
+    +'<div class="qform"><button type="button" class="btn" data-act="tr-copiar">Copiar meus dados</button>'
+    +(ui.trCod?'<label class="field" for="tr-saida">Código copiado (se não copiou sozinho, selecione e copie)<textarea id="tr-saida" rows="3" readonly style="width:100%;font-size:12px">'+esc(ui.trCod)+'</textarea></label>':'')
+    +'<label class="field" for="tr-entrada">Colar dados de outro aparelho<textarea id="tr-entrada" rows="3" style="width:100%;font-size:12px" placeholder="Cole aqui o código"></textarea></label>'
+    +(ui.trErr?'<p class="qerr">'+esc(ui.trErr)+'</p>':'')
+    +(ui.trOk?'<p class="note q-bom">'+esc(ui.trOk)+'</p>':'')
+    +(ui.trConf?'<p class="qerr">Isso substitui o progresso deste aparelho pelo do código colado.</p><button type="button" class="btn danger" data-act="tr-sim">Substituir e carregar</button><button type="button" class="btn" data-act="tr-nao">Cancelar</button>'
+      :'<button type="button" class="btn" data-act="tr-carregar">Carregar estes dados</button>')
+    +'</div></section>';
   h+='<div class="reset">';
   if(ui.zerar) h+='<span>Apagar todo o progresso e o histórico?</span><button class="btn danger" data-act="zerar-sim">Apagar tudo</button><button class="btn" data-act="zerar-nao">Manter</button>';
   else h+='<button class="btn ghost" data-act="zerar">Zerar progresso</button>';
@@ -1138,6 +1148,19 @@ document.addEventListener('click', function(ev){
   else if(act==='q-todos'){ ui.qtodos=!ui.qtodos; render(); }
   else if(act==='q-apagar'){ var kk=b.getAttribute('data-k'); var ee=state.qs.filter(function(e){ return e.k===kk; })[0]; if(ee){ ui.qundo=JSON.stringify(state.qs); state.qs=state.qs.filter(function(e){ return e.k!==kk; }); ui.qmsg='Registro apagado ('+ee.a+'/'+ee.r+' em '+NOME[ee.i]+').'; if(ui.qedit===kk) qLimpar(); commit(); } }
   else if(act==='q-editar'){ var ke=b.getAttribute('data-k'); var ed=state.qs.filter(function(e){ return e.k===ke; })[0]; if(ed){ ui.qedit=ke; ui.qm=sidDe(ed.i); ui.qc=ed.i; ui.qr=String(ed.r); ui.qa=String(ed.a); ui.qd=ed.d; ui.qerr=''; ui.qmsg=''; render(); window.scrollTo(0,0); } }
+  else if(act==='tr-copiar'){
+    ui.trCod='PCTO1:'+JSON.stringify(state); ui.trErr=''; ui.trOk='';
+    try{ navigator.clipboard.writeText(ui.trCod).then(function(){ ui.trOk='Dados copiados. Agora cole no outro aparelho.'; render(); }, function(){}); }catch(e){}
+    render();
+  }
+  else if(act==='tr-carregar'){
+    var tx=(document.getElementById('tr-entrada')||{}).value||''; tx=tx.trim(); ui.trErr=''; ui.trOk='';
+    try{ var obj=JSON.parse(tx.replace(/^PCTO1:/,'')); if(!obj || typeof obj!=='object' || !obj.feitos) throw 0; ui.trDados=obj; ui.trConf=true; }
+    catch(e){ ui.trErr='Código inválido. Copie de novo no outro aparelho e cole inteiro.'; }
+    render();
+  }
+  else if(act==='tr-sim'){ if(ui.trDados){ ui.undo=JSON.stringify(state); state=normalizar(ui.trDados); ui.trDados=null; ui.trConf=false; ui.trOk='Pronto! Progresso carregado ('+Object.keys(state.feitos).length+' conteúdos zerados, '+state.qs.length+' registros de questões).'; commit(); } }
+  else if(act==='tr-nao'){ ui.trDados=null; ui.trConf=false; render(); }
   else if(act==='zerar'){ ui.zerar=true; render(); }
   else if(act==='zerar-nao'){ ui.zerar=false; render(); }
   else if(act==='ordem-padrao'){ delete state.ordem[b.getAttribute('data-s')]; ui.undo=null; commit(); }
