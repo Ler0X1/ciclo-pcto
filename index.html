@@ -97,6 +97,10 @@ h2{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.08e
 .finish{display:flex;flex-direction:column;gap:12px;background:var(--bg);border-radius:8px;padding:14px}
 .finish p{margin:0;font-weight:600}
 .fields{display:flex;gap:10px}
+.contagem{display:flex;align-items:center;gap:14px;background:var(--btn-bg);color:var(--btn-ink);border-radius:10px;padding:14px 18px}
+.contagem b{font-family:var(--display);font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.contagem span{display:flex;flex-direction:column;font-weight:600;font-size:17px}
+.contagem small{font-weight:400;font-size:13px;opacity:.85;margin-top:2px}
 .qform{display:flex;flex-direction:column;gap:12px}
 .qform select,.qform input[type=date]{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px;width:100%;color:var(--ink);font-family:inherit}
 .qform .ask{font-weight:600;font-size:15px;color:var(--ink);margin:2px 0 -4px}
@@ -718,6 +722,7 @@ function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0
 /* Revisões espaçadas: 1, 7 e 30 dias depois de zerar o conteúdo. */
 var REV_DIAS=[1,7,30];
 function somaDias(isoStr, n){ var p=isoStr.split('-'); var d=new Date(+p[0], +p[1]-1, +p[2]); d.setDate(d.getDate()+n); return iso(d); }
+var PROVA='2027-04-25';
 function diasEntre(a,b){ var pa=a.split('-'), pb=b.split('-'); return Math.round((new Date(+pb[0],+pb[1]-1,+pb[2]) - new Date(+pa[0],+pa[1]-1,+pa[2]))/86400000); }
 function ddmm(isoStr){ var p=isoStr.split('-'); return p[2]+'/'+p[1]; }
 function sidDe(id){ var r=null; SUBJ.forEach(function(s){ s.itens.forEach(function(it){ if(it[0]===id) r=s.id; }); }); return r; }
@@ -781,6 +786,11 @@ function telaHoje(){
   var idx = it ? itensDe(sid).indexOf(it)+1 : 0;
   var h='';
   if(ui.undo) h+='<div class="notice" role="status"><span>'+(ui.undoMsg||'Conteúdo zerado. Este é o próximo.')+'</span><button class="btn" data-act="desfazer">Desfazer</button></div>';
+  (function(){
+    var d=diasEntre(iso(new Date()), PROVA);
+    if(d>0) h+='<div class="contagem"><b>'+d+'</b><span>'+(d===1?'dia':'dias')+' para a prova<small>Domingo, 25/04/2027 · '+(Math.floor(d/7))+' semanas e '+(d%7)+(d%7===1?' dia':' dias')+'</small></span></div>';
+    else if(d===0) h+='<div class="contagem hoje"><b>Hoje</b><span>é o dia da prova<small>Boa prova! Respira, lê o comando e não deixa questão em branco.</small></span></div>';
+  })();
   var of=ofensiva(), INI=['D','S','T','Q','Q','S','S'];
   h+='<div class="streak'+(of.n?' on':'')+'"><div class="streak-n"><b>'+of.n+'</b><span>'+(of.n===1?'dia seguido':'dias seguidos')+'<small>'+(of.hoje?'Hoje já conta':(of.n?'Marque “Estudei hoje” para manter':'Marque “Estudei hoje” para começar'))+'</small>'+(function(){ var ks=Object.keys(of.dias).sort(); return ks.length?'<small class="total">'+ks.length+(ks.length===1?' dia estudado':' dias estudados')+' no total, desde '+ddmm(ks[0])+'</small>':''; })()+'</span></div><ol class="week" aria-label="Últimos 7 dias">';
   for(var w=6; w>=0; w--){
