@@ -353,18 +353,18 @@ var SUBJ = [
     ['pt9','Significação das palavras',3,5],
     ['pt8','Base: classes de palavras que mudam o sentido (pronomes, conjunções, preposições e verbos)',3,null],
     ['pt12','Tipologia, gêneros textuais e ortografia',2,4]]},
-  {id:'rl', nome:'Matemática e Raciocínio Lógico', g:'bas', p:1, itens:[
+  {id:'rl', nome:'Matemática e Raciocínio Lógico', g:'bas', p:1, escada:true, itens:[
     ['rl5','Problemas aritméticos: regra de três, porcentagem, razão, proporção e divisão proporcional',5,9],
     ['rl1','Proposições, conectivos e tabela-verdade',5,7],
     ['rl2','Negações, equivalências e leis de De Morgan',5,7],
-    ['rl7','Princípios de contagem e probabilidade',4,4],
-    ['rl3','Conjuntos e diagramas lógicos',3,2],
     ['rl9','Lógica de primeira ordem (todo, algum, nenhum)',2,1],
-    ['rl12','Geometria, sistema de medidas e problemas matriciais',2,1],
+    ['rl3','Conjuntos e diagramas lógicos',3,2],
+    ['rl7','Princípios de contagem e probabilidade',4,4],
     ['rl4','Argumentação: analogias, inferências e conclusões',2,1],
     ['rl8','Equações e inequações de 1º e 2º graus e sistemas lineares',1,0],
     ['rl10','Progressões aritméticas e geométricas',1,0],
-    ['rl11','Funções e gráficos',1,0]]},
+    ['rl11','Funções e gráficos',1,0],
+    ['rl12','Geometria, sistema de medidas e problemas matriciais',2,1]]},
   {id:'disc', nome:'Prova discursiva', g:'bas', p:1, itens:[
     ['disc1','Estrutura do texto dissertativo em até 15 linhas',5,null],
     ['disc2','Treino: 1 redação por semana com correção',5,null],
@@ -618,7 +618,7 @@ SUBJ.forEach(function(s){ S[s.id]=s; s.itens.forEach(function(it){ NOME[it[0]]=i
 
 /* ---------- Estado ---------- */
 var KEY='ciclo-pcto-v1', TKEY='ciclo-pcto-timer', UKEY='ciclo-pcto-aba';
-function padrao(){ return {v:2, mig:3, ts:0, pos:0, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, qs:[], log:[]}; }
+function padrao(){ return {v:2, mig:4, ts:0, pos:0, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, qs:[], log:[]}; }
 function normalizar(o){
   if(!o || typeof o!=='object') return padrao();
   var antigo = !(o.v>=2), pos0 = o.pos;
@@ -629,17 +629,18 @@ function normalizar(o){
     ts: Number(o.ts)||0,
     pos: (mig>=2 && Number.isInteger(pos0) && pos0>=0 && pos0<N) ? pos0 : 0,
     volta: o.volta>0 ? Math.floor(o.volta) : 1,
-    mig: 3,
+    mig: 4,
     feitos: migFeitos(o.feitos, mig),
     obj: {t:(o.obj && o.obj.t)?1:0, q:(o.obj && o.obj.q)?1:0},
     etapas: limparEtapas(o.etapas),
     rev: limparRev(mig<1 && o.rev ? Object.assign({}, o.rev, {dc1:null}) : o.rev),
     dias: limparDias(o.dias),
-    ordem: mig>=3 ? limparOrdem(o.ordem) : {},
+    ordem: mig>=3 ? limparOrdem(mig>=4 ? o.ordem : semRL(o.ordem)) : {},
     qs: limparQs(o.qs),
     log: Array.isArray(o.log) ? o.log.slice(-300).map(function(e){ var c=Object.assign({}, e); if(antigo && Number.isInteger(c.b) && c.b<OLD2NEW.length) c.b=OLD2NEW[c.b]; return c; }) : []
   };
 }
+function semRL(o){ var r={}; if(o && typeof o==='object') Object.keys(o).forEach(function(k){ if(k!=='rl') r[k]=o[k]; }); return r; }
 function limparQs(l){
   if(!Array.isArray(l)) return [];
   return l.filter(function(e){ return e && NOME[e.i] && /^\d{4}-\d{2}-\d{2}$/.test(e.d||'') && e.r>0 && e.a>=0 && e.a<=e.r; })
@@ -689,7 +690,7 @@ function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ r
 function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
 var state = normalizar(lsGet(KEY));
-(function(){ var raw=lsGet(KEY); if(raw && !(raw.mig>=3)) lsSet(KEY, state); })();
+(function(){ var raw=lsGet(KEY); if(raw && !(raw.mig>=4)) lsSet(KEY, state); })();
 var timer = lsGet(TKEY) || {run:false, base:0, t0:0};
 /* Assuntos recorrentes: 6 provas de Agente/Investigador de Polícia Civil do Cebraspe (PC-MA 2026, PC-PE 2024, PC-PB 2022, PC-RO 2022, PC-AL 2021, PC-SE 2021), 560 questões. */
 var RECORR = [{"id": "inf", "g": "bas", "nome": "Informática", "w": 17, "q": 53, "pv": 6, "c": [["Segurança da informação", 12], ["Redes e internet", 11], ["Office (Word, Excel, PowerPoint)", 10], ["Computação em nuvem", 6], ["Windows", 5], ["IA e ciência de dados", 3]]}, {"id": "pt", "g": "bas", "nome": "Língua Portuguesa", "w": 10, "q": 75, "pv": 6, "c": [["Interpretação de texto", 16], ["Reescrita e substituição", 14], ["Redação oficial", 9], ["Coesão (conectores e referência)", 7], ["Sintaxe", 7], ["Pontuação", 6]]}, {"id": "rl", "g": "bas", "nome": "Matemática e Raciocínio Lógico", "w": 10, "q": 25, "pv": 5, "c": [["Problemas aritméticos e sequências", 9], ["Lógica proposicional", 7], ["Contagem e probabilidade", 4], ["Conjuntos", 2], ["Lógica de primeira ordem", 1], ["Geometria", 1]]}, {"id": "pp", "g": "jur", "nome": "Noções de Direito Processual Penal", "w": 5, "q": 51, "pv": 6, "c": [["Inquérito policial", 23], ["Prisões e medidas cautelares", 17], ["Provas", 7], ["Princípios e normas gerais", 3], ["Juizados Especiais Criminais", 1]]}, {"id": "dp", "g": "jur", "nome": "Noções de Direito Penal (com leis especiais)", "w": 5, "q": 63, "pv": 6, "c": [["Crimes contra a pessoa", 14], ["Crimes contra a Administração Pública", 11], ["Crimes contra o patrimônio", 8], ["Abuso de autoridade", 5], ["Lei de Drogas", 5], ["Crimes contra a dignidade sexual", 3]]}, {"id": "dc", "g": "jur", "nome": "Noções de Direito Constitucional", "w": 5, "q": 40, "pv": 6, "c": [["Direitos e garantias fundamentais", 13], ["Segurança pública (art. 144)", 10], ["Organização do Estado e princípios fundamentais", 6], ["Direitos sociais", 4], ["Poderes", 2], ["Direitos políticos", 2]]}, {"id": "adm", "g": "jur", "nome": "Noções de Direito Administrativo", "w": 5, "q": 35, "pv": 6, "c": [["Responsabilidade civil do Estado", 8], ["Poderes administrativos", 8], ["Licitações", 5], ["Organização administrativa", 4], ["Agentes públicos", 3], ["Atos administrativos", 3]]}, {"id": "ct", "g": "bas", "nome": "Contabilidade Geral", "w": 5, "q": 42, "pv": 5, "c": [["Operações (depreciação, provisões)", 7], ["Conceitos e patrimônio", 6], ["Atos e fatos administrativos", 5], ["Balanço patrimonial", 5], ["DRE", 5], ["Balancete", 4]]}, {"id": "dh", "g": "jur", "nome": "Direitos Humanos", "w": 5, "q": 24, "pv": 5, "c": [["Convenção Americana (Pacto de San José)", 7], ["Direitos humanos na CF", 7], ["Teoria geral e evolução histórica", 6], ["Sistema ONU e tratados internacionais", 2], ["Uso da força", 1], ["Política Nacional de Direitos Humanos", 1]]}, {"id": "es", "g": "bas", "nome": "Estatística", "w": 5, "q": 18, "pv": 4, "c": [["Probabilidade e distribuições", 8], ["Amostragem", 6], ["Estatística descritiva", 4]]}, {"id": "lpc", "g": "jur", "nome": "Legislação Especial", "w": 4, "q": 29, "pv": 6, "c": [["Legislação estadual e institucional", 29]]}, {"id": "cr", "g": "bas", "nome": "História e Geografia do Tocantins", "w": 4, "q": 21, "pv": 3, "c": [["História e geografia do estado", 21]]}];
@@ -908,6 +909,7 @@ function telaMaterias(){
     h+='<div class="bar"><i style="width:'+(f/t*100)+'%"></i></div></span><span class="count">'+f+'/'+t+'</span></button>';
     if(aberta){
       h+='<p class="hint">Segure um conteúdo e arraste para mudar a ordem. O app segue essa ordem nos próximos blocos.</p><ul class="items" data-s="'+s.id+'">';
+      if(s.escada) h+='<p class="note">Em escada: cada conteúdo prepara o seguinte. Siga a ordem.</p>';
       itensDe(s.id).forEach(function(it){
         var ok=!!state.feitos[it[0]];
         h+='<li data-id="'+it[0]+'"><label class="'+(ok?'ck':'')+'" for="c-'+it[0]+'"><input type="checkbox" id="c-'+it[0]+'" data-item="'+it[0]+'"'+(ok?' checked':'')+'><span class="t">'+esc(it[1])+'<br>'+stars(it[2])+selo(it,true)+'</span>'+(prox && prox[0]===it[0] ? '<span class="next">próximo</span>' : '')+'</label><button type="button" class="grip" aria-label="Mover '+esc(it[1])+' (use as setas para cima e para baixo)" title="Arraste para mudar a ordem"><svg viewBox="0 0 12 18" width="12" height="18" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg></button></li>';
@@ -1175,7 +1177,7 @@ document.addEventListener('click', function(ev){
   else if(act==='zerar'){ ui.zerar=true; render(); }
   else if(act==='zerar-nao'){ ui.zerar=false; render(); }
   else if(act==='ordem-padrao'){ delete state.ordem[b.getAttribute('data-s')]; ui.undo=null; commit(); }
-  else if(act==='zerar-sim'){ state={v:2,mig:3,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},qs:state.qs||[],log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
+  else if(act==='zerar-sim'){ state={v:2,mig:4,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},qs:state.qs||[],log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
 });
 document.addEventListener('change', function(ev){
   if(ev.target.id==='q-mat'){ ui.qm=ev.target.value; ui.qc=''; ui.qerr=''; render(); return; }
