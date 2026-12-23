@@ -220,6 +220,12 @@ body.arrastando{cursor:grabbing}
 .items input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ok)}
 .items .t{flex:1}
 .items .ck .t{color:var(--muted);text-decoration:line-through}
+.dom,.vis,.pul{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:middle}
+.dom{background:var(--ok);color:#fff}
+.vis{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.pul{background:var(--line);color:var(--muted)}
+.items li.pulado .t{opacity:.55;text-decoration:line-through}
+.pularb{background:transparent;border:0;color:var(--muted);font:inherit;font-size:12.5px;padding:0 8px;min-width:52px;cursor:pointer;text-decoration:underline}
 .next{font-size:12px;font-weight:600;color:var(--ink);background:var(--accent-soft);border-radius:999px;padding:1px 9px;flex:none;align-self:center}
 .reset{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 
@@ -645,11 +651,13 @@ function normalizar(o){
     dias: limparDias(o.dias),
     ordem: mig>=3 ? limparOrdem(mig>=5 ? o.ordem : semPT(mig>=4 ? o.ordem : semRL(o.ordem))) : {},
     qs: limparQs(o.qs),
+    pula: limparPula(o.pula),
     log: Array.isArray(o.log) ? o.log.slice(-300).map(function(e){ var c=Object.assign({}, e); if(antigo && Number.isInteger(c.b) && c.b<OLD2NEW.length) c.b=OLD2NEW[c.b]; return c; }) : []
   };
 }
 function semPT(o){ var r={}; if(o && typeof o==='object') Object.keys(o).forEach(function(k){ if(k!=='pt') r[k]=o[k]; }); return r; }
 function semRL(o){ var r={}; if(o && typeof o==='object') Object.keys(o).forEach(function(k){ if(k!=='rl') r[k]=o[k]; }); return r; }
+function limparPula(p){ var r={}; if(p && typeof p==='object') Object.keys(p).forEach(function(k){ if(NOME[k] && p[k]) r[k]=1; }); return r; }
 function limparQs(l){
   if(!Array.isArray(l)) return [];
   return l.filter(function(e){ return e && NOME[e.i] && /^\d{4}-\d{2}-\d{2}$/.test(e.d||'') && e.r>0 && e.a>=0 && e.a<=e.r; })
@@ -719,9 +727,14 @@ function personalizada(sid){
   var o=state.ordem[sid]; if(!o) return false;
   return o.some(function(id,i){ return S[sid].itens[i][0]!==id; });
 }
-function pendentes(sid){ return itensDe(sid).filter(function(it){ return !state.feitos[it[0]]; }); }
+function pulado(id){ return !!(state.pula && state.pula[id]); }
+function desemp(id){ var r=0,a=0; (state.qs||[]).forEach(function(e){ if(e.i===id){ r+=e.r; a+=e.a; } }); return {r:r,a:a,p:r?Math.round(a/r*100):0}; }
+function dominado(id){ var d=desemp(id); return d.r>=10 && d.a/d.r>=0.7; }
+function ativosDe(sid){ return S[sid].itens.filter(function(it){ return !pulado(it[0]); }).length; }
+function dominadosDe(sid){ return S[sid].itens.filter(function(it){ return !pulado(it[0]) && dominado(it[0]); }).length; }
+function pendentes(sid){ return itensDe(sid).filter(function(it){ return !state.feitos[it[0]] && !pulado(it[0]); }); }
 function proximo(sid, pular){ return pendentes(sid)[pular||0] || null; }
-function feitosDe(sid){ return S[sid].itens.length - pendentes(sid).length; }
+function feitosDe(sid){ return S[sid].itens.filter(function(it){ return !pulado(it[0]) && state.feitos[it[0]]; }).length; }
 /* Conteúdo previsto para o bloco que está "dist" blocos à frente do atual. */
 function previsto(dist){
   var sid = CICLO[(state.pos+dist)%N], antes = 0;
@@ -758,7 +771,10 @@ function ofensiva(){
   return {n:n, hoje:hoje, dias:dias};
 }
 function acertos(sid){
-  var q=0,a=0; state.log.forEach(function(e){ if(e.s===sid && e.q>0){ q+=e.q; a+=e.a; } });
+  var ids={}; S[sid].itens.forEach(function(it){ ids[it[0]]=1; });
+  var q=0,a=0; (state.qs||[]).forEach(function(e){ if(ids[e.i]){ q+=e.r; a+=e.a; } });
+  if(q) return {q:q, a:a};
+  state.log.forEach(function(e){ if(e.s===sid && e.q>0){ q+=e.q; a+=e.a; } });
   return {q:q, a:a};
 }
 
@@ -901,10 +917,10 @@ function telaCiclo(){
 }
 
 function telaMaterias(){
-  var tot=0, fz=0; SUBJ.forEach(function(s){ tot+=s.itens.length; fz+=feitosDe(s.id); });
+  var tot=0, fz=0, dm=0, np=0; SUBJ.forEach(function(s){ tot+=ativosDe(s.id); fz+=feitosDe(s.id); dm+=dominadosDe(s.id); np+=s.itens.length-ativosDe(s.id); });
   var falta=tot-fz, pc=tot?Math.round(fz/tot*100):0, R=52, C=2*Math.PI*R;
   var h='<section class="card geral" aria-label="Progresso geral"><div class="ring"><svg viewBox="0 0 128 128" width="128" height="128" aria-hidden="true"><circle cx="64" cy="64" r="'+R+'" class="rbg"/><circle cx="64" cy="64" r="'+R+'" class="rfg" stroke-dasharray="'+(C*fz/Math.max(tot,1)).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 64 64)"/></svg><div class="rtxt"><b>'+pc+'%</b><span>do edital</span></div></div>'
-    +'<div class="gnums"><div><b>'+fz+'</b><span>estudados</span></div><div><b>'+falta+'</b><span>faltam</span></div><div><b>'+tot+'</b><span>no total</span></div></div></section>'
+    +'<div class="gnums"><div><b>'+fz+'</b><span>vistos</span></div><div><b class="q-bom">'+dm+'</b><span>dominados</span></div><div><b>'+falta+'</b><span>faltam</span></div></div></section>'+'<section class="card"><p class="note"><b>Visto</b>: você zerou o conteúdo. <span class="dom">Dominado</span> 70% ou mais em pelo menos 10 questões lançadas na aba Questões. <b>Pular</b>: tira o conteúdo do ciclo e do total'+(np?' ('+np+' pulado'+(np>1?'s':'')+' agora)':'')+'.</p></section>'
     +'<section class="card"><h2>Edital PC-TO (17/12/2026)</h2><p class="note"><b>Prova em 25/04/2027'+(function(){ var d=diasEntre(iso(new Date()),'2027-04-25'); return d>0?' · faltam '+d+' dias':''; })()+'</b>. Inscrição de 11/01 a 01/02/2027 (taxa R$ 220,00, boleto até 26/02).</p><p class="note">Objetiva: 80 questões de múltipla escolha (A a E), 1 ponto cada, <b>sem desconto por erro</b>; mínimo de 40 pontos. Discursiva: redação de até 15 linhas, 20 pontos, mínimo de 10.</p><p class="note">Questões: Informática 17 · Português 10 · Matemática e RL 10 · Contabilidade, Direitos Humanos, Estatística, Administrativo, Constitucional, Penal (com leis especiais) e Processo Penal 5 cada · História e Geografia do TO 4 · Legislação especial 4.</p><p class="note">TAF (homens): 25 flexões e 35 abdominais em 1 min, corrida de ir e vir em até 12 s e 2.200 m em 12 min.</p></section>'
     +'<section class="card"><h2>Prioridade</h2><dl class="prio">'
     +'<div><dt>Dominar</dt><dd>Informática (17 questões), Português (10), Matemática e Raciocínio Lógico (10) e a prova discursiva.</dd></div>'
@@ -912,16 +928,20 @@ function telaMaterias(){
     +'<div><dt>Complementares</dt><dd>4 questões cada: Legislação especial (PC-TO) e História e Geografia do Tocantins.</dd></div>'
     +'</dl><p class="note legend">'+stars(5)+' quanto o conteúdo caiu nas 6 provas antigas do Cebraspe, dentro da matéria (5 = 20% ou mais das questões da matéria).</p><p class="note legend"><span class="novo">Novo no edital</span> nunca caiu nessas provas: é assunto novo do edital da PC-TO e o Cebraspe costuma cobrar novidade.</p></section>';
   SUBJ.forEach(function(s){
-    var f=feitosDe(s.id), t=s.itens.length, ac=acertos(s.id), prox=proximo(s.id,0), aberta=ui.aberta===s.id;
+    var f=feitosDe(s.id), t=Math.max(ativosDe(s.id),1), dms=dominadosDe(s.id), ac=acertos(s.id), prox=proximo(s.id,0), aberta=ui.aberta===s.id;
     h+='<section class="card subj" data-g="'+s.g+'"><button class="subj-head" data-act="abre" data-s="'+s.id+'" aria-expanded="'+aberta+'">';
-    h+='<span class="what"><b>'+esc(s.nome)+'</b><span><em class="pr p'+s.p+'">'+PRIO[s.p]+'</em> · '+(ac.q ? ac.q+' questões · '+Math.round(ac.a/ac.q*100)+'% de acerto' : (prox ? 'Próximo: '+esc(prox[1]) : 'Tudo visto'))+'</span>';
-    h+='<div class="bar"><i style="width:'+(f/t*100)+'%"></i></div></span><span class="count">'+f+'/'+t+'</span></button>';
+    h+='<span class="what"><b>'+esc(s.nome)+'</b><span><em class="pr p'+s.p+'">'+PRIO[s.p]+'</em> · '+(ac.q ? ac.q+' questões · '+Math.round(ac.a/ac.q*100)+'% de acerto' : (prox ? 'Próximo: '+esc(prox[1]) : 'Tudo visto'))+(dms?' · <span class="q-bom">'+dms+' dominado'+(dms>1?'s':'')+'</span>':'')+'</span>';
+    h+='<div class="bar"><i style="width:'+(f/t*100)+'%"></i></div></span><span class="count">'+f+'/'+ativosDe(s.id)+'</span></button>';
     if(aberta){
       h+='<p class="hint">Segure um conteúdo e arraste para mudar a ordem. O app segue essa ordem nos próximos blocos.</p><ul class="items" data-s="'+s.id+'">';
       if(s.escada) h+='<p class="note">Em escada: cada conteúdo prepara o seguinte. Siga a ordem.</p>';
       itensDe(s.id).forEach(function(it){
-        var ok=!!state.feitos[it[0]];
-        h+='<li data-id="'+it[0]+'"><label class="'+(ok?'ck':'')+'" for="c-'+it[0]+'"><input type="checkbox" id="c-'+it[0]+'" data-item="'+it[0]+'"'+(ok?' checked':'')+'><span class="t">'+esc(it[1])+'<br>'+stars(it[2])+selo(it,true)+'</span>'+(prox && prox[0]===it[0] ? '<span class="next">próximo</span>' : '')+'</label><button type="button" class="grip" aria-label="Mover '+esc(it[1])+' (use as setas para cima e para baixo)" title="Arraste para mudar a ordem"><svg viewBox="0 0 12 18" width="12" height="18" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg></button></li>';
+        var ok=!!state.feitos[it[0]], pl=pulado(it[0]), dsp=desemp(it[0]), st_='';
+        if(pl) st_='<span class="pul">Pulado</span>';
+        else if(dominado(it[0])) st_='<span class="dom">Dominado · '+dsp.p+'%</span>';
+        else if(ok) st_='<span class="vis">Visto'+(dsp.r?' · '+dsp.p+'% em '+dsp.r+' questões':' · sem questões')+'</span>';
+        else if(dsp.r) st_='<span class="vis">'+dsp.p+'% em '+dsp.r+' questões</span>';
+        h+='<li data-id="'+it[0]+'"'+(pl?' class="pulado"':'')+'><label class="'+(ok?'ck':'')+'" for="c-'+it[0]+'"><input type="checkbox" id="c-'+it[0]+'" data-item="'+it[0]+'"'+(ok?' checked':'')+(pl?' disabled':'')+'><span class="t">'+esc(it[1])+'<br>'+stars(it[2])+selo(it,true)+(st_?' '+st_:'')+'</span>'+(prox && prox[0]===it[0] ? '<span class="next">próximo</span>' : '')+'</label><button type="button" class="pularb" data-act="pular" data-id="'+it[0]+'">'+(pl?'Voltar':'Pular')+'</button><button type="button" class="grip" aria-label="Mover '+esc(it[1])+' (use as setas para cima e para baixo)" title="Arraste para mudar a ordem"><svg viewBox="0 0 12 18" width="12" height="18" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg></button></li>';
       });
       h+='</ul>';
       if(personalizada(s.id)) h+='<div class="reorder"><span>Ordem personalizada</span><button class="btn ghost" data-act="ordem-padrao" data-s="'+s.id+'">Voltar à ordem original</button></div>';
@@ -1054,7 +1074,8 @@ function resumoProgresso(){
   SUBJ.forEach(function(s){ var f=s.itens.filter(function(it){ return state.feitos[it[0]]; }).length; tot+=s.itens.length; fz+=f; });
   L.push('PROGRESSO CICLO PC-TO ('+hoje+')');
   L.push('Volta '+state.volta+', bloco '+(state.pos+1)+' de '+CICLO.length+' ('+(S[CICLO[state.pos]]?S[CICLO[state.pos]].nome:'')+')');
-  L.push('Conteúdos zerados: '+fz+' de '+tot);
+  var dmT=0, plT=0; SUBJ.forEach(function(s){ dmT+=dominadosDe(s.id); plT+=s.itens.length-ativosDe(s.id); });
+  L.push('Conteúdos vistos: '+fz+' de '+tot+' · dominados: '+dmT+' · pulados: '+plT);
   SUBJ.forEach(function(s){
     var f=s.itens.filter(function(it){ return state.feitos[it[0]]; });
     L.push('- '+s.nome+': '+f.length+'/'+s.itens.length+(f.length?' ('+f.map(function(it){ return it[1]; }).join('; ')+')':''));
@@ -1163,6 +1184,7 @@ document.addEventListener('click', function(ev){
   else if(act==='sel'){ var i=+b.getAttribute('data-i'); ui.sel=(ui.sel===i?-1:i); render(); }
   else if(act==='ir'){ state.pos=+b.getAttribute('data-i'); state.obj={t:0,q:0}; ui.sel=-1; ui.undo=null; ui.concluindo=false; zerarTimer(); ligarTick(); commit(); }
   else if(act==='abre'){ var s=b.getAttribute('data-s'); ui.aberta=(ui.aberta===s?null:s); render(); }
+  else if(act==='pular'){ var pid=b.getAttribute('data-id'); if(!state.pula) state.pula={}; if(state.pula[pid]) delete state.pula[pid]; else state.pula[pid]=1; commit(); }
   else if(act==='q-salvar'){ qSalvar(); }
   else if(act==='q-limpar'){ qLimpar(); render(); }
   else if(act==='q-desfazer'){ if(ui.qundo){ state.qs=JSON.parse(ui.qundo); ui.qundo=null; ui.qmsg='Pronto, desfeito.'; commit(); } }
