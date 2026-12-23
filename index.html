@@ -304,6 +304,8 @@ body.arrastando{cursor:grabbing}
 
 .stars{color:var(--accent);letter-spacing:1px;font-size:.92em;white-space:nowrap;font-weight:400;text-decoration:none;display:inline-block}
 .topic .stars{font-size:16px}
+.recente{display:inline-block;background:#2563eb;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:999px;vertical-align:middle;margin-left:4px}
+small.pcal{display:block;color:#dc2626;font-size:11.5px;font-weight:600;margin-top:2px}
 .novo{display:inline-block;background:#ea580c;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:999px;vertical-align:middle;margin-left:4px;font-style:normal}
 small.caiu{display:inline;color:var(--muted,#888);font-size:11.5px;margin-left:4px}
 .what .stars,.items .stars{display:inline-block;color:var(--accent);font-size:13px;margin-top:2px}
@@ -804,7 +806,16 @@ function pintarTimer(){
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function nomeItem(it){ return it ? it[1] : 'Revisão geral e questões'; }
 /* Importância do conteúdo para a prova (1 a 5), conforme a cobrança do Cebraspe em provas policiais. */
-function selo(it, longo){ if(!it || it[3]===undefined || it[3]===null) return ''; if(it[3]===0) return ' <span class="novo" title="Não caiu em nenhuma das 9 provas antigas do Cebraspe">Novo no edital</span>'; return longo ? ' <small class="caiu">caiu '+it[3]+'× nas 9 provas</small>' : ''; }
+/* Conteúdos cobrados na prova mais recente da base (PC-AL 2026, Agente, aplicada em 06/12/2026): nº de itens. */
+var PCAL = {"inf1": 6, "inf2": 2, "inf8": 2, "inf5": 2, "inf6": 1, "inf3": 1, "inf7": 6, "inf11": 7, "inf9": 2, "inf10": 1, "pt1": 4, "pt10": 1, "pt2": 3, "pt3": 1, "pt7": 1, "pt4": 2, "pt9": 1, "pt15": 1, "rl1": 1, "rl2": 1, "rl7": 2, "rl9": 1, "rl12": 1, "ct1": 1, "ct7": 1, "ct8": 1, "ct6": 1, "ct3": 2, "dc1": 4, "dc2": 2, "adm5": 1, "adm2": 1, "adm7": 1, "adm1": 1, "adm4": 1, "adm3": 1, "dh3": 2, "dh2": 3, "dh1": 3, "es4": 3, "pp1": 1, "pp4": 2, "pp2": 1, "pp8": 2, "dp6": 2, "dp11": 3, "lpe1": 1, "lpe2": 1, "lpe4": 1, "lpe10": 1, "lpe6": 2};
+/* Temas relativamente novos (lei recente ou assunto novo nos editais policiais). */
+var RECENTE = {"inf7": "IA generativa e dados entraram há pouco nos editais policiais", "inf9": "Crimes cibernéticos: tema novo dos editais de investigação", "inf10": "Evidência digital e cadeia de custódia digital: tema novo", "inf11": "Legislação digital: LGPD (2018/2020) e Lei 12.737 em alta", "inf12": "Dispositivos móveis e ERB: tema novo do edital", "inf13": "OSINT: tema novo do edital", "inf14": "Criptoativos: tema novo do edital", "lpe12": "Lei Henry Borel (Lei 14.344/2022)", "lpe10": "Injúria racial equiparada a racismo (Lei 14.532/2023)", "adm7": "Nova Lei de Licitações (Lei 14.133/2021)", "adm6": "Improbidade reformada pela Lei 14.230/2021", "lpc1": "Lei Orgânica Nacional das Polícias Civis (Lei 14.735/2023)", "lpc2": "Lei estadual 4.653/2025"};
+function selo(it, longo){ if(!it) return ''; var id=it[0], h='';
+  if(it[3]===0) h+=' <span class="novo" title="Não caiu em nenhuma das 9 provas antigas do Cebraspe">Novo no edital</span>';
+  if(RECENTE[id]) h+=' <span class="recente" title="'+esc(RECENTE[id])+'">Tema recente</span>';
+  if(longo && it[3]) h+=' <small class="caiu">caiu '+it[3]+'× nas 9 provas</small>';
+  if(longo && PCAL[id]) h+=' <small class="pcal">Cobrado na última prova (PC-AL 2026)</small>';
+  return h; }
 function stars(n){ if(!n) return ''; var t=''; for(var i=1;i<=5;i++) t+=(i<=n?'★':'☆'); return '<span class="stars" role="img" aria-label="Importância '+n+' de 5">'+t+'</span>'; }
 
 function telaHoje(){
@@ -926,7 +937,7 @@ function telaMaterias(){
     +'<div><dt>Dominar</dt><dd>Informática (17 questões), Português (10), Matemática e Raciocínio Lógico (10) e a prova discursiva.</dd></div>'
     +'<div><dt>Muito importantes</dt><dd>5 questões cada: Processo Penal, Direito Penal com Legislação Penal Especial, Constitucional, Administrativo, Contabilidade, Direitos Humanos e Estatística.</dd></div>'
     +'<div><dt>Complementares</dt><dd>4 questões cada: Legislação especial (PC-TO) e História e Geografia do Tocantins.</dd></div>'
-    +'</dl><p class="note legend">'+stars(5)+' quanto o conteúdo caiu nas 9 provas antigas do Cebraspe (8 de Polícia Civil + PF 2025), dentro da matéria (5 = 20% ou mais das questões da matéria).</p><p class="note legend"><span class="novo">Novo no edital</span> nunca caiu nessas provas: é assunto novo do edital da PC-TO e o Cebraspe costuma cobrar novidade.</p></section>';
+    +'</dl><p class="note legend">'+stars(5)+' quanto o conteúdo caiu nas 9 provas antigas do Cebraspe (8 de Polícia Civil + PF 2025), dentro da matéria (5 = 20% ou mais das questões da matéria).</p><p class="note legend"><span class="recente">Tema recente</span> lei nova ou assunto que entrou há pouco nos editais policiais; o Cebraspe costuma cobrar novidade.</p><p class="note legend"><small class="pcal" style="display:inline">Cobrado na última prova (PC-AL 2026)</small> caiu na prova mais recente da base, aplicada em 06/12/2026.</p><p class="note legend"><span class="novo">Novo no edital</span> nunca caiu nessas provas: é assunto novo do edital da PC-TO e o Cebraspe costuma cobrar novidade.</p></section>';
   SUBJ.forEach(function(s){
     var f=feitosDe(s.id), t=Math.max(ativosDe(s.id),1), dms=dominadosDe(s.id), ac=acertos(s.id), prox=proximo(s.id,0), aberta=ui.aberta===s.id;
     h+='<section class="card subj" data-g="'+s.g+'"><button class="subj-head" data-act="abre" data-s="'+s.id+'" aria-expanded="'+aberta+'">';
