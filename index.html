@@ -634,7 +634,7 @@ SUBJ.forEach(function(s){ S[s.id]=s; s.itens.forEach(function(it){ NOME[it[0]]=i
 
 /* ---------- Estado ---------- */
 var KEY='ciclo-pcto-v1', TKEY='ciclo-pcto-timer', UKEY='ciclo-pcto-aba';
-function padrao(){ return {v:2, mig:5, ts:0, pos:0, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, qs:[], log:[]}; }
+function padrao(){ return {v:2, mig:6, ts:0, pos:0, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, qs:[], log:[]}; }
 function normalizar(o){
   if(!o || typeof o!=='object') return padrao();
   var antigo = !(o.v>=2), pos0 = o.pos;
@@ -645,11 +645,11 @@ function normalizar(o){
     ts: Number(o.ts)||0,
     pos: (mig>=2 && Number.isInteger(pos0) && pos0>=0 && pos0<N) ? pos0 : 0,
     volta: o.volta>0 ? Math.floor(o.volta) : 1,
-    mig: 5,
+    mig: 6,
     feitos: migFeitos(o.feitos, mig),
     obj: {t:(o.obj && o.obj.t)?1:0, q:(o.obj && o.obj.q)?1:0},
     etapas: limparEtapas(o.etapas),
-    rev: limparRev(mig<1 && o.rev ? Object.assign({}, o.rev, {dc1:null}) : o.rev),
+    rev: limparRev(mig<1 && o.rev ? Object.assign({}, o.rev, {dc1:null}) : o.rev, mig),
     dias: limparDias(o.dias),
     ordem: mig>=3 ? limparOrdem(mig>=5 ? o.ordem : semPT(mig>=4 ? o.ordem : semRL(o.ordem))) : {},
     qs: limparQs(o.qs),
@@ -683,9 +683,13 @@ function limparDias(e){
   Object.keys(e).forEach(function(k){ if(/^\d{4}-\d{2}-\d{2}$/.test(k) && e[k]) r[k]=1; });
   return r;
 }
-function limparRev(e){
-  var r={}; if(!e || typeof e!=='object') return r;
-  Object.keys(e).forEach(function(id){ var v=e[id]; if(NOME[id] && v && /^\d{4}-\d{2}-\d{2}$/.test(v.z||'') && v.k>=0 && v.k<=3) r[id]={z:v.z, k:Math.floor(v.k)}; });
+function limparRev(e, mig){
+  var r={}, hoje=iso(new Date()), dt=/^\d{4}-\d{2}-\d{2}$/; if(!e || typeof e!=='object') return r;
+  Object.keys(e).forEach(function(id){ var v=e[id]; if(!(NOME[id] && v && dt.test(v.z||'') && v.k>=0 && v.k<1000)) return;
+    var k=Math.floor(v.k), o={z:v.z, k:k}; if(dt.test(v.u||'')) o.u=v.u;
+    /* Antes eram 3 revisões (D+1, D+7, D+30). Quem esperava a D+30 ganha a D+15 se ela ainda não passou; quem já tinha feito a D+30 entra na manutenção. */
+    if(mig<6){ if(k===2 && diasEntre(somaDias(v.z,15),hoje)>0) o.k=3; if(k>=3){ o.k=4; o.u=somaDias(v.z,30); } }
+    r[id]=o; });
   return r;
 }
 function limparEtapas(e){
@@ -745,7 +749,11 @@ function previsto(dist){
 }
 function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 /* Revisões espaçadas: 1, 7 e 30 dias depois de zerar o conteúdo. */
-var REV_DIAS=[1,7,30];
+var REV_DIAS=[1,7,15,30], REV_CICLO=[7,15];
+/* Revisões: D+1, D+7, D+15 e D+30 contados do dia em que zerou; depois, sem fim, 7 e 15 dias após a revisão anterior, alternando. */
+function revIntervalo(k){ return k<REV_DIAS.length ? REV_DIAS[k] : REV_CICLO[(k-REV_DIAS.length)%2]; }
+function revData(v){ return v.k<REV_DIAS.length ? somaDias(v.z, REV_DIAS[v.k]) : somaDias(v.u||somaDias(v.z,30), revIntervalo(v.k)); }
+function revRotulo(k){ var n=revIntervalo(k); return k<REV_DIAS.length ? 'Revisão '+(k+1)+' de 4 · '+n+(n===1?' dia':' dias') : 'Revisão de manutenção · '+n+' dias após a anterior'; }
 function somaDias(isoStr, n){ var p=isoStr.split('-'); var d=new Date(+p[0], +p[1]-1, +p[2]); d.setDate(d.getDate()+n); return iso(d); }
 var PROVA='2027-04-25';
 function diasEntre(a,b){ var pa=a.split('-'), pb=b.split('-'); return Math.round((new Date(+pb[0],+pb[1]-1,+pb[2]) - new Date(+pa[0],+pa[1]-1,+pa[2]))/86400000); }
@@ -754,8 +762,8 @@ function sidDe(id){ var r=null; SUBJ.forEach(function(s){ s.itens.forEach(functi
 function revisoes(){
   var hoje=iso(new Date()), l=[];
   Object.keys(state.rev).forEach(function(id){
-    var v=state.rev[id]; if(v.k>=3) return;
-    var data=somaDias(v.z, REV_DIAS[v.k]);
+    var v=state.rev[id];
+    var data=revData(v);
     l.push({id:id, k:v.k, data:data, atraso:diasEntre(data,hoje), sid:sidDe(id)});
   });
   l.sort(function(a,b){ return a.data<b.data?-1:a.data>b.data?1:0; });
@@ -840,7 +848,7 @@ function telaHoje(){
     h+='<section class="card revcard" aria-label="Revisões de hoje"><h2>Revisões de hoje<span>'+RV.hoje.length+'</span></h2><p class="revtip">Faça antes do conteúdo novo: 10 a 15 questões Cebraspe só deste assunto, sem reler a teoria antes. Volte à teoria só no que errar.'+(RV.hoje.length>2?' Se não der tempo de todas, faça as mais antigas primeiro.':'')+'</p><ul class="revl">';
     RV.hoje.forEach(function(r){
       var sm=S[r.sid];
-      h+='<li><div class="revinfo"><span class="revtag">Revisão '+(r.k+1)+' de 3 · '+REV_DIAS[r.k]+(REV_DIAS[r.k]===1?' dia':' dias')+'</span><b>'+esc(NOME[r.id])+'</b><span>'+esc(sm?sm.nome:'')+(r.atraso>0?' · atrasada '+r.atraso+(r.atraso===1?' dia':' dias'):'')+'</span></div><button class="btn revbtn" data-act="revfeita" data-id="'+r.id+'">Revisei</button></li>';
+      h+='<li><div class="revinfo"><span class="revtag">'+revRotulo(r.k)+'</span><b>'+esc(NOME[r.id])+'</b><span>'+esc(sm?sm.nome:'')+(r.atraso>0?' · atrasada '+r.atraso+(r.atraso===1?' dia':' dias'):'')+'</span></div><button class="btn revbtn" data-act="revfeita" data-id="'+r.id+'">Revisei</button></li>';
     });
     h+='</ul></section>';
   }
@@ -895,7 +903,7 @@ function telaHoje(){
     h+='<section class="card"><h2>Próximas revisões</h2><ol class="revnext">';
     RV.prox.slice(0,6).forEach(function(r){
       var sm=S[r.sid];
-      h+='<li><span class="rd">'+ddmm(r.data)+'</span><span class="what"><b>'+esc(NOME[r.id])+'</b><span>'+esc(sm?sm.nome:'')+' · revisão '+(r.k+1)+' de 3</span></span></li>';
+      h+='<li><span class="rd">'+ddmm(r.data)+'</span><span class="what"><b>'+esc(NOME[r.id])+'</b><span>'+esc(sm?sm.nome:'')+' · '+(r.k<4?'revisão '+(r.k+1)+' de 4':'manutenção')+'</span></span></li>';
     });
     h+='</ol>'+(RV.prox.length>6?'<p class="note">E mais '+(RV.prox.length-6)+'.</p>':'')+'</section>';
   }
@@ -1140,7 +1148,7 @@ function concluir(fim){
   state.log.push({d:iso(new Date()), v:state.volta, b:state.pos, s:sid, c:it?it[0]:null, q:q, a:a, f:fim?1:0});
   state.dias[iso(new Date())]=1;
   if(state.log.length>300) state.log=state.log.slice(-300);
-  if(fim && it){ state.feitos[it[0]]=1; state.rev[it[0]]={z:iso(new Date()), k:0}; var z0=iso(new Date()); ui.undoMsg='Conteúdo zerado. Revisões marcadas para '+REV_DIAS.map(function(n){ return ddmm(somaDias(z0,n)); }).join(', ')+'.'; }
+  if(fim && it){ state.feitos[it[0]]=1; state.rev[it[0]]={z:iso(new Date()), k:0}; var z0=iso(new Date()); ui.undoMsg='Conteúdo zerado. Revisões em '+REV_DIAS.map(function(n){ return ddmm(somaDias(z0,n)); }).join(', ')+' e depois a cada 7 e 15 dias, alternando.'; }
   state.pos++; if(state.pos>=N){ state.pos=0; state.volta++; }
   state.obj={t:0,q:0};
   ui.concluindo=false; ui.q=''; ui.a=''; ui.erro='';
@@ -1181,12 +1189,12 @@ document.addEventListener('click', function(ev){
   }
   else if(act==='revfeita'){
     var rid=b.getAttribute('data-id'), rv=state.rev[rid];
-    if(rv && rv.k<3){
+    if(rv){
       ui.undo=JSON.stringify(state);
       state.log.push({d:iso(new Date()), v:state.volta, b:-1, s:sidDe(rid), c:rid, q:0, a:0, f:0, x:1, r:rv.k+1});
       if(state.log.length>300) state.log=state.log.slice(-300);
-      rv.k++; state.dias[iso(new Date())]=1;
-      ui.undoMsg = rv.k>=3 ? 'Última revisão feita. '+NOME[rid]+' está consolidado.' : 'Revisão feita. A próxima é em '+ddmm(somaDias(rv.z, REV_DIAS[rv.k]))+'.';
+      rv.u=iso(new Date()); rv.k++; state.dias[rv.u]=1;
+      ui.undoMsg = (rv.k===REV_DIAS.length ? 'As 4 revisões iniciais foram feitas. Agora '+NOME[rid]+' volta a cada 7 e 15 dias, alternando. ' : 'Revisão feita. ')+'A próxima é em '+ddmm(revData(rv))+'.';
       commit();
     }
   }
@@ -1219,7 +1227,7 @@ document.addEventListener('click', function(ev){
   else if(act==='zerar'){ ui.zerar=true; render(); }
   else if(act==='zerar-nao'){ ui.zerar=false; render(); }
   else if(act==='ordem-padrao'){ delete state.ordem[b.getAttribute('data-s')]; ui.undo=null; commit(); }
-  else if(act==='zerar-sim'){ state={v:2,mig:5,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},qs:state.qs||[],log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
+  else if(act==='zerar-sim'){ state={v:2,mig:6,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},qs:state.qs||[],log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
 });
 document.addEventListener('change', function(ev){
   if(ev.target.id==='q-mat'){ ui.qm=ev.target.value; ui.qc=''; ui.qerr=''; render(); return; }
