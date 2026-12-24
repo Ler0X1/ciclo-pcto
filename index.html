@@ -634,18 +634,18 @@ SUBJ.forEach(function(s){ S[s.id]=s; s.itens.forEach(function(it){ NOME[it[0]]=i
 
 /* ---------- Estado ---------- */
 var KEY='ciclo-pcto-v1', TKEY='ciclo-pcto-timer', UKEY='ciclo-pcto-aba';
-function padrao(){ return {v:2, mig:6, ts:0, pos:0, volta:1, feitos:{pp1:1}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, qs:[], log:[]}; }
+function padrao(){ return {v:2, mig:7, ts:0, pos:0, volta:1, feitos:{}, obj:{t:0,q:0}, etapas:{}, rev:{}, dias:{}, ordem:{}, qs:[], log:[]}; }
 function normalizar(o){
   if(!o || typeof o!=='object') return padrao();
   var antigo = !(o.v>=2), pos0 = o.pos;
   var mig = Number(o.mig)||0;
   if(antigo && Number.isInteger(pos0) && pos0>=0 && pos0<OLD2NEW.length) pos0 = OLD2NEW[pos0];
-  return {
+  return garantirRev({
     v:2,
     ts: Number(o.ts)||0,
     pos: (mig>=2 && Number.isInteger(pos0) && pos0>=0 && pos0<N) ? pos0 : 0,
     volta: o.volta>0 ? Math.floor(o.volta) : 1,
-    mig: 6,
+    mig: 7,
     feitos: migFeitos(o.feitos, mig),
     obj: {t:(o.obj && o.obj.t)?1:0, q:(o.obj && o.obj.q)?1:0},
     etapas: limparEtapas(o.etapas),
@@ -655,7 +655,17 @@ function normalizar(o){
     qs: limparQs(o.qs),
     pula: limparPula(o.pula),
     log: Array.isArray(o.log) ? o.log.slice(-300).map(function(e){ var c=Object.assign({}, e); if(antigo && Number.isInteger(c.b) && c.b<OLD2NEW.length) c.b=OLD2NEW[c.b]; return c; }) : []
-  };
+  }, mig);
+}
+/* Todo conteúdo estudado tem revisão. Se algum ficou sem (estudado antes do sistema de revisões), as revisões começam hoje.
+   Quem pulou a D+15 na troca de 3 para 4 revisões ganha ela de volta. */
+function garantirRev(n, mig){
+  var hoje=iso(new Date());
+  Object.keys(n.feitos).forEach(function(id){ if(NOME[id] && !n.rev[id]) n.rev[id]={z:hoje, k:0}; });
+  if(mig<7) Object.keys(n.rev).forEach(function(id){ var v=n.rev[id];
+    var feitas=n.log.filter(function(e){ return e.r && e.c===id; }).length;
+    if(v.k===3 && feitas<3) v.k=2; });
+  return n;
 }
 function semPT(o){ var r={}; if(o && typeof o==='object') Object.keys(o).forEach(function(k){ if(k!=='pt') r[k]=o[k]; }); return r; }
 function semRL(o){ var r={}; if(o && typeof o==='object') Object.keys(o).forEach(function(k){ if(k!=='rl') r[k]=o[k]; }); return r; }
@@ -1227,7 +1237,7 @@ document.addEventListener('click', function(ev){
   else if(act==='zerar'){ ui.zerar=true; render(); }
   else if(act==='zerar-nao'){ ui.zerar=false; render(); }
   else if(act==='ordem-padrao'){ delete state.ordem[b.getAttribute('data-s')]; ui.undo=null; commit(); }
-  else if(act==='zerar-sim'){ state={v:2,mig:6,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},qs:state.qs||[],log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
+  else if(act==='zerar-sim'){ state={v:2,mig:7,ts:0,pos:0,volta:1,feitos:{},obj:{t:0,q:0},etapas:{},rev:{},dias:{},ordem:{},qs:state.qs||[],log:[]}; ui.zerar=false; ui.undo=null; zerarTimer(); ligarTick(); commit(); }
 });
 document.addEventListener('change', function(ev){
   if(ev.target.id==='q-mat'){ ui.qm=ev.target.value; ui.qc=''; ui.qerr=''; render(); return; }
