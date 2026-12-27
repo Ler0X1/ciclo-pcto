@@ -443,11 +443,11 @@ var SUBJ = [
     ['dh5','Segurança pública e DH: uso da força, prevenção da tortura e direitos do preso',3,5],
     ['dh7','Democracia, cidadania, PNDH e educação em direitos humanos',2,1],
     ['dh6','Grupos vulneráveis: mulheres, idosos, crianças, indígenas, PcD, LGBTQIA+ e refugiados',2,1]]},
-  {id:'es', nome:'Estatística', g:'bas', p:2, itens:[
-    ['es4','Probabilidade: axiomas, condicional e independência',5,16],
-    ['es5','Técnicas de amostragem e tamanho amostral',4,7],
+  {id:'es', nome:'Estatística', g:'bas', p:2, escada:true, itens:[
     ['es1','Estatística descritiva: gráficos, tabelas e medidas de posição',3,6],
-    ['es3','Medidas de dispersão, assimetria e curtose',3,6]]},
+    ['es3','Medidas de dispersão, assimetria e curtose',3,6],
+    ['es4','Probabilidade: axiomas, condicional e independência',5,16],
+    ['es5','Técnicas de amostragem e tamanho amostral',4,7]]},
   {id:'lpc', nome:'Legislação Especial', g:'jur', p:3, itens:[
     ['lpc1','Lei Orgânica Nacional das Polícias Civis (14.735/2023)',5,null],
     ['lpc3','Estatuto dos Servidores da PC-TO (Lei 3.461/2019)',5,null],
@@ -1249,7 +1249,7 @@ document.addEventListener('change', function(ev){
   var etp=ev.target.getAttribute && ev.target.getAttribute('data-et');
   if(etp){ var eid=ev.target.getAttribute('data-id'); var e=state.etapas[eid]||{t:0,q:0,r:0}; e[etp]=ev.target.checked?1:0; state.etapas[eid]=e; commit(); return; }
   var id=ev.target.getAttribute && ev.target.getAttribute('data-item'); if(!id) return;
-  if(ev.target.checked) state.feitos[id]=1; else delete state.feitos[id];
+  if(ev.target.checked) state.feitos[id]=1; else { delete state.feitos[id]; if(state.rev) delete state.rev[id]; }
   ui.undo=null; commit();
 });
 document.addEventListener('input', function(ev){
