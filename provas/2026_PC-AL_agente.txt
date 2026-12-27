@@ -1,0 +1,1232 @@
+# PC-AL 2026 — Agente de Polícia Civil — Cebraspe — 120 itens certo/errado (prova mais recente de agente)
+# Atenção: gabarito preliminar; itens 109 e 110 com leitura incerta no texto extraído
+
+CONCURSO PÚBLICO | EDITAL: 2026 | TARDE
+POLÍCIA CIVIL DO ESTADO DE ALAGOAS
+CARGO 1: AGENTE DE POLÍCIA CIVIL
+Caderno de Provas Objetivas
+Conhecimentos Básicos (itens 1 a 50) · Conhecimentos Específicos (itens 51 a 120)
+Itens do tipo CERTO ou ERRADO
+• Cada um dos itens das provas objetivas está vinculado ao comando que imediatamente o
+antecede. De acordo com o comando a que cada um deles esteja vinculado, marque, na
+Folha de Respostas, para cada item: o campo designado com o código C, caso julgue o item
+CERTO; ou o campo designado com o código E, caso julgue o item ERRADO. A ausência de
+marcação ou a marcação de ambos os campos não serão apenadas, ou seja, não receberão
+pontuação negativa. Para as devidas marcações, use a Folha de Respostas, único
+documento válido para a correção das suas provas objetivas.
+• Nos itens que avaliarem conhecimentos de informática e(ou) tecnologia da informação,
+a menos que seja explicitamente informado o contrário, considere que todos os programas
+mencionados estão em configuração-padrão e que não há restrições de proteção, de
+funcionamento e de uso em relação aos programas, arquivos, diretórios, recursos e
+equipamentos mencionados.
+• Eventuais espaços livres — identificados ou não pela expressão “Espaço livre” — que
+constarem deste caderno de provas poderão ser utilizados para rascunho.
+Cebraspe
+POLÍCIA CIVIL DO ESTADO DE ALAGOAS (PC/AL) CEBRASPE – PC/AL – Edital: 2026
+CARGO 1: AGENTE DE POLÍCIA CIVIL Página 1
+PROVAS OBJETIVAS — CONHECIMENTOS
+BÁSICOS
+É cediço que a investigação criminal pode
+repercutir intensamente na vida do investigado
+em direitos fundamentais como privacidade,
+propriedade e liberdade de locomoção. Assim,
+para a incidência da dignidade humana na etapa
+extrajudicial de inquérito policial, exige-se o
+tratamento de todos como sujeitos de direitos
+materiais e processuais.
+Tais direitos, por sua vez, são identificados e
+consubstanciam princípios-garantias que
+compõem o devido processo penal, entendidos
+como normas sujeitas a mandamentos de
+otimização, os quais ordenam aplicação na maior
+e melhor medida possível dentro das
+possibilidades jurídicas e fáticas próprias de cada
+momento processual. Esses princípios-garantias
+admitem aplicação em graus variados. Sua
+plenitude, em regra, é viável no curso da ação
+penal em juízo, enquanto as doses intermediárias
+e mitigadas submetem-se à densidade modulável
+no âmbito do inquérito policial, em virtude de
+suas particularidades e limitações.
+Urge um olhar para além da dicotomia
+inquisitivo-acusatório, que supere a lógica
+binária, segundo a qual o rótulo inquisitivo
+representa antítese à estrutura acusatória e
+sinaliza uma suposta essência do inquérito
+policial. Essa lógica contribui para a manutenção
+de uma narrativa persistente em engodo retórico
+de que os vícios da fase extrajudicial não
+acarretam nulidades na etapa judicial. Tal
+compreensão acaba por tolerar arbitrariedades e
+ilicitudes na investigação, ainda hoje por muitos
+etiquetada como inquisitorial e associada a um
+controverso catálogo de sistema processual penal
+misto, conivente com o inconstitucional
+alijamento da incidência de garantias
+fundamentais na investigação criminal.
+Rafael Francisco Marcondes de Moraes e Francisco Sannini.
+Devida investigação criminal: do contraditório e da ampla
+defesa no inquérito policial. Consultor Jurídico, 22 jul. 2026
+(com adaptações). Internet: <www.conjur.com.br>.
+Julgue os itens que se seguem, a respeito das
+ideias expressas no texto apresentado e de seus
+aspectos linguísticos.
+1 No texto, a crítica à lógica binária entre os
+modelos inquisitivo e acusatório
+fundamenta-se na compreensão de que a
+classificação do inquérito policial como
+inquisitivo não deve servir de justificativa
+para afastar garantias fundamentais da
+investigação criminal.
+2 O emprego da expressão "por sua vez", no
+trecho "Tais direitos, por sua vez, são
+identificados" (segundo parágrafo) estabelece
+uma relação de oposição entre os direitos
+anteriormente mencionados e os
+princípios-garantias que integram o devido
+processo penal.
+3 No segundo parágrafo, o trecho "em virtude de
+suas particularidades e limitações" expressa
+uma justificativa para a aplicação modulável
+das doses intermediárias e mitigadas dos
+mencionados princípios-garantias no âmbito
+do inquérito policial.
+4 No trecho "É cediço que a investigação
+criminal pode repercutir intensamente na
+vida do investigado" (primeiro parágrafo), a
+expressão "É cediço" poderia ser substituída,
+sem prejuízo do sentido originalmente
+expresso, por É controverso.
+5 Caso o segmento "submetem-se à densidade
+modulável" (segundo parágrafo) fosse
+reescrito como são submetidas a densidade
+modulável, seriam preservados a correção
+gramatical e o sentido original do texto, pois o
+verbo submeter, nesse contexto, não exige
+preposição.
+6 No trecho "segundo a qual o rótulo inquisitivo
+representa antítese à estrutura acusatória"
+(terceiro parágrafo), a expressão "a qual"
+retoma o termo "dicotomia
+inquisitivo-acusatório".
+Pensar a pesquisa na universidade esbarra no
+conceito de ciência. Pensar a pesquisa em
+qualquer âmbito implica no conceito de ciência
+assumido pelo pesquisador, capaz de balizar o
+olhar, o recorte e o consequente entendimento do
+lugar onde está esse pesquisador: ele será o
+espectador ou o sujeito desse fazer. Não se trata
+— na maioria das vezes — de uma escolha
+consciente, em que há a deliberada objetivação do
+que virá a ser pesquisado e o distanciamento
+subjetivo do autor, pois assumimos o fazer de tal
+forma porque sempre fizemos assim. Estamos
+acostumados a fazer o que fazemos e seguimos
+sem questionar esse fazer.
+Esse fazer sem questionar automatiza e
+engessa uma atividade que por sua natureza
+questiona, duvida e pergunta. Se a dúvida
+constitui a base da pesquisa, erramos ao exigir
+que pesquisadores tenham certezas. Nós nos
+enganamos quando esperamos os resultados de
+uma busca para poder escrever e discutir o que
+estamos pesquisando: esperar certezas significa
+elidir a dúvida. E sem a dúvida não pode haver
+ciência.
+POLÍCIA CIVIL DO ESTADO DE ALAGOAS (PC/AL) CEBRASPE – PC/AL – Edital: 2026
+CARGO 1: AGENTE DE POLÍCIA CIVIL Página 2
+Magali Lopes Endruweit, Jonas Augusto Fagundes e Vinicius
+Festa Rigo. O ensaio como disposição: o texto acadêmico
+como um percurso. In: Revista Horizontes de Linguística
+Aplicada, ano 23, n.º 2, DT9, 2024 (com adaptações).
+Julgue os itens seguintes, relativos às ideias e aos
+aspectos linguísticos do texto precedente.
+7 No primeiro parágrafo do texto, o segmento
+"implica no conceito" poderia ser
+corretamente substituído por implica o
+conceito.
+8 No trecho "esperar certezas significa elidir a
+dúvida" (último parágrafo), a forma verbal
+"elidir" foi empregada com o mesmo sentido
+de atenuar.
+9 Segundo o texto, é recomendável que o
+pesquisador aguarde os resultados de uma
+busca antes de escrever e discutir o que
+estuda, a fim de evitar a dúvida.
+10 No trecho "Esse fazer sem questionar
+automatiza e engessa uma atividade que por
+sua natureza questiona, duvida e pergunta"
+(segundo parágrafo), a expressão "Esse fazer"
+retoma a prática de assumir determinado
+modo de realizar a pesquisa porque esse
+modo sempre foi adotado.
+11 Nas construções "uma atividade que por sua
+natureza questiona, duvida e pergunta" e
+"discutir o que estamos pesquisando"
+(segundo parágrafo), o pronome relativo
+"que" desempenha, nas orações em que é
+empregado, funções sintáticas distintas.
+12 Os dois-pontos, em ambas as suas ocorrências
+no texto, introduzem segmentos que
+apresentam consequências decorrentes das
+ideias anteriormente expostas.
+13 Em "Não se trata — na maioria das vezes —
+de uma escolha consciente" (primeiro
+parágrafo), o emprego de vírgulas em
+substituição aos travessões manteria a
+correção gramatical e o sentido original do
+texto.
+No que se refere a sistemas operacionais e
+aplicativos de escritório, julgue os itens que se
+seguem.
+14 No Microsoft Excel, a função PROCV procura
+um valor na primeira coluna de uma matriz e
+retorna um valor correspondente localizado
+na mesma linha de outra coluna.
+15 No sistema operacional Linux, o comando
+grep é utilizado para procurar por padrões
+específicos em arquivos de texto por meio de
+expressões regulares.
+16 No Windows, o Painel de Controle é o
+aplicativo específico para monitorar o uso de
+recursos em tempo real, além de encerrar
+processos que deixaram de responder.
+A respeito de bancos de dados e linguagens de
+programação, julgue os próximos itens.
+17 Em um sistema gerenciador de banco de
+dados (SGBD), as propriedades SWOT
+(strenght, weakness, opportunities threats)
+asseguram a integridade das transações.
+18 A compilação em Java gera um bytecode
+intermediário que pode ser executado em
+diversos sistemas operacionais por meio de
+máquinas virtuais Java específicas.
+Considerando a Lei Geral de Proteção de Dados
+Pessoais (LGPD) e os serviços públicos digitais,
+julgue os itens a seguir.
+19 A assinatura eletrônica utilizada em serviços
+públicos digitais no Brasil é classificada nos
+níveis bronze, prata e ouro, com objetivo de
+garantir padrões adequados de segurança
+jurídica.
+20 A Autoridade Nacional de Proteção de Dados
+(ANPD) é o órgão da administração pública
+federal encarregado de zelar, implementar e
+fiscalizar o cumprimento da LGPD no Brasil.
+No que se refere aos conceitos de gestão de
+riscos, à segurança de redes de computadores e à
+proteção de informações armazenadas em
+ambientes de computação em nuvem, julgue os
+itens a seguir.
+21 Em serviços de armazenamento em nuvem, a
+realização de cópias de segurança torna
+dispensáveis os mecanismos de criptografia e
+de controle de acesso, uma vez que os
+backups asseguram a confidencialidade das
+informações.
+22 Na avaliação de riscos de segurança da
+informação, a análise da probabilidade de
+ocorrência de um evento e de suas possíveis
+consequências auxilia na determinação do
+nível de risco.
+23 A segmentação de rede pode contribuir para
+limitar a movimentação lateral de agentes
+maliciosos, reduzindo as possibilidades de
+propagação de ataques entre diferentes
+setores de uma organização.
+POLÍCIA CIVIL DO ESTADO DE ALAGOAS (PC/AL) CEBRASPE – PC/AL – Edital: 2026
+CARGO 1: AGENTE DE POLÍCIA CIVIL Página 3
+24 A segmentação de rede permite dividir uma
+infraestrutura de comunicação em segmentos
+distintos, possibilitando a aplicação de
+políticas de segurança específicas para
+controlar o tráfego entre eles.
+Acerca dos principais ataques e vulnerabilidades
+em sistemas computacionais, das características e
+funcionalidades dos servidores proxy e dos
+fundamentos da certificação digital, julgue os
+itens subsequentes.
+25 Um servidor proxy pode atuar como
+intermediário entre clientes e servidores de
+destino, permitindo a aplicação de políticas
+de controle de acesso e o registro de
+requisições realizadas pelos usuários.
+26 O ransomware caracteriza-se pela captura de
+informações transmitidas em uma rede,
+mediante a interceptação do tráfego entre
+dois dispositivos, com o objetivo principal de
+monitorar as comunicações.
+27 Na infraestrutura de chaves públicas, a
+autoridade certificadora é responsável por
+armazenar as chaves privadas de todos os
+titulares de certificados digitais, utilizando-as
+para verificar a autenticidade das assinaturas
+digitais.
+Em cada um dos itens a seguir é apresentada uma
+situação hipotética seguida de uma assertiva a ser
+julgada a respeito de raciocínio
+lógico-matemático.
+28 Um policial afirmou "Se as impressões digitais
+de um suspeito foram encontradas no local do
+crime, então ele foi incluído na lista de
+investigados". Nessa situação, é correto
+afirmar que a negação lógica dessa
+proposição composta equivale a "Se as
+impressões digitais do suspeito não foram
+encontradas no local do crime, então ele não
+foi incluído na lista de investigados".
+29 Uma região retangular foi isolada para a
+realização de uma perícia. Sabe-se que o
+perímetro dessa região é de 54 metros e que
+sua área é de 180 metros quadrados. Nessa
+situação, a diferença entre o comprimento e a
+largura da região isolada é superior a 4
+metros.
+30 Considere a seguinte expressão escrita na
+forma simbólica da lógica de primeira ordem
+∀x[S(x) → ∃y(I(y) ∧ Q(y,x))],
+em que o domínio é formado por suspeitos e
+investigadores e os predicados definidos por
+"S(x): x é um suspeito", "I(x): x é um
+investigador" e "Q(y,x): x interrogou y". Com
+base nessas informações, é correto afirmar
+que a expressão apresentada corresponde,
+em linguagem natural, à afirmação: "Todo
+suspeito foi interrogado por pelo menos um
+investigador."
+31 Um investigador dispõe de sete chaves para
+abrir uma sala suspeita. Apenas uma delas
+abre a fechadura. Ele testa as chaves uma de
+cada vez, escolhendo, a cada tentativa, uma
+chave que ainda não tenha sido testada, até
+conseguir abrir a porta. Nessa situação,
+existem exatamente 120 sequências distintas
+de tentativas nas quais a porta é aberta
+somente na quarta tentativa.
+32 Uma equipe de polícia utiliza um sistema de
+comunicação composto por quatro
+componentes, de modo que o sistema
+funciona ao ser ligado se, e somente se, pelo
+menos um dos seus componentes funcionar.
+Sabe-se que as falhas dos componentes são
+independentes entre si e que suas
+probabilidades de falha, ao ligar o sistema,
+são de 20%, 30%, 40% e 50%,
+respectivamente. Nessa situação, a
+probabilidade de que o sistema de
+comunicação funcione ao ser ligado é
+superior a 99%.
+Com base na teoria geral dos direitos humanos,
+julgue os itens a seguir.
+33 A teoria do duplo controle ou duplo crivo de
+direitos humanos reconhece a coexistência do
+controle de constitucionalidade, exercido pelo
+STF e pelos demais órgãos jurisdicionais
+nacionais, bem como do controle
+internacional de convencionalidade, realizado
+pela Corte Interamericana de Direitos
+Humanos e por outros órgãos internacionais
+de proteção. Segundo essa teoria, a validade
+de determinado ato estatal sob a perspectiva
+constitucional não afasta a possibilidade de
+sua incompatibilidade com tratados
+internacionais de direitos humanos, uma vez
+que os controles possuem parâmetros
+próprios e autônomos.
+POLÍCIA CIVIL DO ESTADO DE ALAGOAS (PC/AL) CEBRASPE – PC/AL – Edital: 2026
+CARGO 1: AGENTE DE POLÍCIA CIVIL Página 4
+34 O princípio da proibição da proteção
+insuficiente constitui uma das manifestações
+do princípio da proporcionalidade e
+estabelece que o Estado não pode se omitir
+diante de situações que demandem a
+proteção de direitos fundamentais; dessa
+forma, a atuação estatal deve assegurar um
+patamar adequado de tutela dos bens
+jurídicos constitucionalmente protegidos,
+sendo possível reconhecer a
+inconstitucionalidade de medidas normativas
+ou omissões estatais que representem
+proteção manifestamente insuficiente desses
+direitos.
+35 A dimensão subjetiva dos direitos humanos ou
+direitos fundamentais corresponde às
+posições jurídicas titularizadas pelos
+indivíduos, que podem exigir do Estado
+determinadas prestações ou abstenções, ao
+passo que a dimensão objetiva desses direitos
+orienta a atuação dos poderes público a partir
+do reconhecimento de que os direitos
+fundamentais constituem uma ordem de
+valores que irradia efeitos sobre todo o
+ordenamento jurídico, não sendo tal dimensão
+capaz, contudo, dada a sua natureza
+exclusivamente interpretativa, de
+fundamentar deveres estatais positivos de
+proteção dos direitos fundamentais.
+Com base no disposto na Constituição Federal de
+1988 (CF) acerca dos direitos humanos e na
+Convenção Americana sobre Direitos Humanos,
+julgue os itens seguintes.
+36 Conforme disposto na CF, o procurador-geral
+da República poderá, após ouvir
+obrigatoriamente o Conselho Nacional do
+Ministério Público, suscitar perante o STF,
+em qualquer fase do inquérito ou processo,
+incidente de deslocamento de competência
+para a justiça federal nas hipóteses de grave
+violação de direitos humanos, com a
+finalidade de assegurar o cumprimento de
+obrigações decorrentes de tratados
+internacionais de direitos humanos dos quais
+o Brasil seja parte.
+37 A Comissão Interamericana de Direitos
+Humanos pode ser acionada por Estados,
+organizações não governamentais legalmente
+reconhecidas, bem como por qualquer pessoa
+ou grupo de pessoas, para apuração de
+possíveis violações de direitos humanos e,
+consideradas a relevância da proteção
+internacional desses direitos e a necessidade
+de assegurar amplo acesso aos mecanismos
+internacionais de tutela, a apresentação de
+petições à comissão independe do prévio
+esgotamento dos recursos disponíveis na
+jurisdição interna do Estado denunciado.
+Considerando a disciplina dos tratados de direitos
+humanos na CF, bem como a responsabilidade
+internacional dos Estados em relação à proteção
+dos direitos humanos, julgue os seguintes itens.
+38 A consolidação do direito internacional dos
+direitos humanos ampliou o regime de
+responsabilidade internacional dos Estados,
+tendo o indivíduo passado a ser reconhecido
+como sujeito de proteção internacional,
+independentemente de sua nacionalidade;
+nesse contexto, a ratificação de tratados
+internacionais de direitos humanos impõe aos
+Estados obrigações de respeito e garantia dos
+direitos neles consagrados, podendo a
+responsabilidade internacional decorrer tanto
+de ações quanto de omissões imputáveis ao
+Estado.
+39 Segundo a jurisprudência do STF, os tratados
+internacionais de direitos humanos
+ratificados pelo Brasil que não tenham sido
+aprovados pelo procedimento qualificado
+constitucionalmente previsto, possuem, em
+regra, natureza supralegal, situando-se
+hierarquicamente abaixo da CF e acima da
+legislação ordinária.
+Julgue os itens a seguir, acerca dos pleitos e
+movimentos políticos atuais na esfera mundial.
+40 A vitória da esquerda moderada nas eleições
+presidenciais colombianas faz o país se
+aproximar de outros presidentes latinos que
+possuem o espectro ideológico na mesma
+linha, como os presidentes do Brasil, do Chile
+e da Bolívia.
+41 O primeiro-ministro Benjamin Netanyahu
+obteve a maioria das cadeiras na eleição do
+Parlamento israelense, tendo afirmado, em
+conferência logo após a eleição, que os
+ataques à Faixa de Gaza seriam intensificados
+e o território ocupado e monitorado pelo
+exército israelense.
+POLÍCIA CIVIL DO ESTADO DE ALAGOAS (PC/AL) CEBRASPE – PC/AL – Edital: 2026
+CARGO 1: AGENTE DE POLÍCIA CIVIL Página 5
+Realizadas desde 1995, as Conferências das
+Partes (COP) são o principal fórum mundial de
+decisão sobre clima e mudanças climáticas. De
+edições anteriores resultaram acordos
+importantes, como o Protocolo de Quioto e o
+Acordo de Paris. Com relação a meio ambiente e
+às edições mais recentes da COP, realizadas em
+Belém, no Brasil, e em Antália, na Turquia, julgue
+os próximos itens.
+42 Os últimos dados do monitoramento realizado
+pelo Instituto Nacional de Pesquisas
+Espaciais (INPE) indicam a menor taxa de
+desmatamento da série histórica tanto na
+Amazônia quanto no Cerrado.
+43 O Brasil, onde já são sentidos os efeitos das
+mudanças climáticas com ondas de calor e
+alterações nos padrões de chuva, por
+exemplo, propôs, na COP30, a adoção dos
+chamados mapas do caminho, que são planos
+voluntários para acelerar a implementação de
+compromissos climáticos globais.
+44 A COP31 terminou com a aprovação de
+acordo histórico que prevê expressamente o
+fim do uso dos combustíveis fósseis.
+Com relação ao disposto no Código de Ética
+Funcional do Servidor Público do Estado de
+Alagoas, julgue os itens a seguir.
+45 O processo de apuração de prática de ato que
+contrarie o Código de Ética pode ser
+instaurado a partir de denúncia de qualquer
+cidadão, em condição de anonimato,
+porquanto prescindível a identificação do
+denunciante.
+46 O servidor público que deixa pessoa à espera
+de solução que compete ao setor em que
+exerça suas funções, dando ensejo a atraso na
+prestação do serviço, pratica conduta cujo
+potencial vai além de mero dissabor,
+podendo, inclusive, dar causa à condenação
+do Estado em dano moral.
+47 A aplicação das normas do Código de Ética
+direciona-se aos servidores públicos
+ocupantes de cargo de provimento efetivo ou
+cargos em comissão e(ou) função de
+confiança, não alcançando aqueles que
+prestam serviços sem retribuição financeira.
+48 A conduta do agente público deve ser avaliada
+dentro e fora do local de trabalho, razão pela
+qual aquele que se apresenta embriagado
+fora do serviço também está a descumprir o
+Código de Ética.
+A respeito das relações entre ética e democracia,
+função pública e cidadania, julgue os itens a
+seguir.
+49 O insulamento burocrático do serviço público
+tem por objetivo blindar o serviço público das
+pressões personalistas e clientelistas por
+meio de rigor técnico, porém, sob a ótica ética
+e democrática, tal padrão é criticável por
+produzir uma burocracia fechada em si
+mesma e apartada das demandas sociais dos
+cidadãos.
+50 O Estado e a esfera pública são noções
+conceitualmente idênticas e coincidentes,
+razão pela qual todo interesse manifestado
+pelo aparato estatal consubstancia
+necessariamente o interesse público, sendo
+essa a premissa básica para avaliar o aspecto
+ético da conduta do servidor público.
+CONHECIMENTOS ESPECÍFICOS
+Julgue os itens a seguir, relativos à aplicação da
+lei penal e aos crimes contra a pessoa.
+51 Considere que, durante uma agressão
+intencional, Ricardo tenha atingido o braço de
+Marcos, causando-lhe, conforme constatado
+em exame pericial, redução permanente de
+sua capacidade funcional, sem perda ou
+inutilização do membro. Nessa situação, por
+ter resultado debilidade permanente de
+membro, a conduta de Ricardo caracteriza
+lesão corporal de natureza gravíssima.
+52 Considere que uma conduta prevista como
+crime em lei penal temporária tenha sido
+praticada no último dia de sua vigência, mas o
+resultado necessário à consumação do delito
+tenha ocorrido somente no dia seguinte.
+Nessa situação, a lei temporária continua
+aplicável ao fato, embora a consumação tenha
+ocorrido após o término de sua vigência.
+POLÍCIA CIVIL DO ESTADO DE ALAGOAS (PC/AL) CEBRASPE – PC/AL – Edital: 2026
+CARGO 1: AGENTE DE POLÍCIA CIVIL Página 6
+Em cada um dos itens a seguir é apresentada uma
+situação hipotética seguida de uma assertiva a ser
+julgada a respeito dos crimes contra o patrimônio
+e dos crimes contra a administração pública.
+53 Um servidor público lotado na área de
+tecnologia de determinada repartição, sem
+deter a posse dos equipamentos armazenados
+no almoxarifado, desativou deliberadamente o
+sistema de alarme e liberou o acesso ao local
+para que um particular subtraísse
+computadores pertencentes ao órgão público.
+A ação foi previamente ajustada entre ambos,
+tendo o particular pleno conhecimento da
+condição funcional do servidor e das
+facilidades proporcionadas pelo cargo para a
+execução do delito. Nessa situação, o servidor
+responderá por peculato-furto, enquanto o
+particular responderá por furto, uma vez que
+a condição de funcionário público, por possuir
+caráter pessoal, não se comunica ao outro
+participante do crime em sua condição de
+particular.
+54 Dois agentes primários praticaram, em
+situações distintas, furtos de bens de pequeno
+valor. No primeiro caso, o agente rompeu o
+cadeado que protegia o objeto subtraído. No
+segundo, o agente valeu-se de uma relação
+especial de confiança depositada pelo
+proprietário para realizar a subtração. Nessas
+situações, embora ambas as condutas
+configurem furto qualificado, o privilégio
+legal reservado ao agente primário que
+subtrai coisa de pequeno valor poderá ser
+reconhecido apenas no primeiro caso.
+Julgue os itens a seguir, no que concerne às
+disposições constitucionais aplicáveis ao direito
+penal e à aplicação da lei penal no espaço.
+55 Na hipótese de extraterritorialidade
+condicionada decorrente de crime praticado
+por brasileiro no estrangeiro, a vedação
+constitucional à extradição do brasileiro nato
+dispensa, para esse agente, o requisito de que
+o crime esteja incluído entre aqueles pelos
+quais a legislação brasileira autoriza a
+extradição, permanecendo exigíveis as
+demais condições previstas no Código Penal.
+56 Embora a Constituição Federal de 1988
+estabeleça que a tortura e o terrorismo são
+crimes inafiançáveis e insuscetíveis de graça
+ou anistia, ela não lhes atribui expressamente
+a imprescritibilidade, diferentemente do que
+ocorre com o racismo e a ação de grupos
+armados contra a ordem constitucional e o
+Estado democrático de direito.
+Julgue o item a seguir, relativo às disposições
+preliminares do Código de Processo Penal.
+57 Embora tratados internacionais regularmente
+incorporados ao ordenamento jurídico
+brasileiro possam disciplinar mecanismos de
+cooperação penal, a aplicação das regras do
+Código de Processo Penal prevalece quando o
+ato processual for realizado no território
+nacional, ainda que o tratado estabeleça
+disciplina procedimental distinta.
+Julgue os itens a seguir, relativos à prisão e à
+liberdade provisória e às disposições da Lei n.º
+9.099/1995.
+58 Na suspensão condicional do processo, a
+revogação será obrigatória se o beneficiário
+vier a ser processado por outro crime ou
+deixar de reparar o dano sem motivo
+justificado; por outro lado, o processamento
+por contravenção penal autoriza a revogação
+facultativa, permanecendo suspenso o curso
+da prescrição durante o prazo de suspensão
+do processo.
+59 No procedimento previsto na Lei n.º
+9.099/1995, o autor do fato que assumir o
+compromisso de comparecer ao juizado
+especial criminal, após a lavratura do termo
+circunstanciado, não será submetido à prisão
+em flagrante, mas poderá ser obrigado a
+prestar fiança pela infração objeto do termo,
+caso não seja imediatamente encaminhado ao
+juizado.
+60 Na ausência de testemunhas presenciais de
+infração, o auto de prisão em flagrante
+poderá ser assinado pelo condutor e por duas
+pessoas que tenham presenciado a
+apresentação do preso à autoridade policial;
+caso o conduzido se recuse a assinar o
+documento, essas mesmas pessoas poderão
+suprir sua assinatura, independentemente de
+terem ouvido a leitura do auto em sua
+presença.
+61 Em infrações penais permanentes, a situação
+de flagrância subsiste enquanto não cessar a
+permanência, ainda que a execução da
+infração tenha começado antes da chegada
+dos policiais, os quais, diferentemente dos
+particulares, possuem o dever legal de
+efetuar a prisão quando constatada a situação
+de flagrante delito.
+POLÍCIA CIVIL DO ESTADO DE ALAGOAS (PC/AL) CEBRASPE – PC/AL – Edital: 2026
+CARGO 1: AGENTE DE POLÍCIA CIVIL Página 7
+O item a seguir apresenta uma situação hipotética
+seguida de uma assertiva a ser julgada com base
+no que dispõe o Código de Processo Penal acerca
+do inquérito policial.
+62 Durante a investigação de uma infração
+penal, um indiciado requereu a oitiva de
+testemunha para confirmar sua versão dos
+fatos. Após examinar o pedido e os elementos
+informativos já reunidos, a autoridade policial
+indeferiu fundamentadamente a diligência,
+por considerá-la desnecessária à elucidação
+do fato. Concluídas as investigações, verificou
+que os elementos informativos colhidos até o
+momento eram insuficientes para sustentar a
+imputação. Nessa situação, a autoridade
+policial poderá concluir o inquérito mediante
+relatório do que foi apurado, sem realizar a
+diligência requerida pelo indiciado, mas não
+poderá determinar o arquivamento dos autos
+por insuficiência de elementos informativos.
+De acordo com a Constituição Federal de 1988
+(CF), julgue os itens a seguir.
+63 Às polícias militares cabem a polícia ostensiva
+e a preservação da ordem pública, enquanto
+às polícias civis incumbem, ressalvada a
+competência da União, a apuração de
+infrações penais, exceto as militares.
+64 Por integrarem o sistema nacional de
+segurança pública, as polícias civis e militares
+subordinam-se diretamente ao presidente da
+República.
+65 Ninguém será submetido a tortura nem a
+tratamento desumano ou degradante,
+ressalvadas as situações de grave ameaça à
+segurança pública.
+66 A casa é asilo inviolável do indivíduo, mas
+nela se pode ingressar sem consentimento do
+morador, durante a noite, para prestar
+socorro.
+67 Ninguém será preso senão em flagrante delito
+ou por ordem escrita e fundamentada de
+autoridade judiciária competente, ressalvadas
+as exceções previstas na CF.
+68 Caso, durante manifestação pública,
+determinado cidadão publique em rede social
+críticas à atuação de um agente público,
+utilizando perfil anônimo para evitar que seja
+identificado, nessa situação, a conduta do
+cidadão está de acordo com a CF, uma vez
+que a liberdade de manifestação de
+pensamento garante o direito de expressar
+opiniões também de forma anônima.
+Julgue os seguintes itens, relativos a direito
+administrativo.
+69 A administração pode contratar por
+inexigibilidade de licitação ainda que a
+competição seja viável, podendo a
+administração a contratar diretamente nesse
+caso.
+70 No direito brasileiro, o poder regulamentar é
+exercido, em regra, por meio de regulamentos
+de execução, que não podem inovar na ordem
+jurídica, e o decreto autônomo só é admitido
+excepcionalmente, nas hipóteses
+expressamente previstas na Constituição
+Federal.
+71 Os entes políticos que compõem a
+administração direta têm necessariamente
+personalidade jurídica de direito público,
+enquanto as entidades da administração
+indireta podem ter personalidade jurídica de
+direito público ou de direito privado.
+72 A autoexecutoriedade do ato administrativo só
+é admitida quando estiver expressamente
+prevista em lei.
+73 A Constituição Federal de 1988 proíbe
+incorporar à remuneração do cargo efetivo as
+vantagens de caráter temporário, mas não as
+vantagens vinculadas ao exercício de cargo
+em comissão.
+Acerca da responsabilidade civil do Estado por
+omissão, julgue o item a seguir.
+74 A responsabilidade civil do Estado por
+omissão pressupõe que ele tivesse o dever e a
+possibilidade de agir para evitar o dano, e
+essa possibilidade é aferida pelo que seria
+razoável exigir do Estado no caso concreto.
+Considerando o disposto na Constituição do
+Estado de Alagoas, na Lei n.º 6.441/2003 e na Lei
+n.º 5.247/1991, julgue os próximos itens.
+75 A Polícia Penal, instituição permanente
+essencial a segurança pública possui quadro
+de servidores preenchido por concurso
+público e pela transformação dos cargos de
+carreira dos atuais agentes penitenciários e
+de cargos públicos equivalentes.
+POLÍCIA CIVIL DO ESTADO DE ALAGOAS (PC/AL) CEBRASPE – PC/AL – Edital: 2026
+CARGO 1: AGENTE DE POLÍCIA CIVIL Página 8
+76 Suponha que, em uma investigação sobre um
+armeiro clandestino que, segundo
+interceptações e relatos de informantes,
+abastecia facções criminosas da região, um
+policial civil, fazendo-se passar por
+comprador, tenha adquirido dele uma pistola
+e munições. Nessa situação, a venda ao
+policial disfarçado configura o crime de
+comércio ilegal de arma de fogo, e a atuação
+do policial não torna a conduta penalmente
+irrelevante, desde que haja elementos
+probatórios razoáveis de conduta criminal
+preexistente.
+77 A Lei n.º 6.441/2003 prevê que as delegacias
+regionais, distritais e especializadas contem,
+em sua estrutura, com chefia de operações
+policiais e chefia de cartório, funções que
+devem ser exercidas por policiais civis
+integrantes da respectiva carreira,
+obrigatoriamente de nível superior.
+78 Em processo disciplinar regido pela Lei n.º
+5.247/1991, o depoimento da testemunha é
+prestado oralmente e reduzido a termo, sendo
+lícito trazê-lo por escrito; se houver
+depoimentos contraditórios ou que se
+infirmem, será feita a acareação entre os
+depoentes.
+79 Considere que, diante da falta de escrivães
+em certa delegacia do interior, o delegado
+titular tenha determinado que um servidor
+administrativo, cedido por outra secretaria
+estadual e não integrante das carreiras
+policiais, passasse a lavrar, de forma regular,
+os termos de declarações e os autos de
+apreensão dos inquéritos em curso. Nessa
+situação, a medida é válida, pois a
+formalização cartorária é atividade de apoio,
+e não ato típico de polícia civil.
+Com relação às disposições legais alusivas a
+tráfico ilícito e uso indevido de substâncias
+entorpecentes (Lei n.º 11.343/2006), crime
+organizado (Lei n.º 12.850/2013) e lavagem de
+dinheiro (Lei n.º 9.613/1998), julgue os itens
+seguintes.
+80 A instauração de ação penal pelo crime de
+ocultação ou dissimulação de bens, direitos
+ou valores, pressupõe, como condição para o
+recebimento da denúncia, o trânsito em
+julgado de sentença condenatória referente à
+infração penal antecedente da qual decorrem,
+direta ou indiretamente, aqueles bens ou
+valores.
+81 A conduta de semear, plantar ou colher
+plantas destinadas à preparação de pequena
+quantidade de substância capaz de causar
+dependência física ou psíquica, para seu
+consumo pessoal e sem autorização, sujeita o
+infrator à pena privativa de liberdade de
+detenção e à imposição de medidas
+educativas.
+82 No que diz respeito ao crime organizado, o
+instituto da colaboração premiada é admitido
+em qualquer fase da persecução penal, na
+condição de meio de obtenção de provas.
+No que diz respeito aos crimes resultantes de
+preconceito de raça e cor (Lei n.º 7.716/1989),
+aos crimes de tortura (Lei n.º 9.455/1997) e aos
+crimes hediondos (Lei n.º 8.072/1990), julgue os
+itens a seguir.
+83 No caso de sentença condenatória por crime
+hediondo, o réu não poderá apelar em
+liberdade, devendo ser iniciado
+imediatamente o cumprimento da pena em
+regime fechado.
+84 Para o servidor público, constitui efeito
+automático da condenação penal por
+qualquer dos crimes tipificados como
+resultantes de preconceitos de raça ou de cor
+a perda do cargo ou função pública.
+85 O crime de tortura é inafiançável e
+insuscetível de graça ou anistia, havendo
+previsão legal no sentido de que o condenado
+inicie o cumprimento da pena em regime
+fechado.
+No que se refere ao patrimônio dos entes
+contábeis, julgue os itens que se seguem.
+86 Em uma situação em que determinada
+empresa apresente prejuízos acumulados
+superiores aos demais componentes do
+patrimônio líquido, o montante dos ativos
+será idêntico ao total de obrigações com
+terceiros.
+87 Depreciação acumulada é conta redutora que
+compõe o ativo não circulante imobilizado.
+POLÍCIA CIVIL DO ESTADO DE ALAGOAS (PC/AL) CEBRASPE – PC/AL – Edital: 2026
+CARGO 1: AGENTE DE POLÍCIA CIVIL Página 9
+contas saldos
+caixa e equivalentes $ 100
+fornecedores $ 1.000
+capital social $ 25.000
+receita líquida de vendas $ 20.000
+custo das mercadorias
+vendidas $ 12.000
+depreciação acumulada $ 3.000
+imobilizado $ 10.000
+estoques $ 5.000
+despesas comerciais $ 1.700
+despesas administrativas $ 2.500
+despesas de vendas $ 800
+contas a pagar $ 2.200
+ações em tesouraria $ 4.000
+créditos de clientes a receber $ 3.500
+IR e CSLL sobre lucros $ 1.100
+Com base nas contas e nos saldos apresentados,
+extraídos das demonstrações contábeis de uma
+entidade hipotética, julgue os itens que seguem.
+88 O montante de saldos devedores das contas
+apuradas supera $ 40.000.
+89 Das contas apresentadas, 6 têm natureza
+credora.
+90 A diferença entre os saldos das contas
+credoras e das contas devedoras que
+compõem a demonstração do resultado do
+exercício é favorável às contas credoras.
+No que diz respeito a métodos de análise
+financeira e suas ferramentas, gestão e
+identificação de riscos financeiros e estratégias
+de mitigação, assim como a monitoramento
+contínuo de riscos, julgue os itens a seguir.
+91 Na análise SWOT aplicada à gestão de riscos,
+as ameaças correspondem a fatores internos
+da organização, enquanto as forças
+representam condições do ambiente externo,
+sobre as quais a administração não exerce
+controle direto.
+92 No monitoramento contínuo dos riscos
+financeiros, os indicadores-chave de
+desempenho (KPI) são utilizados
+exclusivamente para mensurar resultados
+financeiros já realizados, não sendo aplicáveis
+ao acompanhamento de processos, metas
+operacionais ou situações que demandem
+medidas de contingência.
+93 Na avaliação de riscos relacionados à
+possibilidade de perdas financeiras, a matriz
+de riscos pode combinar estimativas de
+probabilidade de ocorrência e de severidade
+de impactos, permitindo classificar os eventos
+conforme os níveis de risco estabelecidos na
+metodologia adotada.
+94 Na gestão de riscos associados à continuidade
+das atividades de uma organização, a
+existência de um plano de gerenciamento de
+crises substitui a elaboração de planos de
+contingência e recuperação.
+95 No âmbito da análise de riscos financeiros, a
+escolha de uma metodologia deve considerar
+o porte, a complexidade e o volume das
+operações da organização, sendo possível
+combinar elementos de diferentes
+metodologias para adequá-los às
+características dos processos examinados.
+A respeito dos crimes contra a ordem tributária,
+julgue os itens a seguir de acordo com o
+entendimento do STF.
+96 O pagamento do tributo, ainda que efetuado
+após o recebimento da denúncia, extingue a
+punibilidade dos crimes previstos nos arts. 1.º
+e 2.º da Lei n.º 8.137/1990.
+97 O não recolhimento, de forma contumaz com
+dolo de apropriação, do ICMS cobrado do
+adquirente de mercadoria configura crime
+tributário.
+No que se refere aos crimes contra a previdência
+social, julgue os seguintes itens em conformidade
+com o entendimento do STJ.
+98 É possível haver continuidade delitiva entre
+apropriação indébita previdenciária e
+sonegação de contribuição previdenciária.
+99 O crime de apropriação indébita
+previdenciária consistente em deixar de
+recolher, no prazo legal, contribuição ou
+outra importância destinada à previdência
+social que tenha sido descontada de
+pagamento efetuado a segurados, a terceiros
+ou arrecadada do público somente se
+consuma com a constituição definitiva do
+crédito tributário.
+POLÍCIA CIVIL DO ESTADO DE ALAGOAS (PC/AL) CEBRASPE – PC/AL – Edital: 2026
+CARGO 1: AGENTE DE POLÍCIA CIVIL Página 10
+A respeito do crime de lavagem de dinheiro,
+julgue o item a seguir, à luz do entendimento do
+STJ.
+100 Para a responsabilização pelo crime de
+lavagem de dinheiro, é necessário que o seu
+autor tenha participado da infração penal
+antecedente.
+O número semanal X de registros de determinado
+tipo de ocorrência policial segue uma distribuição
+de Poisson, com média de 5 casos por semana.
+Sabe-se que cada registro, independentemente
+dos demais, tem probabilidade de 30% de evoluir
+para a instauração oficial de inquérito policial.
+Com base na situação apresentada e
+considerando que Y represente o número semanal
+de registros que evoluem para a instauração de
+inquérito policial, julgue os próximos itens.
+101 É correto afirmar que P(Y = 0) = 0,3 × P(X =
+0).
+102 Se, em determinada semana, forem
+registrados 3 casos do tipo de ocorrência
+policial em questão, a probabilidade de que
+apenas um desses registros evolua para a
+instauração de inquérito policial é igual a
+0,441.
+103 O desvio padrão de Y é igual ou superior a
+1,5 caso por semana.
+Uma unidade da polícia civil realizou um estudo
+estatístico para investigar a relação entre o
+número mensal x de ações de orientação à
+comunidade e o número y de cidadãos atendidos
+nessas ações, ao longo de 12 meses. Para essa
+finalidade, considerou-se o modelo de regressão
+linear simples na forma yj
+= β0
++ β1
+xj
++ εj
+, em
+que:
+• xj
+denota o número de ações de orientação
+realizadas no mês j, com j = 1, 2,..., 12;
+• yj
+representa o número de cidadãos atendidos
+nessas ações nesse mesmo mês j; e
+• {ε1
+, ..., ε12
+} representa um conjunto de erros
+aleatórios independentes e identicamente
+distribuídos com média 0 e desvio padrão σ.
+A tabela a seguir mostra parte da análise de
+variância referente ao ajuste desse modelo pelo
+método dos mínimos quadrados ordinários.
+fonte de
+variação
+graus de
+liberdade
+soma de
+quadrados
+regressão 1 9.000
+resíduos 10 3.000
+Considerando essa situação hipotética, e sabendo
+que a estimativa do coeficiente angular é positiva,
+julgue os próximos itens.
+104 Estima-se que o desvio padrão σ seja igual a
+30.
+105 A correlação linear de Pearson entre a
+variável dependente e a variável regressora é
+igual ou superior a 0,8.
+Acerca da representação de dados, das técnicas
+de processamento de linguagem natural (PLN) e
+dos fundamentos de aprendizado de máquina
+(machine learning), julgue os itens subsequentes.
+106 Na representação de dados estruturados, o
+formato JSON permite organizar informações
+por meio de objetos e arranjos, admitindo
+cadeias de caracteres e valores numéricos,
+booleanos e nulos.
+107 Na análise de sentimentos, a presença de
+expressões de negação pode alterar a
+polaridade atribuída a um enunciado, razão
+pela qual a identificação isolada de palavras
+positivas e negativas pode produzir
+classificações inadequadas.
+108 Na codificação UTF-8, cada caractere
+Unicode é representado por uma sequência
+de comprimento fixo de dois bytes, o que
+assegura uniformidade no armazenamento de
+dados textuais.
+POLÍCIA CIVIL DO ESTADO DE ALAGOAS (PC/AL) CEBRASPE – PC/AL – Edital: 2026
+CARGO 1: AGENTE DE POLÍCIA CIVIL Página 11
+109 O vazamento de dados (data leakage) ocorre
+quando informações indisponíveis no
+momento da previsão são utilizadas durante a
+construção do modelo, produzindo
+estimativas excessivamente otimistas do
+desempenho durante a validação.
+110 No aprendizado de máquina, o sobreajuste
+(overfitting) ocorre quando o modelo
+apresenta elevada capacidade de
+generalização, caracterizada pela
+manutenção de erros reduzidos em dados de
+treinamento e de teste.
+No que se refere ao disposto na Lei n.º
+12.737/2012, à classificação de crimes
+cibernéticos e aos requisitos legais e limites para
+a busca e apreensão de itens digitais, julgue os
+itens a seguir.
+111 O crime de invasão de dispositivo
+informático praticado contra autarquia
+federal com a finalidade de obter dados
+institucionais sem autorização processa-se
+por meio de ação penal pública
+incondicionada.
+112 A autorização judicial para busca e
+apreensão de dispositivos informáticos que
+delimita a finalidade da diligência e o escopo
+do acesso aos dados autoriza a identificação
+dos arquivos e registros eletrônicos
+pertinentes durante a realização da perícia.
+113 O mandado judicial que autoriza a busca e a
+apreensão de computadores e telefones
+celulares utilizados por investigados abrange
+automaticamente a extração e a análise
+pericial dos dados armazenados nesses
+dispositivos, desde que relacionados ao objeto
+da investigação.
+114 Um ataque de ransomware que criptografa
+arquivos de servidores institucionais e
+compromete a disponibilidade dos dados
+caracteriza crime cibernético facilitado pela
+tecnologia, pois utiliza recursos
+computacionais como meio para a execução
+da conduta criminosa.
+115 Um agente que invade dispositivo
+informático alheio, obtém o conteúdo de
+comunicações eletrônicas privadas nele
+armazenadas e posteriormente divulga essas
+informações a terceiros pratica a forma
+qualificada do crime de invasão de dispositivo
+informático, em razão da divulgação dos
+dados.
+Acerca de privacidade, de cuidados com rede
+sociais, de phishing, de autentifação multifator
+(MFA) e da Lei Geral de Proteção de Dados
+Pessoais (LGPD), julgue os itens a seguir.
+116 Em um serviço digital, a avaliação de riscos
+à privacidade considera os efeitos das
+operações autorizadas de tratamento sobre os
+indivíduos, incluindo-se a reutilização de
+dados para finalidades distintas daquelas que
+motivaram sua coleta e a elaboração de
+inferências sobre os titulares, mesmo quando
+os controles de segurança da informação se
+mostram adequados.
+117 De acordo com a LGPD, o tratamento de
+dados pessoais disponibilizados publicamente
+pelo titular deve observar a compatibilidade
+entre a finalidade do tratamento e as
+circunstâncias que justificaram sua
+divulgação.
+118 Quando do compartilhamento de fotografias
+e informações sobre atividades pessoais em
+redes sociais, a restrição de audiência das
+publicações impede que essas informações
+sejam correlacionadas com dados disponíveis
+em outras fontes para identificar hábitos e
+padrões de deslocamento do usuário.
+119 Em ataques de phishing direcionado,
+informações profissionais e pessoais obtidas
+em fontes abertas são utilizadas para
+contextualizar mensagens fraudulentas,
+conferindo-lhes maior credibilidade e
+favorecendo a indução dos destinatários à
+divulgação de credenciais ou à execução de
+ações que comprometam sua segurança.
+120 Em uma aplicação web corporativa
+protegida por autenticação multifator, a
+validação dos fatores de autenticação no
+acesso inicial impede que terceiros obtenham
+acesso não autorizado mediante a reutilização
+de um identificador de sessão válido
+capturado após a autenticação do usuário.
+===== GABARITO PRELIMINAR =====
+                                                              ESTADO DE ALAGOAS
+                               SECRETARIA DE ESTADO DO PLANEJAMENTO, GESTÃO E PATRIMÔNIO DO ESTADO DE ALAGOAS
+                                                                   (SEPLAG/AL)
+                                                       SUPERINTENDÊNCIA DA POLÍCIA CIVIL
+                              CONCURSO PÚBLICO PARA O PROVIMENTO DE VAGAS E A FORMAÇÃO DE CADASTRO DE RESERVA
+                              NOS CARGOS DE AGENTE DE POLÍCIA CIVIL E DE ESCRIVÃO DE POLÍCIA CIVIL DA POLÍCIA CIVIL DO
+                                                          ESTADO DE ALAGOAS (PC/AL)
+
+                                                                    Aplicação: 06/12/2026
+
+
+
+                                  CONHECIMENTOS BÁSICOS PARA OS CARGOS DE AGENTE E ESCRIVÃO DA POLÍCIA CIVIL
+
+                                                                                                                                       236_PCAL_CB1_01
+
+
+                                                                           0
+                                                                           0
+                                                            GABARITOS OFICIAIS PRELIMINARES
+0
+
+       Item    1    2    3         4     5      6      7        8       9       10     11   12   13   14    15   16      17   18   19          20
+    Gabarito   C    C    E         E     E      E      E        E       C       C      C    C    E    C     C    E       E    C    E           C
+
+       Item    21   22   23       24     25     26     27      28       29      30     31   32   33   34    35   36      37   38   39          40
+    Gabarito   E    C    C        C      E      E      C       C        E       E      C    E    C    C     E    E       E    C    C           E
+
+       Item    41   42   43       44     45     46     47      48       49      50      0   0    0    0     0     0      0    0    0            0
+    Gabarito   E    C    C        E      C      E      E       C        C       E       0   0    0    0     0     0      0    0    0            0
+
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+               0    0    0         0     0      0      0        0       0       0       0   0    0    0     0     0      0    0    0            0
+                                                                ESTADO DE ALAGOAS
+                                 SECRETARIA DE ESTADO DO PLANEJAMENTO, GESTÃO E PATRIMÔNIO DO ESTADO DE ALAGOAS
+                                                                     (SEPLAG/AL)
+                                                         SUPERINTENDÊNCIA DA POLÍCIA CIVIL
+                                CONCURSO PÚBLICO PARA O PROVIMENTO DE VAGAS E A FORMAÇÃO DE CADASTRO DE RESERVA
+                                NOS CARGOS DE AGENTE DE POLÍCIA CIVIL E DE ESCRIVÃO DE POLÍCIA CIVIL DA POLÍCIA CIVIL DO
+                                                            ESTADO DE ALAGOAS (PC/AL)
+
+                                                                       Aplicação: 06/12/2026
+
+
+
+                                                              CARGO 1: AGENTE DE POLÍCIA CIVIL
+                                                                                                                                              236_PCAL_001_01
+
+                                                                                0
+
+                                                                                0
+                                                              GABARITOS OFICIAIS PRELIMINARES
+0
+
+       Item    51    52    53       54     55     56     57      58        59       60    61    62    63    64    65    66    67    68    69          70
+    Gabarito   E     C     E        C      E      C      E       E         C        C     E     C     E     E     C     C     C     E     E           C
+
+       Item    71    72    73       74     75     76     77      78        79       80    81    82    83    84    85    86    87    88    89          90
+    Gabarito   E     E     C        C      C      C      E       E         E        E     E     C     C     E     E     E     C     C     C           E
+
+       Item    91    92    93       94     95     96     97      98        99       100   101   102   103   104   105   106   107   108   109        110
+    Gabarito   E     C     C        E      E      C      C       E         C         E     E     C     E     E     C     C     C     E     E          C
+
+       Item    111   112   113      114    115   116    117      118      119       120    0    0     0     0     0     0     0     0     0            0
+    Gabarito    C     E     E        E      C     C      C        C        E         E     0    0     0     0     0     0     0     0     0            0
+
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+               0     0     0         0     0      0      0        0        0        0      0    0     0     0     0     0     0     0     0            0
+

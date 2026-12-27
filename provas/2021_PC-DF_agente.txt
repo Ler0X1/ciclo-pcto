@@ -1,0 +1,1939 @@
+# PC-DF 2021 (edital 2020) — Agente de Polícia — Cebraspe — 120 itens certo/errado, com justificativas
+# Conhecimentos básicos: caderno escaneado, texto por OCR (pode ter erros de leitura)
+
+===== CONHECIMENTOS BÁSICOS (OCR) =====
+1 Ao receber este caderno de provas, confira inicialmente se os dados transcritos
+acima estão corretos e se estão corretamente registrados na sua Folha de
+Respostas e na sua Folha de Texto Definitivo da Prova Discursiva. Confira
+também seus dados em cada página numerada deste caderno de provas
+(desconsidere estas instruções, caso se trate de caderno de provas reserva).
+Em seguida, verifique se ele contém a quantidade de itens indicada em sua Folha de
+Respostas, correspondentes às provas objetivas, e a prova discursiva,
+acompanhada de espaço para rascunho. Caso o caderno esteja incompleto, tenha
+qualquer defeito e(ou) apresente divergência quanto aos seus dados, solicite, de
+imediato, ao(à) aplicador(a) de provas mais próximo(a) que tome as providências
+necessárias.
+
+2 Durante a realização das provas, não se comunique com outros (as) candidatos (as)
+nem se levante sem autorização de um(a) dos(as) aplicadores(as) de provas.
+
+3 Não serão fornecidas folhas suplementares para rascunho nem para a transcrição
+do texto definitivo da prova discursiva.
+
+4 Na duração das provas, está incluído o tempo destinado à identificação — que será
+feita no decorrer das provas —, ao preenchimento da Folha de Respostas e à
+transcrição do texto da prova discursiva para a Folha de Texto Definitivo da Prova
+Discursiva.
+
+5 Ao terminar as provas, chame o(a) aplicador(a) de provas mais próximo(a),
+devolva-lhe a sua Folha de Respostas e a sua Folha de Texto Definitivo da Prova
+Discursiva e deixe o local de provas.
+
+6 Nenhuma folha deste caderno pode ser destacada, exceto a folha que contém os
+documentos Folha de Respostas e Folha de Texto Definitivo da Prova Discursiva,
+cujo cabeçalho será destacado pelo(a) chefe de sala ao final das provas, para fins
+de desidentificação.
+
+7 A desobediência a qualquer uma das determinações constantes em edital, no
+presente caderno, na Folha de Respostas ou na Folha de Texto Definitivo da
+Prova Discursiva implicará a anulação das suas provas.
+
+CONCURSO PÚBLICO
+APLICAÇÃO: 2021
+
+TATO FEDERAL
+
+CADERNO DE PROVAS
+OBJETIVAS E DISCURSIVA
+
+OBSERVAÇÕES:
+
+* Não serão conhecidos recursos em
+desacordo com o estabelecido em
+edital.
+
+* É permitida a reprodução deste
+material apenas para fins didáticos,
+desde que citada a fonte.
+
+INFORMAÇÕES ADICIONAIS:
+000) 61 3448-0100
+www.cebraspe.org.br
+sac(Dcebraspe.org br
+
+(4 Cebraspe
+
+Centro Brasileiro de Pesquisa em Avaliação
+e Seleção e de Promoção de Eventos
+
+O CEBRASPE TRABALHA PARA OFERECER O MELHOR!
+CEBRASPE — PCDF-AGENTE - Aplicação: 2021
+
+Cada um dos itens das provas objetivas está vinculado ao comando que imediatamente o antecede. De acordo com o comando a que
+cada um deles esteja vinculado, marque, na Folha de Respostas, para cada item: o campo designado com o código C, caso julgue o
+item CERTO; ou o campo designado com o código E, caso julgue o item ERRADO, A ausência de marcação ou a marcação de
+ambos os campos não serão apenadas, ou seja, não receberão pontuação negativa. Para as devidas marcações, use a Folha de
+Respostas, único documento válido para a correção das suas provas objetivas.
+
+Nos itens que avaliarem conhecimentos de informática e(ou) tecnologia da informação, a menos que seja explicitamente
+informado o contrário, considere que todos os programas mencionados estão em configuração padrão e que não há restrições de
+proteção, de funcionamento e de uso em relação aos programas, arquivos, diretórios, recursos e equipamentos mencionados.
+Eventuais espaços livres — identificados ou não pela expressão “Espaço livre” — que constarem deste caderno de provas poderão
+
+ser utilizados para rascunho.
+
+-- CONHECIMENTOS BÁSICOS --
+
+Nesta sala atulhada de mesas, máquinas e papéis, onde
+
+invejáveis escreventes dividiram entre si o bom senso do mundo,
+aplicando-se em ideias claras apesar do ruído e do mormaço,
+seguros ao se pronunciarem sobre problemas que afligem o
+homem moderno (espécie da qual você, milenarmente cansado,
+talvez se sinta um tanto excluído), largue tudo de repente sob os
+olhares à sua volta, componha uma cara de louco quieto e
+perigoso, faça os gestos mais calmos quanto os tais escribas mais
+severos, dê um largo ciao ao trabalho do dia, assim como quem
+se despede da vida, surpreenda pouco mais tarde, com sua
+presença em hora tão insólita, os que estiveram em casa
+ocupados na limpeza dos armários, que você não sabia antes
+como era conduzida. Convém não responder aos olhares
+
+interrogativos,
+
+deixando crescer, por instantes, a intensa
+
+expectativa que se instala. Mas não exagere na medida e suba
+sem demora ao quarto, libertando aí os pés das meias e dos
+sapatos, tirando a roupa do corpo como se retirasse a importância
+das coisas, pondo-se enfim em vestes mínimas, quem sabe até em
+pelo, mas sem ferir o pudor (o seu pudor, bem entendido), e
+aceitando ao mesmo tempo, como boa verdade provisória, toda
+mudança de comportamento. Feito um banhista incerto, assoma
+depois com sua nudez no trampolim do patamar e avance dois
+passos como se fosse beirar um salto, silenciando de vez,
+embaixo, o surto abafado dos comentários. Nada de grandes
+lances. Desça, sem pressa, degrau por degrau, sendo tolerante
+com o espanto (coitados!) dos pobres familiares, que cobrem a
+boca com a mão enquanto se comprimem ao pé da escada. Passe
+por eles calado, circule pela casa toda como se andasse numa
+praia deserta (mas sempre com a mesma cara de louco ainda não
+precipitado), e se achegue depois, com cuidado e ternura, junto à
+
+rede languidamente envergada entre plantas lá
+Largue-se nela como quem se larga na vida, e vá
+mergulho: cerre as abas da rede sobre os olhos
+
+no terraço.
+fundo nesse
+e, com um
+
+impulso do pé (já não importa em que apoio), goze a fantasia de
+se sentir embalado pelo mundo.
+
+Raduan Nassar. Aí pelas três da tarde. lx: Ítalo Moriconi (Org). Os cem melhores
+contos brasileiros do século. Rio de Janciro: Objetiva, 2001 (com adaptações)
+
+No que se refere às ideias e aos aspectos linguísticos do texto
+precedente, julgue os itens a seguir.
+
+1
+
+Quanto à tipologia textual, o texto é predominantemente
+expositivo.
+
+JUSTIFICATIVA - ERRADO. O texto é predominantemente
+injuntivo, haja vista, sobretudo, as orações no modo imperativo.
+
+O texto envolve um único personagem, que subverte a sua
+lógica de hábitos cotidianos.
+
+JUSTIFICATIVA - ERRADO. Não é possível inferir do trecho
+apresentado que há um personagem específico. Além disso, todas
+as ações relativas a hábitos cotidianos estão no modo imperativo,
+ou seja, são propostas ou sugestões do autor, e não ações
+concretizadas, portanto não é correto afirmar que ocorre uma
+subversão da lógica dos hábitos cotidianos mencionados no texto.
+
+3
+
+O texto apresenta uma espécie de roteiro cujo conhecimento
+é necessário para que o interlocutor da voz da narrativa aja
+com inteira liberdade e por conta própria.
+
+JUSTIFICATIVA - ERRADO. Há uma espécie de roteiro, o qual
+se torna visível por meio do uso do modo imperativo, cujos
+vocábulos usados encorajam, estimulam o leitor a seguir uma
+lógica determinada pela voz da narrativa. Desse modo, não é
+possível afirmar que o interlocutor pode agir com inteira liberdade
+e por conta própria.
+
+A sequência de ações do texto se organiza a partir de uma
+lógica imperativa de que os atos e as palavras referidos
+devem necessariamente parecer extravagantes,
+desarrazoados.
+
+JUSTIFICATIVA - CERTO. O modo imperativo predomina na
+narrativa e, segundo a voz da narrativa, para que as ações sejam
+possíveis, é necessário que se assuma uma postura ou se faça cara
+de louco.
+
+A expressão “homem moderno” (primeiro período) faz
+referência ao ser humano como tipo representativo de
+determinada época.
+
+JUSTIFICATIVA - CERTO. A palavra “homem”, no contexto em
+que foi empregada, tem acepção generalista, aplicando-se em
+referência ao ser humano como espécie. Na expressão “homem
+moderno”, acrescenta-se, ainda, a noção de que se trata do ser
+humano representante de determinada época.
+
+No primeiro período do texto, o termo “onde” tem como
+antecedente o termo “sala”.
+
+JUSTIFICATIVA - CERTO. O termo “onde” é um pronome
+relativo que, no texto, retoma “sala” (“onde [= na sala em que]
+invejáveis escreventes dividiram entre si o bom-senso do mundo”).
+
+No trecho “pondo-se enfim em vestes mínimas”, o elemento
+'se” veicula a noção de reflexividade.
+
+JUSTIFICATIVA - CERTO. O pronome “se” será reflexivo
+
+quando o sujeito da oração praticar a ação sobre si mesmo.
+
+No trecho “Feito um banhista incerto, assoma depois com
+
+sua nudez no trampolim do patamar”, o termo “assoma” foi
+
+empregado no sentido de surgir.
+
+JUSTIFICATIVA - CERTO. Empregado como intransitivo, o
+
+verbo “assomar” significa aparecer, surgir.
+
+No trecho “largue tudo de repente sob os olhares à sua
+
+volta”, o uso do acento indicativo de crase é facultativo.
+
+JUSTIFICATIVA - CERTO. O uso do acento grave antes do
+
+pronome possessivo “sua” é facultativo, uma vez que o emprego do
+
+artigo antes desse pronome também o é.
+
+No texto, o autor utiliza parênteses, em diferentes trechos,
+para fazer digressões.
+
+JUSTIFICATIVA - CERTO. A digressão é um tipo de recurso
+retórico utilizado para abordar assunto que se desvia da temática
+tratada, mas também é empregado com o objetivo de esclarecer ou
+criticar o assunto em causa. Nesse caso, o autor utiliza parênteses,
+em todas as suas ocorrências, para esclarecer/explicar/ironizar
+trechos texto.
+
+CEBRASPE — PCDF-AGENTE - Aplicação: 2021
+
+Texto CBIAZ-I
+
+Nossos ancestrais dedicaram muito tempo e esforço a
+tentar descobrir as regras que governam o mundo natural. Mas a
+ciência moderna difere de todas as tradições de conhecimento
+anteriores em três aspectos cruciais: a disposição para admitir
+ignorância, o lugar central da observação e da matemática e a
+aquisição de novas capacidades.
+
+A Revolução Científica não foi uma revolução do
+conhecimento. Foi, acima de tudo, uma revolução da ignorância.
+A grande descoberta que deu início à Revolução Científica foi a
+de que os humanos não têm as respostas para suas perguntas
+importantes. Tradições de conhecimento pré-modernas
+como o islamismo, o cristianismo, o budismo e o confucionismo
+
+mais
+
+afirmavam que tudo que é importante saber a respeito do mundo
+já era conhecido. As antigas tradições de conhecimento só
+admitiam dois tipos de ignorância. Em primeiro lugar, um
+indivíduo podia ignorar algo importante. Para obter o
+conhecimento necessário, tudo que ele precisava fazer era
+perguntar a alguém mais sábio. Não havia necessidade de
+descobrir algo que qualquer pessoa já não soubesse. Em segundo
+lugar, uma tradição inteira podia ignorar coisas sem importância.
+Por definição, o que quer que os grandes deuses ou os sábios do
+passado não tenham se dado ao trabalho de nos contar não era
+
+importante.
+
+A ciência de nossos dias é uma
+visto que admite
+respeito da maioria das
+
+tradição de
+abertamente a
+questões
+importantes. Darwin nunca afirmou ser “o último dos biólogos” e
+ter decifrado o enigma da vida de uma vez por todas. Depois de
+séculos de pesquisas científicas, os biólogos admitem que ainda
+
+conhecimento peculiar,
+ignorância coletiva a
+
+não têm uma boa explicação para como o cérebro gera
+consciência, por exemplo. Os físicos admitem que não sabem o
+que causou o Big Bang, que não sabem como conciliar a
+mecânica quântica com a Teoria Geral da Relatividade.
+
+LJ
+
+A disposição para admitir ignorância tornou a ciência
+moderna mais dinâmica, versátil e indagadora do que todas as
+tradições de conhecimento anteriores. expandiu
+enormemente nossa capacidade de entender como o mundo
+funciona e nossa habilidade de inventar novas tecnologias, mas
+nos coloca diante de um problema sério que a maioria dos nossos
+ancestrais não precisou enfrentar. Nosso pressuposto atual de que
+não sabemos tudo e de que até mesmo o conhecimento que temos
+é provisório se estende aos mitos partilhados que possibilitam
+que milhões de estranhos cooperem de maneira eficaz. Se as
+evidências mostrarem que muitos desses mitos são duvidosos,
+como manter a sociedade unida? Como fazer com que as
+comunidades, os países e o sistema internacional funcionem?
+
+E]
+
+Uma das coisas que tornaram possível que as ordens
+sociais modernas se mantivessem coesas é a disseminação de
+
+Isso
+
+uma crença quase religiosa na tecnologia e nos métodos da
+pesquisa científica, que, em certa medida, substituiu a crença em
+verdades absolutas.
+
+Yuval Noah Harari, Sapiens: uma bre
+Porto Alegre, RS: L&PM, 2017,
+
+história da humanidade, 26º ed
+com adaptações)
+
+63 (e
+
+Considerando as ideias do texto CB1A2-I, julgue os itens que se
+seguem.
+
+11 A “revolução da ignorância” mencionada no texto explicita
+um déficit cognitivo da sociedade no início da Revolução
+Científica que a impedia de encontrar respostas a seus
+questionamentos mais essencia:
+JUSTIFICATIVA - ERRADO. Não é questão de inteligência, mas
+de reconhecimento de que não há recursos nem conhecimentos
+suficientes para auxiliar na resposta às questões importantes.
+
+12 Tanto as antigas tradições quanto a ciência atual
+reconheceram a sua falta de conhecimento acerca dos
+grandes questionamentos da humanidade.
+
+JUSTIFICATIVA - ERRADO. As tradições antigas não se
+preocupavam em encontrar respostas; foi apenas com a Revolução
+Científica que se passou a reconhecer a falta de respostas.
+
+13 Conclui-se do texto que a crença na ciência em detrimento
+
+da crença em verdades absolutas permitiu à sociedade
+moderna ser mais justa.
+JUSTIFICATIVA - ERRADO, O texto não apresenta essa ideia de
+justiça social tampouco de uma crença em detrimento (prejuízo) da
+outra; fala em ordem social coesa (na qual até pode estar incluída a
+ideia de sociedade justa, mas não explicitamente) e que a crença na
+tecnologia/pesquisa científica substituiu a crença na verdade
+absoluta.
+
+14 Dada a sequência lógica do texto, infere-se que Darwin é um
+dos cientistas que representam a ciência moderna.
+JUSTIFICATIVA - CERTO. A sequência lógica do texto nos leva
+a este entendimento: a ciência dos nossos dias é peculiar, pois
+admite abertamente a ignorância coletiva, já a ciência moderna
+tinha disposição para admitir ignorância, conforme o primeiro
+parágrafo do texto. Darwin faz parte da ciência moderna, pois,
+diferentemente dos estudiosos das tradições de conhecimentos pré-
+modernas, nunca afirmou ter todas as respostas ao enigma da vida,
+mas também não admitiu abertamente como biólogos e físicos
+fizeram posteriormente.
+
+No que se refere aos aspectos linguísticos do texto CBIA2-,
+
+julgue os itens subsequentes.
+
+15 No trecho “os biólogos admitem que ainda não têm uma boa
+
+explicação para como o cérebro gera consciência” (terceiro
+parágrafo), a correção gramatical seria mantida, embora as
+relações
+verbal “têm” fosse substituída por há.
+JUSTIFICATIVA - CERTO. Ambas as formas estão certas.
+Enquanto na oração contida no texto a forma verbal “têm” é
+transitiva direta e apresenta como sujeito “os biólogos”, a proposta
+do item passa a uma forma impessoal (sem sujeito).
+
+sintáticas dos termos fossem alteradas, se a forma
+
+16 No trecho “A ciência de nossos dias é uma tradição de
+conhecimento peculiar, visto que admite abertamente a
+ignorância coletiva” (terceiro parágrafo), o vocábulo “que”
+classifica-se como pronome e retoma “A ciência de nossos
+dias”.
+
+JUSTIFICATIVA - ERRADO. Nesse caso, o “que” não tem função
+sintática, não é pronome relativo, apenas compõe a locução “visto
+que”.
+
+17 As orações que compõem o primeiro período do quarto
+
+parágrafo estabelecem entre si uma relação de causa e
+consequência.
+JUSTIFICATIVA - ERRADO. Trata-se de uma oração
+comparativa (A disposição para admitir ignorância tornou a ciência
+moderna mais dinâmica, versátil e indagadora do que todas as
+tradições de conhecimento anteriores) — grau comparativo de
+superioridade, expresso pelos termos “mais ... do que”.
+
+CEBRASPE — PCDF-AGENTE - Aplicação: 2021
+
+18 A coerência do texto seria mantida caso o início de seu
+último parágrafo fosse assim reescrito: Uma das coisas que
+tornou possível às ordens sociais modernas manterem-se
+coesas foi a disseminação de uma crença quase religiosa na
+tecnologia e nos métodos da pesquisa científica.
+JUSTIFICATIVA - CERTO. As principais alterações referem-se:
+
+- à concordância com a expressão partitiva “Uma das coisas”, que
+permite a flexão do verbo (“tornou”) tanto no singular quanto no
+plural.
+
+- à ocorrência da crase, que é correta, visto que a regência nominal
+de “possível” aceita a preposição a e a expressão “ordens sociais
+modernas” é precedida do artigo as;
+
+- à flexão do infinitivo (manterem-se). Segundo gramáticas da
+língua portuguesa, “a flexão do infinitivo pode ocorrer sempre que
+se tornar necessário destacar o agente, e referir a ação
+especialmente a um sujeito, seja para evitar confusão, seja para
+tornar mais claro o pensamento. O infinitivo concordará com o
+sujeito que temos em mente.”, logo não há motivo que torne errado
+o fato de o referente do sujeito dessa forma verbal estar
+preposicionado.
+- à colocação do pronome em “manterem-se”. Quando o verbo é
+empregado no infinitivo, é livre a posposição ou a anteposição do
+pronome.
+
+- à substituição de “é” por foi, o que é possível dado o tempo da
+forma verbal “tornou”, também no pretérito.
+
+19 Feitos os devidos ajustes de maiúsculas e minúsculas, o
+ponto final que encerra o segundo período do quarto
+parágrafo, após “enfrentar”, poderia ser substituído
+corretamente pelo sinal de dois-pontos, visto que o período
+subsequente explica o que é o “problema sério” mencionado.
+JUSTIFICATIVA - CERTO. O período “Nosso pressuposto atual
+- maneira eficaz” é o problema sério citado anteriormente. O sinal
+de dois-pontos é usado para introduzir esclarecimentos,
+explicações, sínteses etc.
+
+20 O agente da forma verbal “obter” (sétimo período do
+segundo parágrafo) é interpretado como “um indivíduo”,
+mencionado no período anterior.
+
+JUSTIFICATIVA - CERTO. No trecho “Em primeiro lugar, um
+indivíduo podia ignorar algo importante. Para obter o conhecimento
+necessário, tudo que ele precisava fazer era perguntar a alguém
+mais sábio.”, o agente da forma verbal “obter” é interpretado como
+
+“um indivíduo”, no período anterior, retomado pelo pronome “ele”
+
+na oração seguinte à reduzida de infinitivo.
+
+As technology continues to reshape nearly every sector of
+society, it is also transforming police work in the 21” century.
+Law enforcement leade:
+high-tech systems and tools that are designed to enhance public
+safety, catch criminals and save lives.
+
+can now count on an arsenal of
+
+One of their options is the use of biometrics. Police have
+been using fingerprints to identify people for over a century.
+Now, in addition to facial recognition and DNA, there is an
+ever-expanding array of biometric characteristics being utilized
+by law enforcement and the intelligence community. These
+include recognition, palmprints, wrist iris
+recognition, and even heartbeats.
+
+With comprehensive electronic databases now in place to
+more effectively use DNA and other biometric data, even the use
+of fingerprints to identify suspects has gone high-tech. For
+example, a CNBC report explains how police in London can now
+use a mobile INK (Identity Not Known) biometrics device to
+scan a suspect's fingerprints and in many cases reveal their
+identity within 60 seconds.
+
+voice veins,
+
+Internet: <onlinedegrees.sandiego.edu> (adapted),
+
+Judge the following items based on the text above.
+
+21 The options mentioned in the first sentence of the second
+
+paragraph are connected to “Law enforcement leaders” in
+the last sentence of the previous paragraph, a relation
+indicated by the use of “their”.
+JUSTIFICATIVA - CERTO. O pronome “their” é pronome
+possessivo para a terceira pessoa do plural, “they” (eles), e está
+usado no primeiro período do segundo parágrafo em relação a
+líderes da área de segurança pública (law enforcement leaders),
+mencionados no último período do parágrafo anterior. Uma
+tradução possível seria “suas opções”
+
+DNA
+
+characteristics has only recently become part of the
+
+investigation methods employed by law enforcement.
+
+JUSTIFICATIVA - ERRADO. De acordo com o texto, a
+
+identificação de impressões digitais já é usada nas investigações
+
+policiais há mais de um século.
+
+22 Identifying fingerprints, facial features and
+
+23 The use of the expression “an ever-expanding array” (in the
+
+second sentence of the second paragraph) indicates that the
+number of biometric traiis law enforcement and the
+intelligence community can use in their investigations never
+ceases to grow.
+JUSTIFICATIVA - CERTO. A expressão “an ever-expanding
+array” poderia ser traduzida para o português como “um grupo
+sempre crescente” e está ligada, no texto, a características
+biométricas usadas pelas forças policiais e de inteligência.
+
+24 In the last paragraph, the words “comprehensive” and
+“report” can be correctly replaced with understanding and
+journalist without this changing the meaning of the text.
+JUSTIFICATIVA - ERRADO, As du:
+item estão erradas. “Comprehensive” no texto não tem o
+significado de 'understanding' (compreensivo no sentido de alguém
+que entende, que tem empatia), mas no sentido de amplo,
+abrangente, completo. Já “report” é, no texto, um relatório ou até
+reportagem, mas não significa jornalista.
+
+s indicadas no
+
+ubstituiçãe
+
+In a nutshell, police officers maintain law and order,
+protect the general public, investigate crimes and prevent
+criminal activity from happening.
+
+If you become a police officer, your career will be all
+about crime prevention, prosecution and punishment. Policing is
+such a varied career path that you could find yourself doing all
+kinds of activities.
+
+You might be responsible for preventing heinous crimes
+and stopping dangerous criminal groups, such as organised crime
+syndicates. Alternatively, you might be working to diminish
+anti-social behaviour, or you might be taking part in
+counter-terrorism activities.
+
+Moreover, you might be responsible for investigating
+crimes against people and their property, or maintaining public
+peace and order at large events, public gatherings and protests.
+
+At all times, police officers must make sure their actions
+comply with current legislation. Conseguently, police officers
+must keep up to date with the latest developments in crime
+detection and prevention.
+
+Internet: <wywywallabouteareers com> (adapted),
+
+CEBRASPE — PCDF-AGENTE - Aplicação: 2021
+
+Concerning the text above, judge the following items.
+
+25
+
+26
+
+2
+
+28
+
+29
+
+The phrase “In a nutshell”, in the beginning of the text, can
+be appropriately replaced by Briefly.
+
+JUSTIFICATIVA - CERTO. “In a nutshell” é sinônimo de
+“briefly”.
+
+The text affirms that the police career offers a variety of
+activities.
+JUSTIFICATIVA — C)
+is such a varied carrier path”.
+
+ERTO. De acordo com a passagem “policing
+
+In the first sentence of the third paragraph, “heinous crimes”
+could be appropriately replaced by petty crimes.
+
+JUSTIFICATIVA - ERRADO. “Petty crimes” é o antônimo de
+“heinous crimes”. De acordo com o dicionário Cambridge, “Petty
+crime” é um grupo de crimes considerados menos sérios, ao passo
+
+que “heinous crimes” são crimes considerados extremamente
+
+errados ou ruins.
+In the last sentence of the text, the phrase “keep up to date
+with” means to meet the deadline.
+
+JUSTIFICATIVA - ERRADO. A expres
+manter-se atualizado, ao passo que “meet the deadline” significa
+
+“up to date” significa
+
+cumprir um prazo.
+
+The adverb “Alternatively” (in the second sentence of the
+third paragraph) means a different option than the one
+expressed in the previous sentence.
+
+JUSTIFICATIVA — CERTO. Significado dicionarizado, ver, por
+exemplo, o dicionário Collins (vide
+https://www.collinsdictionary.com/dictionary/english'alternatively)
+
+Considerando que o território do Distrito Federal, exceto as áreas
+urbanas, constitui, desde janeiro de 2002, a grande Área de
+
+Proteção Ambiental (APA) do Planalto Central, julgue os itens a
+
+seguir.
+
+30
+
+ku
+
+A Estação Ecológica de Águas Emendadas constitui uma
+unidade de conservação cuja visitação pública está sujeita às
+normas e restrições estabelecidas no Plano de Manejo.
+JUSTIFICATIVA - ERRADO. A Estação Ecológica de Águas
+Emendadas constitui uma Unidade de Conservação (UC) de
+proteção integral que tem como objetivos a preservação da natureza
+e a realização de pesquisas científicas. Por ser uma unidade de
+conservação da categoria de proteção integral, são permitidas
+apenas atividades educativas e científicas, previamente autorizadas,
+e que se enquadrem no Plano de Manejo. É proibida a visitação
+pública.
+
+O Parque Nacional de Brasília é uma unidade de
+conservação que abriga o lago artificial de Santa Maria, o
+qual abastece parte do Distrito Federal, juntamente com
+outros sistemas de abastecimento, tais como o reservatório
+do Descoberto.
+
+JUSTIFICATIVA - CERTO. O lago artificial de Santa Maria
+locali
+
+se dentro do Parque Nacional de Brasília. O sistema de
+
+captação de água é conhecido como complexo Torto/Santa Maria e
+abastece cerca de 25% do Distrito Federal, juntamente com outros
+sistemas de abastecimento, tais como o reservatório do Descoberto,
+que é responsável pelo abastecimento de cerca de 60% da
+população do DF, bem como outras captações menores ao longo da
+bacia do Lago Paranoá que atuam de forma complementar nesse
+abastecimento.
+
+No que se refere a aspectos geográficos da Região Integrada de
+Desenvolvimento do Distrito Federal e Entorno (RIDE),
+instituída pela Lei Complementar n.º 94/1998 e suas alterações,
+julgue os itens que se seguem.
+
+32 No município de Águas Lindas de Goiás, a prestação de
+
+serviços públicos de água potável é feita por meio do
+consórcio de empresas públicas do Distrito Federal e do
+Goiás, em razão de a referida lei complementar prever como
+sendo de interesse comum da RIDE serviços relacionados à
+área de infraestrutura.
+JUSTIFICATIVA - CERTO. De acordo com a Lei Complementar
+n.º 94/1998 e suas alterações, art. 3.º, “Consideram-se de interesse
+da RIDE os serviços públicos comuns ao Distrito Federal e aos
+Municípios que a integram, especialmente aqueles relacionados às
+áreas de infraestrutura e de geração de empregos”. Atualmente, o
+município de Águas Lindas de Goiás é abastecido por uma grande
+quantidade de poços e o seu sistema público é operado por um
+consórcio entre a empresa de Saneamento de Goiás (SANEAGO) e
+CAESB.
+
+33 Conforme a referida lei complementar, há impedimentos
+para a criação de novos municípios, já que estes, ainda que
+resultem do desmembramento de territórios da RIDE, não
+serão considerados parte dos territórios contemplados por
+inúmeros benefícios fiscais concedidos pela União.
+JUSTIFICATIVA - ERRADO. De acordo com a Lei
+Complementar n.º 94/1998 e suas alterações, art. 1.º, 8 2.º, “Os
+Municípios que vierem a ser constituídos a partir de
+desmembramento de território de Município citado no $ 1º deste
+artigo passarão a compor, automaticamente, a Região Integrada de
+Desenvolvimento do Distrito Federal e Entorno”,
+
+34 A RIDE, em seu recorte territorial, é formada por municípios
+
+de três unidades da Federação: Distrito Federal, Goiás e
+Minas Gerais.
+JUSTIFICATIVA - CERTO. De acordo com a Lei Complementar
+n.º 94/1998 e suas alterações, art. 1.º, $ 1.º, “A Região
+Administrativa de que trata este artigo é constituída pelo Distrito
+Federal, pelos Municípios de Abadiânia, Água Fria de Goiás,
+Águas Lindas de Goiás, Alexânia, Alto Paraíso de Goiás, Alvorada
+do Norte, Barro Alto, Cabeceiras, Cavalcante, Cidade Ocidental,
+Cocalzinho de Goiás, Corumbá de Goiás, Cristalina, Flores de
+Goiás, Formosa, Goianésia, Luziânia, Mimoso de Goiás,
+Niquelândia, Novo Gama, Padre Bernardo, Pirenópolis, Planaltina,
+Santo Antônio do Descoberto, São João d'Aliança, Simolândia,
+Valparaíso de Goiás, Vila Boa e Vila Propício, no Estado de Goiás,
+e de Arinos, Buritis, Cabeceira Grande e Unaí, no Estado de Minas
+Gerais. (Redação dada pela Lei Complementar nº 163, de 2018)”.
+
+Com base na Lei n.º 8.112/1990, julgue os itens que se seguem.
+
+35 As atribuições do cargo definidas em lei não garantem, por
+si só, a concessão e a continuidade do pagamento dos
+adicionais de insalubridade e periculosidade.
+JUSTIFICATIVA - CERTO. Conforme dispõe a Lei n.º
+8.112/1990, artigo 68, 8 2º, “O direito ao adicional de
+insalubridade ou periculosidade cessa com a eliminação da
+condições ou dos riscos que deram causa a sua concess
+Ademais, ainda de acordo com o artigo 69, “Haverá permanente
+controle da atividade de servidores em operações ou locais
+considerados penosos, insalubres ou perigosos”.
+
+35 A nomeação poderá se dar tanto em caráter efetivo quanto
+em comissão, dependendo, ambos os casos, de prévia
+habilitação em concurso público de provas ou provas e
+títulos.
+
+JUSTIFICATIVA - ERRADO. Conforme dispõe a Lei nº
+8.112/1990, artigo 9.º, “A nomeação fo er
+efetivo, quando se tratar de cargo isolado de provimento efetivo ou
+de carreira;
+
+Il em comissão, inclusive na condição de interino, para cargos de
+confiança vagos [...]”, e artigo 10, “A nomeação para cargo de
+carreira ou cargo isolado de provimento efetivo depende de prévia
+habilitação em concurso público de provas ou de provas e títulos,
+obedecidos a ordem de classificação e o prazo de sua validade”.
+
+CEBRASPE — PCDF-AGENTE - Aplicação: 2021
+
+37
+
+Será aposentado o servidor que, avaliado em inspeção
+médica para fins de readaptação, for julgado incapaz para o
+serviço público.
+
+JUSTIFICATIVA - CERTO. Conforme dispõe a Lei n.º
+8.112/1990, artigo 24, “Readaptação é a investidura do servidor em
+cargo de atribuições e responsabilidades compatíveis com a
+limitação que tenha sofrido em sua capacidade física ou mental
+verificada em inspeção médica.
+
+$ 1 Se julgado incapaz para o serviço público, o readaptando será
+aposentado”.
+
+Considerando a legis
+
+ão referente à carreira policial civil do
+
+DF bem como o Regimento Interno da PCDF e a Lei Orgânica
+do Distrito Federal, julgue os itens subsequentes.
+
+38
+
+39
+
+40
+
+O diploma de medicina é um dos diplomas aceitos para o
+ingresso na carreira de perito criminal da PCDF.
+JUSTIFICATIVA - ERRADO. Conforme o 8 2.º, do art. 5.º, da Lei
+n.º 9264/1996, será exigido para o ingresso na Carreira de Perito
+Criminal da Polícia Civil do Distrito Federal o diploma de Física,
+Química, Ciências Biológicas, Ciências Contábeis, Ciência da
+Computação, Informática, Geologia, Odontologia, Farmácia,
+Bioquímica, Mineralogia e Engenharia. O diploma de Medicina é
+exigido para o ingresso na carreira de Perito Médico-Legista (8 3.º
+do art. 5.º da Lei n.º 9264).
+
+Lei n.º 9264/1996
+
+“Art. 5 O ingresso nos cargos das carreiras de que trata esta Lei
+dar-se-á sempre na 3 (terceira) classe, mediante concurso público,
+exigido curso superior completo, observados os requisitos previstos
+na legislação pertinente.
+
+$ 2 Será exigido para o ingresso na Carreira de Perito Criminal da
+Polícia Civil do Distrito Federal o diploma de Física, Química,
+
+Ciências Biológicas, Ciências Contábeis, Ciência da Computação,
+Informática, Geologia, Odontologia, Farmácia, Bioquímica,
+Mineralogia e Engenharia.
+
+$ 3 Será exigido para o ingresso na Carreira de Perito Médico-
+Legista da Polícia Civil do Distrito Federal o diploma de
+Medicina.”
+
+No âmbito da PCDF, incumbe à comissão permanente de
+disciplina promover o processo administrativo disciplinar,
+para a apuração de transgressões disciplinares imputadas a
+policiais civis.
+
+JUSTIFICATIVA - CERTO. Isso é exatamente o que prevê o
+Regimento Interno da PCDF.
+
+Decreto n.º 30.490/2009
+
+“Art.12. A Comissão Permanente de Disciplina, unidade orgânica
+de execução, diretamente subordinada à Corregedoria-Geral da
+Polícia Civil, é incumbida de promover o processo administrativo
+disciplinar no âmbito da Polícia Civil do Distrito Federal.
+ArtIS. A Comissão Permanente de Disciplina tem
+atribuições:
+
+1 Promover o processo administrativo disciplinar, com vista à
+apuração de transgressões disciplinares imputadas a policiais civis
+e demais servidores do Quadro de Pessoal da Polícia Civil do
+Distrito Federal, na forma prevista na legislação em vigor.”
+
+A PCDF deve ser dirigida por um policial civil de carreira,
+bacharel em direito, oriundo de uma das carreiras da
+corporação.
+
+JUSTIFICATIVA - ERRADO. A PCDF é necessariamente dirigida
+por um delegado de polícia de carreira, não podendo ser
+comandada por policiais oriundos de outra carreira da corporação,
+ainda que bacharel em Direito.
+
+Lei Orgânica do Distrito Federal
+
+“Art. 119. À Polícia Civil, órgão permanente dirigido por delegado
+de polícia de carreira, incumbe, ressalvada a competência da União,
+as funções de polícia judiciária e a apuração de infrações penais,
+exceto as militares.”
+
+como
+
+Com base na legislação relativa a crimes de abuso de autoridade
+
+e
+
+atos de improbidade administrativa, julgue os itens
+
+subsequentes.
+
+“
+
+“2
+
+Caracteriza abuso de autoridade o cumprimento de mandado
+de busca e apreensão domiciliar fora do horário do
+expediente forense, se feito sem justa causa.
+JUSTIFICATIVA - ERRADO. A lei prevê ser crime de abuso de
+autoridade o cumprimento de mandado de busca e apreensão após
+as vinte e uma horas ou antes das cinco horas da manhã. Esse
+horário, todavia, não se confunde com o expediente forense. Assim,
+não é abuso de autoridade o cumprimento do mandado de busca e
+apreensão domiciliar fora do expediente forense, desde que
+realizado das 5h às 21h, não sendo necessária a apresentação de
+justa causa.
+Lein.º 13.869
+“Art. 22. Invadir ou adentrar, clandestina ou astuciosamente, ou à
+revelia da vontade do ocupante, imóvel alheio ou suas
+dependências, ou nele permanecer nas mesmas condições, sem
+determinação judicial ou fora das condições estabelecidas em lei:
+Pena - detenção, de 1 (um) a 4 (quatro) anos, e multa.
+& 1º Incorre na mesma pena, na forma prevista no caput deste
+artigo, quem:
+
+]
+HI cumpre mandado de busca e apreensão domiciliar após as 21h
+(vinte e uma horas) ou antes das 5h (cinco horas).”
+As ações de improbidade administrativa admitem a solução
+pela via consensual, sendo legalmente prevista a
+possibilidade de celebração de acordo de não persecução
+cível.
+JUSTIFICATIVA - CERTO. De fato, antes da Lei n.º 13.964/2019,
+08 1.º do art. 17 da Lei 8429 previa expressamente que cra vedada
+a transação, acordo ou conciliação nas ações de improbidade.
+Contudo, com a mudança legal feita em 2019 pela lei supracitada,
+as ações de improbidade passaram a admitir a celebração de
+acordo.
+Lei n.º 8429/1992
+“Art 17, 8 1º As ações de que trata este artigo admitem a
+celebração de acordo de não persecução cível, nos termos desta Lei.
+$ 10-A. Havendo a possibilidade de solução consensual, poderão as
+partes requerer ao juiz a interrupção do prazo para a contestação,
+por prazo não superior a 90 (noventa) dias.”
+
+Um agente, com o objetivo de mensurar o risco de
+
+propagação da covid-19 em uma investigação na qual averiguava
+um possível descumprimento do artigo 268 do Código Penal, que
+define como crime de infração de medida sanitária “infringir
+determinação do poder público, destinada a impedir introdução
+ou propagação de doença contagiosa”, obteve de uma testemunha
+as informações a seguir.
+
+Houve, no local investigado, uma festa, com aglomeração de
+moças e rapazes; não havia álcool em gel e ninguém estava
+usando máscaras.
+
+Cada rapaz cumprimentou exatamente uma vez a todos os
+outros rapazes com apertos de mão.
+
+Cada moça cumprimentou exatamente uma vez a todos os
+outros presentes com um aceno.
+
+Considerando que são verdadeiras as informações prestadas pela
+testemunha da situação hipotética precedente, julgue os itens
+seguintes.
+
+a3
+
+Se, na festa, havia 20 moças e 18 rapazes, o número de
+cumprimentos entre moças e rapazes com acenos foi
+superior a 350.
+
+JUSTIFICATIVA - CERTO. Nas condições apresentadas, o
+número de cumprimentos é dado por mera aplicação do Princípio
+Multiplicativo de Contagem: 20 x 18 = 360 cumprimentos.
+
+CEBRASPE — PCDF-AGENTE - Aplicação: 2021
+
+44
+
+45
+
+46
+
+Se na festa havia 20 moças, o número de cumprimentos com
+
+acenos entre moças foi superior a 200.
+
+JUSTIFICATIVA - ERRADO. Como em um cumprimento entre
+
+moças cada uma cumprimenta cada uma das demais, sendo
+
+recíproco cada cumprimento, tem-se que o número de tais
+
+cumprimentos é dado por uma combinação simples: C = 20 x 19/2
+190.
+
+O número de cumprimentos entre rapazes e moças é
+proporcional ao número de rapazes presentes.
+JUSTIFICATIVA - CERTO. Indicando por M e R,
+respectivamente, o número de moças e de rapazes presentes, o
+número de cumprimentos entre moças e rapazes é MR,
+funcionando, pois, o número de moças como a constante de
+proporcionalidade da relação de proporcionalidade mencionada.
+
+O número total de cumprimentos ocorridos na festa —
+acenos e apertos de mão — é proporcional ao número de
+pessoas presentes.
+
+JUSTIFICATIVA - ERRADO. Indicando por M e R,
+respectivamente, o número de moças e de rapazes presentes, o
+número total de cumprimentos é M( M-1)/2+MR+R(R-1)2, que
+não pode ser escrito na forma Kx( MR) com K constante
+independente de M e R, não havendo, pois, a relação de
+proporcionalidade mencionada.
+
+Luís, Fernando, Paulo, Carlos e Marcos, suspeitos de terem
+praticado determinado crime, foram convocados para depor. Na
+delegacia, ocorreram os eventos descritos a seguir.
+
+Marcos e Carlos preferiram ficar em silêncio.
+Fernando afirmou que o culpado era Marcos ou Carlos.
+Luís afirmou que o culpado era Fernando ou Carlos.
+Paulo afirmou que o culpado era Marcos ou Fernando.
+
+Considerando que exatamente dois deles são culpados e que, em
+2021, todos eles terão mais de quinze anos de idade, julgue os
+itens a seguir.
+
+4
+
+ag
+
+ag
+
+50
+
+Se os três que se pronunciaram mentiram nas afirmações,
+então os culpados são Luís e Paulo.
+
+JUSTIFICATIVA - CERTO. Como os três mentiram, então os
+culpados não podem ser Marcos, Carlos nem Fernando. Logo, os
+culpados são Luís e Paulo.
+
+A proposição “Se Marcos é culpado, então Paulo ou Carlos
+são inocentes.” equivale à proposição “Se Paulo ou Carlos
+culpados, então Marcos é inocente.”.
+
+IFICATIVA - ERRADO. A proposição é equivalente à
+proposição “Se Paulo e Carlos são culpados, então Marcos é
+inocente.”.
+
+Se dois desses acusados forem aleatoriamente escolhidos
+para uma acareação, a probabilidade de serem os dois
+culpados é igual a 1/10.
+
+JUSTIFICATIVA - CERTO. P = [C(2,2) x C(3,0)/[C(5,2] = [2! X
+31)/5! = 2/[4x5] = 1/10.
+
+Considere que a diferença de idade entre os dois mais velhos
+seja igual a dez anos e que Carlos tenha nascido em 1994.
+Se, em 2021, a soma das idades dos cinco suspeitos for igual
+a 110 anos, então é correto afirmar que, no máximo, dois
+deles têm dezoito anos de idade ou menos.
+
+JUSTIFICATIVA - ERRADO. Como nasceu em 1994, ao
+completar sua idade em 2020 (ou antes de a completar em 2021),
+Carlos terá 26 anos. Carlos não pode ser o mais velho porque senão
+todos os outros teriam nascido após 2004 e, portanto, teríamos
+quatro deles com, no máximo, 16 anos de idade. A soma seria no
+máximo igual a 4 x 16 + 26 = 90 anos. Portanto, deve ter alguém
+mais velho do que Carlos e deve ser apenas 1, pois, se fossem dois,
+teríamos pelo menos dois com pelo menos 26 anos de idade e um
+com 36 anos de idade. Assim 26 + 26 + 36 = 88. Assim, restariam
+22 anos para a soma dos outros dois, o que é impossível, pois todos
+têm mais de 15 anos de idade. A única possibilidade é o mais velho
+ter nascido em 1984 e, portanto, a soma da idade dos 3 mais novos
+ser igual a 110 — 26 — 36 = 48 anos. Então, a soma das idades dos
+outros 3, il+i2+13 = 48, com il, i2 e i3, maiores do que 15. Logo,
+nenhum desses 3 pode ser maior de 18. Se il, por exemplo, fosse
+maior do que 18, então i2 + i3 <30 e, portanto, um deles teria idade
+inferior a 15 anos de idade.
+
+Logo, temos 3 deles com idade igual ou inferior a 18 anos.
+
+Espaço livre
+
+===== CONHECIMENTOS ESPECÍFICOS (com justificativa) =====
+CEBRASPE – PCDF-AGENTE – Aplicação: 2021
+-- CONHECIMENTOS ESPECÍFICOS --
+João, servidor público, aliciou um dos seus subordinados
+a se filiar ao sindicato da categoria a que ambos pertenciam.
+Em razão desse fato, instaurou-se processo administrativo
+contra João para apurar sua conduta funcional. Concluído o
+procedimento, o chefe da repartição, Antônio, aplicou a pena de
+advertência por escrito pelo ato praticado.
+Considerando a situação hipotética precedente, o disposto na
+Lei n.º 8.112/1990, os requisitos do ato administrativo e os
+poderes da administração pública, julgue os itens a seguir.
+51 A penalidade aplicada a João é incabível, uma vez que não
+há previsão legal expressa para a punição funcional pelo ato
+praticado.
+JUSTIFICATIVA - ERRADO. A pena é cabível porquanto o artigo
+117, VII, da Lei n.º 8112/1990, prevê que ao servidor é proibido
+coagir ou aliciar subordinados no sentido de filiarem-se a
+associação profissional ou sindical ou a partido político. Já o artigo
+129 dispõe que a advertência será aplicada por escrito, nos casos de
+violação de proibição constante do art. 117, incisos I a VIII e XIX.
+52 O ato que formalizou a sanção aplicada por Antônio cumpre
+o requisito competência do ato administrativo.
+JUSTIFICATIVA - CERTO. O chefe da repartição é a autoridade
+legal competente para aplicar a pena de advertência. O artigo 141,
+da Lei n.º 8112/1990, estabelece que as penalidades disciplinares
+sejam aplicadas pelo chefe da repartição nos casos de advertência
+ou de suspensão de até 30 (trinta) dias. Ademais, um dos requisitos
+do ato administrativo é o elemento sujeito ou competência. Nesse
+sentido, define-se como sujeito “aquele a quem a lei atribui
+competência para a prática do ato”. Portanto, o chefe da repartição
+cumpre o requisito de competência do ato.
+53 A punição por ato infracional praticado por servidor público
+configura exercício do poder de polícia
+administrativo.JUSTIFICATIVA - ERRADO. A punição por ato
+infracional praticado por servidor público configura exercício do
+poder administrativo disciplinar. O poder disciplinar é o que cabe à
+administração pública para apurar infrações e aplicar penalidades a
+servidores públicos e demais pessoas sujeitas à disciplina
+administrativa. Nesse sentido, entende-se como poder disciplinar “a
+prerrogativa reconhecida à administração para investigar e punir,
+após o contraditório e a ampla defesa, os agentes públicos, na
+hipótese de infração funcional”.
+Com base nas disposições teóricas e legais relativas a licitações e
+responsabilidade civil do Estado, julgue os itens subsecutivos.
+54 Decretada a calamidade pública, consideram-se
+automaticamente dispensáveis as licitações originadas pelos
+entes abrangidos pelo decreto de calamidade.
+JUSTIFICATIVA - ERRADO. Conforme dispõe a Lei
+n.º 8.666/1993, artigo 24, “É dispensável a licitação: IV nos casos
+de emergência ou de calamidade pública, quando caracterizada
+urgência de atendimento de situação que possa ocasionar prejuízo
+ou comprometer a segurança de pessoas, obras, serviços,
+equipamentos e outros bens, públicos ou particulares, e somente
+para os bens necessários ao atendimento da situação emergencial ou
+calamitosa e para as parcelas de obras e serviços que possam ser
+concluídas no prazo máximo de 180 (cento e oitenta) dias
+consecutivos e ininterruptos, contados da ocorrência da emergência
+ou calamidade, vedada a prorrogação dos respectivos contratos.”
+55 O cadastramento prévio e a habilitação preliminar são fases
+exigidas para todas as modalidades de licitação previstas na
+Lei n.º 8.666/1993.
+JUSTIFICATIVA - ERRADO. De acordo com a
+Lei n.º 8.666/1993, artigo 22, § 1.º a 5.º, essas fases não são
+exigidas para todas as modalidades de licitação.
+56 Se um agente público causar dano a um particular, a
+indenização devida poderá ser reduzida nos casos em que a
+conduta do lesado tiver contribuído para o
+resultado.JUSTIFICATIVA - CERTO. Se, ao contrário, o lesado,
+juntamente com a conduta estatal, participou do resultado danoso,
+não seria justo que o Poder Público arcasse sozinho com a
+reparação dos prejuízos. Nesse caso, a indenização devida pelo
+Estado deverá sofrer redução proporcional à extensão da conduta do
+lesado que tiver contribuído para o resultado danoso.
+Acerca dos direitos e das garantias fundamentais, julgue os itens
+a seguir.
+57 Para que seja reconhecida como um direito ou uma garantia
+fundamental pelo ordenamento jurídico brasileiro, a norma
+internacional deverá ser aprovada, em cada casa do
+Congresso Nacional, em dois turnos, por três quintos dos
+votos dos respectivos membros.
+JUSTIFICATIVA - ERRADO. De acordo com a Constituição
+Federal de 1988, artigo 5.º, § 2.º, “Os direitos e garantias expressos
+nesta Constituição não excluem outros decorrentes do regime e dos
+princípios por ela adotados, ou dos tratados internacionais em que a
+República Federativa do Brasil seja parte”, e § 3.º, “Os tratados e
+convenções internacionais sobre direitos humanos que forem
+aprovados, em cada Casa do Congresso Nacional, em dois turnos,
+por três quintos dos votos dos respectivos membros, serão
+equivalentes às emendas constitucionais”.
+58 A eficácia dos direitos fundamentais não se restringe às
+relações entre os cidadãos e o poder público.JUSTIFICATIVA
+- CERTO. O tema da eficácia horizontal dos direitos fundamentais,
+também denominada eficácia privada ou externa dos direitos
+fundamentais, surge como contraponto à ideia de uma exclusiva
+eficácia vertical dos direitos fundamentais.
+No que se refere à segurança pública, julgue os itens
+subsecutivos.
+59 A polícia civil estadual deve ser dirigida por delegado de
+polícia de carreira e tem como atribuições apurar infrações
+penais bem como prevenir e reprimir o tráfico ilícito de
+entorpecentes.
+JUSTIFICATIVA - ERRADO. Conforme o artigo 144, § 4.º, da
+Constituição Federal de 1988, às polícias civis, dirigidas por
+delegados de polícia de carreira, incumbem, ressalvada a
+competência da União, as funções de polícia judiciária e a apuração
+de infrações penais, exceto as militares. Por outro lado, o § 1.º,
+inciso II, prevê que a polícia federal destina-se a prevenir e reprimir
+o tráfico ilícito de entorpecentes e drogas afins, o contrabando e o
+descaminho. Portanto, cabe à polícia civil a investigação e a
+apuração de infrações penais, exceto as militares e aquelas de
+competência da polícia federal.
+60 O exercício do direito de greve é vedado aos policiais civis
+que atuem diretamente na área de segurança
+pública.JUSTIFICATIVA - CERTO. O exercício do direito de
+greve está proibido aos policiais que trabalham na segurança
+pública, já que “as atividades das quais dependam a manutenção da
+ordem pública, segurança pública e a administração da justiça
+devem ser prestadas plenamente em sua totalidade, por isso os
+órgãos de segurança pública não podem fazer greve”.
+CEBRASPE – PCDF-AGENTE – Aplicação: 2021
+No que diz respeito à aplicação do Direito Penal, julgue os
+próximos itens.
+61 A competência para julgar crimes ocorridos dentro de
+embaixadas estrangeiras situadas em Brasília é, em
+princípio, da justiça brasileira.
+JUSTIFICATIVA - CERTO. Apesar da existência das regras de
+imunidade diplomática e consular, estas só têm validade com
+relação às pessoas, e não com os lugares. Dessa forma, a
+competência para julgar os fatos é brasileira. A título de
+esclarecimento, confira a decisão que trata da competência da
+Justiça Estadual na hipótese de um crime de invasão da embaixada
+americana: AgRg no CC 133.092-RS, Rel. min. Maria Thereza de
+Assis Moura, julgado em 23.4.2014.
+62 Ocorre abolitio criminis quando o tipo penal é revogado por
+outra norma, e a norma revogadora desloca o caráter
+criminoso do fato para outro tipo penal recém-criado.
+JUSTIFICATIVA - ERRADO. Quando um tipo penal é revogado
+por outra norma que desloque o caráter criminoso do fato para outro
+tipo penal recém-criado, tem-se um caso do princípio da
+continuidade normativo-típica, conf. o HC 187.471/AC, Rel.
+Ministro GILSON DIPP, QUINTA TURMA, julgado em
+20.10.2011, DJe 04.11.2011.
+63 O dia da prisão do indiciado não é computado para o cálculo
+da pena, uma vez que as frações de dia devem ser
+desprezadas.
+JUSTIFICATIVA - ERRADO. O Código Penal, em seu artigo 10,
+informa que o dia do começo inclui-se no cômputo do prazo. Já o
+artigo 11 dispõe que “Desprezam-se nas penas privativas de
+liberdade e nas restritivas de direitos, as frações de dia, e, na pena
+de multa, as frações de cruzeiro”. Entretanto, como forma de
+coadunar os dois artigos, as horas do primeiro dia são computadas
+como dia inteiro, agindo-se, assim, em favor do acusado. No
+julgamento do RHC 83.539, o STJ deu esse mesmo entendimento
+em outra situação, conf. em RHC 83.539/SC, Rel. Ministro JOEL
+ILAN PACIORNIK, QUINTA TURMA, julgado em 11.12.2018,
+DJe 19.12.2018.
+64 Quando a lei penal tiver validade para determinado período
+de tempo, o fato praticado durante esse período continuará a
+ser punível mesmo após o término de vigência da
+lei.JUSTIFICATIVA - CERTO. Quando uma lei tiver validade por
+um determinado período, ela será, na verdade, uma lei temporária,
+aplicando-se o artigo 3.º, o qual dispõe que “A lei excepcional ou
+temporária, embora decorrido o período de sua duração ou cessadas
+as circunstâncias que a determinaram, aplica-se ao fato praticado
+durante sua vigência”.
+No que se refere aos crimes previstos na legislação penal, julgue
+os itens a seguir.
+65 Responderá pelo crime de lesão corporal seguida de morte o
+agente que não quis o resultado morte nem assumiu o risco
+de produzi-lo.
+JUSTIFICATIVA - CERTO. É o caso do crime preterdoloso lesão
+corporal seguida de morte, uma vez que houve dolo na conduta
+antecedente e culpa no resultado ocorrido.
+Código Penal - Lesão corporal
+“Art. 129. Ofender a integridade corporal ou a saúde de outrem:
+Pena - detenção, de três meses a um ano. Lesão corporal seguida de
+morte § 3° Se resulta morte e as circunstâncias evidenciam que o
+agente não quis o resultado, nem assumiu o risco de produzi-lo:
+Pena - reclusão, de quatro a doze anos.”
+66 O crime de receptação é punível ainda que o autor do crime
+que originou a coisa seja isento de pena.
+JUSTIFICATIVA - CERTO. O crime de receptação é autônomo em
+relação ao crime anterior.
+Código Penal - Receptação
+“Art. 180 - Adquirir, receber, transportar, conduzir ou ocultar, em
+proveito próprio ou alheio, coisa que sabe ser produto de crime, ou
+influir para que terceiro, de boa-fé, a adquira, receba ou oculte:
+Pena - reclusão, de um a quatro anos, e multa. § 4º - A receptação é
+punível, ainda que desconhecido ou isento de pena o autor do crime
+de que proveio a coisa.”
+67 Os crimes hediondos são inafiançáveis e
+imprescritíveis.JUSTIFICATIVA - ERRADO. Os crimes
+hediondos prescrevem.
+Constituição Federal de 1988
+“[...]XLIIIa lei considerará crimes inafiançáveis e insuscetíveis de
+graça ou anistia a prática da tortura, o tráfico ilícito de
+entorpecentes e drogas afins, o terrorismo e os definidos como
+crimes hediondos, por eles respondendo os mandantes, os
+executores e os que, podendo evitá-los, se omitirem; [...]”
+68 Comete crime de prevaricação o agente que pratica ato de
+ofício, com infração de dever funcional, cedendo a pedido ou
+influência de outrem.JUSTIFICATIVA - ERRADO. A conduta
+descrita é uma espécie de corrupção passiva. Na prevaricação, o
+agente age por sentimento ou interesse pessoal.
+Código Penal
+“Art. 317 - Solicitar ou receber, para si ou para outrem, direta ou
+indiretamente, ainda que fora da função ou antes de assumi-la, mas
+em razão dela, vantagem indevida, ou aceitar promessa de tal
+vantagem: Pena – reclusão, de 2 (dois) a 12 (doze) anos, e multa. §
+2º - Se o funcionário pratica, deixa de praticar ou retarda ato de
+ofício, com infração de dever funcional, cedendo a pedido ou
+influência de outrem: Pena - detenção, de três meses a um ano, ou
+multa.
+Prevaricação Art. 319 - Retardar ou deixar de praticar,
+indevidamente, ato de ofício, ou praticá-lo contra disposição
+expressa de lei, para satisfazer interesse ou sentimento pessoal:
+Pena - detenção, de três meses a um ano, e multa.”
+Acerca da aplicação das normas processuais penais, julgue os
+itens subsequentes.
+69 Uma norma processual penal só terá aplicabilidade aos
+crimes que forem praticados após sua entrada em vigor.
+JUSTIFICATIVA - ERRADO. O Código de Processo Penal, em
+seu art. 2.º, prevê que “A lei processual penal aplicar-se-á desde
+logo, sem prejuízo da validade dos atos realizados sob a vigência da
+lei anterior”. Dessa forma, as normas processuais penais entram em
+vigor imediatamente e se aplicam aos fatos anteriores, não se
+utilizando a regra de retroatividade do direito penal.
+70 O indiciamento constitui mero juízo de possibilidade de
+autoria, não havendo a necessidade da existência de
+eventuais elementos informativos acerca da materialidade do
+crime.
+JUSTIFICATIVA - ERRADO. O indiciamento tem definição legal
+no inciso 6.º, do artigo 2.º, da Lei n.º 12.830/2013, que diz que: “O
+indiciamento, privativo do delegado de polícia, dar-se-á por ato
+fundamentado, mediante análise técnico-jurídica do fato, que
+deverá indicar a autoria, materialidade e suas circunstâncias”. Dessa
+forma, há necessidade de elementos mais objetivos sobre a autoria e
+a materialidade da conduta, conf. o HC 512.497.
+71 Os elementos informativos do inquérito podem servir como
+fundamentação em decreto condenatório no processo penal,
+ainda que não confirmados pelo contraditório judicial.
+JUSTIFICATIVA - CERTO. O artigo 155 do CPP restringiu o uso
+dos elementos informativos como prova, sendo um verdadeiro
+paradigma sobre o valor probatório do inquérito. Conforme o
+referido artigo, “O juiz formará sua convicção pela livre apreciação
+da prova produzida em contraditório judicial, não podendo
+fundamentar sua decisão exclusivamente nos elementos
+informativos colhidos na investigação, ressalvadas as provas
+cautelares, não repetíveis e antecipadas”. Assim, os elementos
+informativos podem servir como fundamentação, desde que não
+seja de forma exclusiva, salvo nas hipóteses trazidas pelo próprio
+artigo, conf. AgRg no AREsp 594.334/SP, Rel. Ministro GURGEL
+DE FARIA, QUINTA TURMA, julgado em 06.08.2015, DJe
+01.09.2015.
+CEBRASPE – PCDF-AGENTE – Aplicação: 2021
+72 Em se tratando de crimes de ação penal pública
+condicionada, o inquérito policial deverá ser iniciado por
+representação de membro do Ministério
+Público.JUSTIFICATIVA - ERRADO. O Ministério Público pode
+requisitar a instauração de inquéritos de ação penal pública (art. 5.º,
+II). Entretanto, com relação aos crimes em que a ação pública
+depender da representação, o § 4.º dispõe que: “O inquérito, nos
+crimes em que a ação pública depender de representação, não
+poderá sem ela ser iniciado.” Dessa forma, quem precisa
+representar é a vítima do crime ou seu representante legal, e não o
+membro do Ministério Público.
+No que se refere ao autor do fato criminoso e ao processo penal
+brasileiro, julgue os próximos itens.
+73 No caso de infração afiançável, a competência para conceder
+liberdade provisória ao preso é exclusiva do juiz.
+JUSTIFICATIVA - ERRADO. Quando a pena não for superior a
+quatro anos, o delegado pode arbitrar. Nos demais casos, a fiança
+caberá ao juiz.
+Código de Processo Penal
+“Art. 322 A autoridade policial somente poderá conceder fiança nos
+casos de infração cuja pena privativa de liberdade máxima não seja
+superior a 4 (quatro) anos.”
+74 Mesmo que não ocorra perseguição, haverá flagrante delito
+quando o agente for encontrado logo depois da infração com
+o instrumento do crime em situação em que se presuma ter
+sido ele o autor da infração.
+JUSTIFICATIVA - CERTO. Também é hipótese de flagrante
+delito.
+Código de Processo Penal
+“Art. 302 Considera-se em flagrante delito quem: I está
+cometendo a infração penal; IIacaba de cometê-la; III é perseguido,
+logo após, pela autoridade, pelo ofendido ou por qualquer pessoa,
+em situação que faça presumir ser autor da infração; IV é
+encontrado, logo depois, com instrumentos, armas, objetos ou
+papéis que façam presumir ser ele autor da infração.”
+75 Na citação do acusado de crime de menor potencial ofensivo
+deverá constar a necessidade de comparecimento do acusado
+acompanhado de advogado; a ausência deste caracterizará
+confissão ficta.
+JUSTIFICATIVA - ERRADO. Não há confissão ficta no processo
+penal brasileiro.
+Lei n.º 9.099/1995
+“Art. 68 Do ato de intimação do autor do fato e do mandado de
+citação do acusado, constará a necessidade de seu comparecimento
+acompanhado de advogado, com a advertência de que, na sua falta,
+ser-lhe-á designado defensor público.”
+76 O acusado que tiver praticado crime doloso contra a vida
+deverá ser julgado pelo tribunal do júri em votação
+sigilosa.JUSTIFICATIVA - CERTO. As votações do júri são
+sigilosas.
+Constituição Federal de 1988
+“Art. 5.º XXXVII I- é reconhecida a instituição do júri, com a
+organização que lhe der a lei, assegurados: a) a plenitude de defesa;
+b) o sigilo das votações; c) a soberania dos veredictos; d) a
+competência para o julgamento dos crimes dolosos contra a vida;
+[...]”
+Clara, praticante de uma religião de matriz africana, um
+dia, ao chegar à escola pública em que estuda no Distrito Federal
+usando um colar de contas típico de sua prática religiosa, foi
+impedida, pela diretora, de entrar na instituição. A diretora
+alegou que, ali, não era permitido entrar usando aquele tipo de
+colar. Na ocasião, a diretora exigiu que a estudante retirasse o
+adereço para poder entrar no estabelecimento de ensino.
+Considerando essa situação hipotética, julgue os itens a seguir.
+77 Embora o livre exercício de cultos religiosos seja assegurado
+pela Constituição da República Federativa do Brasil, como o
+Estado é laico, o ingresso de Clara com adereços religiosos
+em sua escola pode ser proibido.
+JUSTIFICATIVA - ERRADO. A primeira parte da afirmação está
+correta: o livre exercício de cultos religiosos é assegurado pela
+Constituição Federal de 1988, mas a segunda parte está errada: o
+fato de o Estado ser laico não é justificativa para discriminações
+raciais ou religiosas. Até poderia ser discutível a proibição de todo
+e qualquer adereço religioso de toda e qualquer religião, mas a
+proibição seletiva é certamente discriminatória.
+78 O direito à liberdade de consciência e de crença é
+considerado um direito fundamental de segunda
+geração.JUSTIFICATIVA - ERRADO. O direito à liberdade de
+consciência e de crença é um direito fundamental de primeira
+geração.
+79 Caso Clara considere que tenha sofrido discriminação e
+busque uma reparação de danos, ela terá de voltar-se
+exclusivamente contra a diretora da escola, pois, apesar de a
+escola ser pública, o Distrito Federal só poderia ser
+responsabilizado se a atitude da diretora estivesse em
+consonância com uma diretriz da Secretaria de Educação.
+JUSTIFICATIVA - ERRADO. União, estados, DF e municípios
+são responsáveis por violações de direitos humanos perpetrados por
+agentes públicos no exercício da função.
+No que se refere a direitos humanos na Constituição Federal de
+1988 (CF) e tratados internacionais sobre direitos humanos,
+julgue os itens subsequentes.
+80 Após a Emenda Constitucional n.º 45/2004, os tratados
+internacionais sobre direitos humanos que foram
+incorporados ao ordenamento jurídico seguindo-se o rito
+constitucionalmente previsto passaram a ser
+hierarquicamente superiores às leis e inferiores à CF.
+JUSTIFICATIVA - ERRADO. A EC n.º 45 de 2004 introduziu
+expressamente previsão constitucional — Art. 5.º, § 3.º da CF/88 —
+, no sentido de que “os tratados e convenções internacionais sobre
+direitos humanos que forem aprovados, em cada Casa do Congresso
+Nacional, em dois turnos, por três quintos dos votos dos respectivos
+membros, serão equivalentes às emendas constitucionais”. Assim,
+atendido o rito constitucional para a incorporação dos tratados
+internacionais sobre direitos humanos, eles passam a ter hierarquia
+constitucional, não sendo inferiores à norma magna.
+81 Uma pessoa presa e encaminhada a uma unidade policial terá
+o direito de comunicar sua prisão a um membro da sua
+família ou, desde que explique a sua escolha, a outra pessoa
+que não seja seu familiar.
+JUSTIFICATIVA - ERRADO. De acordo com o inciso LXII, do
+Art. 5.º, da CF/88, “a prisão de qualquer pessoa e o local onde se
+encontre serão comunicados imediatamente ao juiz competente e à
+CEBRASPE – PCDF-AGENTE – Aplicação: 2021
+família do preso ou à pessoa por ele indicada”. Portanto, inexiste a
+necessidade de justificativa para que a comunicação da prisão seja
+feita para qualquer outra pessoa que não seja um familiar.
+Com relação à Política Nacional de Direitos Humanos, julgue o
+item seguinte.
+82 Os Programas Nacionais de Direitos Humanos, que fazem
+parte da Política Nacional de Direitos Humanos, apresentam
+compromissos internacionais assumidos pelo Brasil em
+relação à temática dos direitos humanos, mas não preveem
+tipificações penais ou sanções a serem impostas aos
+infratores de suas diretrizes.JUSTIFICATIVA - CERTO. Dentro
+da Política Nacional de Direitos Humanos, existem os Programas
+Nacionais de Direitos Humanos. Esses Programas — atualmente
+em vigor o PNDH-3 — apresentam eixos orientadores para o Poder
+Público e diretrizes de ações que decorrem, entre outros, de
+compromissos interacionais assumidos pelo Brasil no âmbito dos
+direitos humanos e, de fato, não apresentam tipificações penais ou
+sanções a serem aplicadas a quem as descumpra.
+Tendo a figura precedente como referência inicial, julgue os
+itens a seguir.
+83 Diferentemente do que ocorria nas primeiras arquiteturas
+computacionais, em que as interrupções eram utilizadas para
+melhorar a eficiência do processamento, os computadores e
+os sistemas operacionais contemporâneos não utilizam mais
+o tratador de interrupção, pois, além de os dispositivos de
+E/S serem mais velozes e acompanharem os ciclos de
+instruções do processador sem desperdício de tempo, há
+também a execução em multithread.
+JUSTIFICATIVA - ERRADO. Ainda que exista algum overhead
+envolvido nesse processo, instruções extras precisam ser executadas
+(no tratador de interrupção) para determinar a natureza da
+interrupção e decidir sobre a ação apropriada. Apesar disso, devido
+à quantidade de tempo relativamente grande que seria desperdiçada
+pela simples espera por uma operação de E/S, o processador pode
+ser empregado de modo muito mais eficiente com o uso de
+interrupções. Praticamente todos os computadores oferecem um
+mecanismo por meio do qual outros módulos (E/S, memória)
+podem interromper o processamento normal do processador. As
+interrupções são fornecidas, primeiramente, como um modo de
+melhorar a eficiência do processamento. Por exemplo, a maioria
+dos dispositivos externos é muito mais lenta do que o processador.
+Então, suponha que o processador esteja transferindo dados a uma
+impressora usando o esquema de ciclo de instrução e que, após cada
+operação de escrita, o processador deva parar e permanecer ocioso
+até que a impressora o alcance. A extensão dessa pausa pode estar
+na ordem de muitas centenas ou mesmo em milhares de ciclos de
+instrução que não envolvam memória. Claramente, esse é um
+grande desperdício de uso do processador.
+84 Caso o programa do usuário fosse compatível somente com
+o Linux, seria impossível executá-lo em um Sistema
+Operacional Windows 10 utilizando-se o Hyper-V da
+Microsoft, visto que este não suporta máquinas virtuais
+Linux.
+ERRADO. O Hyper-V dá suporte a dispositivos emulados e Hyper-
+V específicos para máquinas virtuais Linux e FreeBSD. Ao
+executar com dispositivos emulados, nenhum software adicional é
+necessário.
+Uma agente, a partir do computador de sua casa, necessitava
+acessar, com segurança, os serviços de PaaS na nuvem, com
+criptografia, utilizando a Internet pública como meio de
+comunicação entre essas localidades. Para tanto, criou-se uma
+VPN (virtual private network) da Internet pública, a fim de
+estabelecer a conexão entre as localidades e, para prover o sigilo,
+criptografou-se o referido tráfego antes de ele entrar na Internet
+pública.
+Considerando o diagrama e a situação hipotética apresentados,
+julgue os itens subsecutivos.
+85 A solução descreve corretamente o uso da VPN como meio
+de prover segurança no tráfego, mas torna-se inviável nessa
+situação, pois uma VPN não pode ser utilizada para acesso a
+serviço do tipo PaaS como o descrito.
+JUSTIFICATIVA - ERRADO. Poderia ser utilizada, pois, em vez
+de implementar e manter uma rede privada, hoje muitas instituições
+criam VPNs em cima da internet pública. Com uma VPN, o tráfego
+interdepartamental é enviado por meio da internet pública, e não de
+uma rede fisicamente independente. Mas, para prover sigilo, esse
+tráfego é criptografado antes de entrar na internet pública. Isso
+serve para PaaS, SaaS ou IaaS. VPN é uma ferramenta
+extremamente poderosa para a segurança das informações pessoais,
+mas muitos usuários ainda desconhecem o recurso. O acrônimo,
+que representa uma “Rede Privada Virtual” (Virtual Private
+Network), permite o tráfego de dados de forma segura e também
+permite o acesso a uma rede interna de uma empresa, mesmo que o
+usuário esteja trabalhando em casa, por exemplo.
+86 Caso o acesso fosse realizado por meio da VPN para o SaaS,
+por exemplo, para um webmail, os emails estariam imunes a
+vírus, pois, em um tunelamento criptográfico, o tráfego é,
+necessariamente e continuadamente, analisado por antivírus.
+JUSTIFICATIVA - ERRADO. Não ficam imunes ao vírus, pois,
+ainda que o tunelamento seja uma técnica utilizada pela maioria das
+VPNs (Redes Virtuais Privadas), esse é um processo que
+basicamente coloca cada pacote de informação enviado dentro de
+outro pacote, criando uma espécie de envoltório. Esse
+encapsulamento apenas é compreendido pelo emissor e pelo
+receptor, sendo completamente transparente, uma vez que o
+empacotamento e o desempacotamento são realizados na porta de
+saída, e não no computador. Dependendo do problema tratado, essa
+CEBRASPE – PCDF-AGENTE – Aplicação: 2021
+técnica é utilizada com objetivos distintos. Nesse tipo de VPN, não
+há necessariamente o uso de antivírus. Logo não seriam imunes.
+Julgue o próximo item, relativo a aplicativos e procedimentos
+associados à Internet.
+87 Caso se deseje pesquisar, no Google, exatamente a frase
+“operação apate” (entre aspas), restringindo-se a pesquisa ao
+sítio da PCDF, em <https://www.pcdf.df.gov.br>, mas
+excluindo-se as páginas que contenham a palavra “drogas”
+(sem aspas), a pesquisa deverá ser feita conforme
+apresentado a seguir.
+"operação apate" -drogas site:pcdf.df.gov.br
+JUSTIFICATIVA - CERTO. "operação apate" -drogas
+site:pcdf.df.gov.br
+Excluir palavras da sua pesquisa: coloque - antes de uma palavra
+que você deseja omitir. Por exemplo, jaguar speed -car
+Pesquise uma correspondência exata: coloque uma palavra ou frase
+entre aspas. Por exemplo, "tallest building",.
+Pesquise um sítio específico: coloque " site:" antes de um sítio ou
+domínio. Por exemplo, site:youtube.com ou site:.gov.
+Com relação a sistemas operacionais e planilhas, julgue os itens a
+seguir.
+88 No sistema operacional Android, os aplicativos não podem
+interagir entre si e têm acesso limitado ao sistema
+operacional, ou seja, o aplicativo X que tentar fazer algo
+malicioso, como ler os dados do aplicativo Y, será impedido
+de fazê-lo. Com exceção de uma pequena quantidade de
+código do sistema operacional Android, todo o código acima
+do kernel do Linux é restrito a application sandbox.
+JUSTIFICATIVA - CERTO. Com exceção de uma pequena
+quantidade de código do sistema operacional Android em execução
+como raiz, todo o código acima do kernel do Linux é restrito pelo
+Application Sandbox.
+https://source.android.com/security
+O Android usa o UID para configurar uma caixa de proteção de
+aplicativos no nível do kernel. O kernel reforça a segurança entre
+aplicativos e o sistema no nível do processo por meio de recursos
+padrão do Linux, como IDs de usuário e grupo atribuídos a
+aplicativos. Por padrão, os aplicativos não podem interagir entre si
+e têm acesso limitado ao sistema operacional. Se o aplicativo A
+tentar fazer algo malicioso, como ler os dados do aplicativo B ou
+discar o telefone sem permissão, será impedido de fazê-lo, porque
+não possui os privilégios de usuário-padrão apropriados. O sandbox
+é simples, auditável e baseado na separação de processos e
+permissões de arquivo ao estilo UNIX de décadas.
+89 A planilha a seguir apresenta o total de crimes cometidos nas
+regiões X e Y.
+Caso deseje, com base nesses dados, obter a média de todos
+os crimes, independentemente da região onde eles foram
+cometidos, e inseri-la na célula D4, o usuário deverá utilizar
+a seguinte fórmula.
+=MÉDIA(B2:C3)JUSTIFICATIVA - CERTO. =MÉDIA(B2:C3)
+Com relação a mineração de dados, aprendizado de máquina e
+aplicações Python, julgue os itens a seguir.
+90 A detecção de novos tipos de fraudes é uma das aplicações
+comuns da técnica de modelagem descritiva da mineração de
+dados, a qual viabiliza o mapeamento rápido e preciso de
+novos tipos de golpes por meio de modelos de classificação
+de padrões predefinidos de fraudes.
+JUSTIFICATIVA - ERRADO. A detecção de fraudes é uma das
+aplicações da técnica “detecção de anomalias” da mineração de
+dados.
+Detecção de anomalia
+“A detecção de anomalias pode ser vista como o outro lado do
+cluster — ou seja, encontrar instâncias de dados que são incomuns
+e não se enquadram em nenhum padrão estabelecido. A detecção de
+fraude é um exemplo de detecção de anomalias. Embora a detecção
+de fraude possa ser vista como um problema para a modelagem
+preditiva, a relativa raridade de transações fraudulentas e a
+velocidade com que os criminosos desenvolvem novos tipos de
+fraude significam que qualquer modelo preditivo provavelmente
+terá baixa precisão e se tornará rapidamente desatualizado. Assim, a
+detecção de anomalias se concentra em modelar o que é um
+comportamento normal para identificar transações incomuns.”
+Modelagem descritiva
+“A modelagem descritiva, ou clustering, também divide os dados
+em grupos. Com o agrupamento, no entanto, os grupos apropriados
+não são conhecidos com antecedência; os padrões descobertos pela
+análise dos dados são usados para determinar os grupos.”
+91 Uma das aplicações de Python é o aprendizado de máquina,
+que pode ser exemplificado por um programa de computador
+que aprende com a experiência de detectar imagens de armas
+e de explosivos em vídeos, tendo seu desempenho medido e
+melhorado por meio dos erros e de acertos decorrentes da
+experiência de detecção.
+JUSTIFICATIVA - CERTO. O exemplo apresentado enquadra-se
+na definição atual de aprendizado de máquina.
+“O que é aprendizado de máquina? Duas definições de aprendizado
+de máquina são oferecidas. Arthur Samuel o descreveu como: “o
+campo de estudo que dá aos computadores a capacidade de
+aprender sem serem explicitamente programados”. Essa é uma
+definição mais antiga e informal.
+Na definição mais moderna, “um programa de computador aprende
+com a experiência E com relação a alguma classe de tarefas T e
+medida de desempenho P, se seu desempenho nas tarefas em T,
+conforme medido por P, melhora com a experiência E.
+Por exemplo, jogar damas.
+E = a experiência de jogar muitos jogos de damas
+T = a tarefa de jogar damas.
+P = a probabilidade de o programa vencer o próximo jogo.”
+Considerando que a documentação de referência é imprescindível
+para garantir a usabilidade de uma API, julgue o próximo item.
+92 A documentação de uma biblioteca de funções de uma API
+construída em linguagem procedural deve incluir uma
+descrição das estruturas de dados das quais depende; uma
+descrição das propriedades de cada uma das funções; e
+eventuais restrições de acessibilidade e visibilidade.
+JUSTIFICATIVA - CERTO.
+“6.1 Documentação de referência da API
+A documentação de referência para uma API é parte intrínseca de
+qualquer API, e sem ela a API é inutilizável. Cada aspecto da API,
+não importa o quão trivial, deve ser declarado explicitamente.
+Quando uma API documenta uma biblioteca de funções em uma
+linguagem procedural, ela deve incluir:
+• uma descrição de todas as estruturas de dados de que depende
+• uma descrição de todas as assinaturas de funções, incluindo:
+• nomes de funções
+• nomes de parâmetros de função (quando aplicável) e tipos
+• tipo de retorno para as funções
+• para cada parâmetro, se o parâmetro for possivelmente
+modificável dentro da função
+Região/Crime Furto Roubo média
+X 90 80 Y
+70 60 média 75
+CEBRASPE – PCDF-AGENTE – Aplicação: 2021
+• uma descrição do tratamento de qualquer condição de erro
+• pré e pós-condições ou invariantes
+• de forma mais geral, como o estado muda após a execução da
+função
+• possíveis efeitos colaterais
+• qualquer restrição de acessibilidade ou visibilidade.”
+A respeito de metadados de arquivos, julgue o item subsecutivo.
+93 Embora metadados de arquivos de imagens produzidas por
+câmeras digitais possam ser lidos e extraídos por ferramentas
+especializadas, eles não podem ser editados.JUSTIFICATIVA
+- ERRADO. Metadados podem ser lidos, editados ou removidos
+com a utilização de ferramentas especializadas adequadas.
+Sobre a teoria da informação, julgue os itens que se seguem.
+94 A eficiência na representação de dados relaciona-se à
+codificação de fonte, cujo objetivo é remover redundâncias
+no conteúdo da informação e, com isso, reduzir o tamanho
+da mensagem.
+JUSTIFICATIVA - CERTO.
+“Eficiência de representação: codificação de fonte
+Em artigos, discute-se a codificação de fonte, que trata da
+representação eficiente de dados. Hoje, o termo é sinônimo de
+compactação de dados. O objetivo básico da codificação de fonte é
+remover a redundância nas informações para tornar a mensagem
+menor. Em sua exposição, ele discute um método sem perdas de
+compactar dados na fonte, usando um código de bloco de taxa
+variável, mais tarde chamado de código de Shannon-Fano.”
+95 Embora não haja conceitos únicos para dados e informação,
+é possível afirmar que os dados são matéria-prima para a
+informação.
+JUSTIFICATIVA - CERTO. Há muitos conceitos diferentes para
+dados, informação e conhecimento. Entretanto, é comumente aceita
+a ideia de que os dados são matéria prima para conhecimento e
+informação.
+“Fatos desorganizados e não processados, números brutos, figuras,
+imagens, palavras, sons, derivados de observações ou medições.
+Normalmente, os dados são de natureza estática, um conjunto de
+fatos discretos e objetivos sobre eventos.
+Observa que dados não são conhecimento. Os dados são a matéria-
+prima para a criação do conhecimento. Não há significado inerente
+aos dados. Dados são matéria-prima para informação.
+Ao agregar valor, os dados são transformados em informação, que
+tem significado, relevância e propósito.
+Acerca de bancos de dados relacionais, julgue o item
+subsequente.
+96 De acordo com a primeira forma normal do modelo
+relacional, atributos compostos por vários valores são
+representados diretamente em uma tupla e em suas relações
+nas tabelas do banco de dados.JUSTIFICATIVA - ERRADO.
+“Valores e NULLs nas tuplas.
+Cada valor em uma tupla é um valor atômico; ou seja, não é
+divisível em componentes dentro da estrutura do modelo relacional
+básico. Consequentemente, os atributos compostos e com vários
+valores ... não são permitidos. Esse modelo às vezes é chamado de
+modelo relacional plano. Grande parte da teoria por trás do modelo
+relacional foi desenvolvida com essa suposição em mente, que é
+chamada de primeira forma normal. Portanto, os atributos de vários
+valores devem ser representados por relações separadas, e os
+atributos compostos são representados apenas por seus atributos de
+componentes simples no modelo relacional básico.”
+Considere que uma amostra aleatória simples de tamanho
+𝑛 = 10, representada como 𝑋1, … , 𝑋10, seja retirada de uma
+população uniformemente distribuída no intervalo [𝑎, 𝑏],
+em que 𝑎 e 𝑏 são parâmetros desconhecidos, tais que
+0 < 𝑎 < 𝑏. Com respeito a essa população, a média
+amostral 𝑋
+̅ = (𝑋1 + ⋯ + 𝑋10)/10 e a variância amostral
+𝑆2
+= ∑ (𝑋𝑗 − 𝑋
+̅)2
+/9
+10
+𝑗=1 , julgue os itens que se seguem.
+97 O valor esperado da média amostral 𝑋
+̅ é igual a 𝑏/2.
+JUSTIFICATIVA - ERRADO. O valor esperado de 𝑋
+̅ corresponde
+à média populacional, ou seja, (𝑎 + 𝑏)/2.
+98 𝑋
+̅ e 𝑆2
+são estatísticas não correlacionadas.
+ITEM ANULADO.
+99 A variância populacional é (𝑏 − 𝑎)2
+/12.
+JUSTIFICATIVA - CERTO. O segundo momento central de uma
+distribuição uniforme no intervalo [𝑎, 𝑏] é
+𝑏3−𝑎3
+3(𝑏−𝑎)
+−
+(𝑎+𝑏)2
+4
+=
+(𝑏−𝑎)2
+12
+.
+Consequentemente, a variância populacional é (𝑏 − 𝑎)2
+/12.
+100 Se 𝜇 denota a média populacional, então
+𝑋
+̅−𝜇
+𝑆/√10
+segue uma
+distribuição t de Student.
+ITEM ANULADO.
+101 A variância de 𝑋
+̅ é igual a 𝑆2
+.
+ITEM ANULADO.
+102 Se 𝜇 denota a média populacional, então P(𝑋
+̅ = 𝜇) = 0.
+JUSTIFICATIVA - CERTO. Como a distribuição uniforme é
+contínua, 𝑋
+̅ também é variável aleatória contínua.
+Consequentemente, P(𝑋
+̅ = 𝑥) = 0, para qualquer valor real 𝑥.
+Em uma pesquisa de campo, realizada por meio de
+amostragem aleatória simples, mediram-se as alturas de
+moradores masculinos adultos de determinado município. Os
+pesquisadores resolveram aproximar a distribuição de alturas por
+uma normal. Eles estimaram os parâmetros da normal por meio
+do método de máxima verossimilhança.
+Considerando essa situação hipotética, julgue os itens a seguir.
+103 Para estimar pontualmente os parâmetros da distribuição
+normal, recomenda-se a utilização de outras propriedades da
+amostra, além da média e da variância das alturas.
+JUSTIFICATIVA - ERRADO. A média e a variância são
+estatísticas suficientes para a estimação dos parâmetros da Normal
+por Máxima Verossimilhança.
+104 A amostragem estratificada por faixas de renda familiar
+quando criança possibilitaria uma estimação intervalar mais
+precisa dos parâmetros da distribuição normal.
+JUSTIFICATIVA - CERTO. A amostragem estratificada permite
+uma estimação mais precisa do que a amostragem aleatória simples.
+CEBRASPE – PCDF-AGENTE – Aplicação: 2021
+Um remédio para baixar a pressão arterial foi testado
+em pessoas com hipertensão. O referido medicamento foi
+comparado a outro medicamento que já estava em uso no
+mercado, por meio de amostragens aleatórias simples. Um teste t
+foi implementado para verificar se a pressão arterial dos testados
+baixava mais, em média, com o uso do novo remédio. Os
+pesquisadores escolheram um nível de significância de 0,01. Se o
+remédio baixasse a pressão arterial em mais que certa quantidade,
+p, o fabricante mudaria sua linha de produção para produzir o
+novo remédio. A potência do teste para detectar uma redução
+dessa quantidade, p, foi 0,9.
+Com relação a essa situação hipotética, julgue os itens que se
+seguem.
+105 Se o verdadeiro valor da redução média de pressão do novo
+remédio fosse igual a p, então existiria uma chance de 90%
+de o teste ter detectado essa diferença.
+JUSTIFICATIVA - CERTO. A potência de um teste é a
+probabilidade de detectar uma dada diferença média, dado que essa
+diferença existe.
+106 Se o nível de significância fosse aumentado para 0,05, a
+potência do teste diminuiria.
+JUSTIFICATIVA - ERRADO. Ao aumentar o nível de
+significância, o teste rejeita mais e, consequentemente, aumenta a
+potência.
+107 Se fosse aumentado o tamanho da amostra, seria possível
+diminuir o nível de significância e aumentar a potência do
+teste.
+JUSTIFICATIVA - CERTO. O aumento do tamanho da amostra
+torna a distribuição amostral mais estreita, o que permite reduzir o
+nível de significância e aumentar a potência do teste.
+Determinado pesquisador reuniu dados de vários
+municípios brasileiros e estimou um modelo de regressão linear
+múltipla por mínimos quadrados ordinários. A variável
+dependente foi a taxa de homicídios, e as variáveis independentes
+incluíam variáveis, como, por exemplo, PIB per capita, média de
+anos de estudo, índice de Gini e outras variáveis
+socioeconômicas. Após a estimação, o pesquisador calculou a
+correlação entre os resíduos e as variáveis independentes e notou
+que essas correlações foram iguais a zero.
+Com referência a essa situação hipotética, julgue o próximo item.
+108 A ausência de correlação entre as variáveis independentes e
+os resíduos da regressão mostra que as variáveis
+independentes são exógenas.JUSTIFICATIVA - ERRADO. A
+mecânica de cálculo dos coeficientes de Mínimos Quadrados
+Ordinários faz que os resíduos não sejam correlacionados com as
+variáveis independentes. Então, esse fato de não correlação não traz
+informação sobre o fato de as variáveis independentes serem ou não
+exógenas.
+No que se refere aos conceitos fundamentais da ciência contábil e
+às modificações patrimoniais, julgue os itens seguintes.
+109 A contabilidade foca nos grupos de contas destinadas ao
+registro dos eventos que afetam o patrimônio da entidade
+contábil.
+JUSTIFICATIVA - ERRADO. A contabilidade é a ciência que tem
+por objeto o patrimônio da entidade contábil, e não as contas que
+representam esse patrimônio.
+110 Se, antes da apuração do resultado do exercício corrente,
+uma entidade tivesse ativo total de R$ 150 mil, obrigações
+com terceiros de R$ 125 mil e patrimônio líquido de
+R$ 30 mil, então o resultado do exercício dessa entidade
+seria um prejuízo.
+JUSTIFICATIVA - CERTO. Pela equação fundamental do
+patrimônio, AC = PC + PL. Como 150 < (125 + 30), então o
+resultado do exercício é um prejuízo de R$ 5 mil.
+111 O pagamento de um título com juros é um fato modificativo,
+pois reduz o montante do patrimônio, o que gera uma
+despesa; no entanto, alguns fatos aumentam ou diminuem o
+patrimônio sem que, simultaneamente, seja gerada qualquer
+receita ou despesa.
+JUSTIFICATIVA - CERTO. É o caso dos aportes de capital e das
+retiradas de capital, que aumentam ou diminuem o patrimônio da
+entidade, mas não geram receita ou despesa.
+caixa R$ 500
+bancos conta movimento R$ 2.500
+impostos a recolher R$ 400
+empréstimos a pagar R$ 2.000
+juros passivos a transcorrer R$ 200
+depreciação acumulada R$ 500
+capital social R$ 2.000
+duplicatas descontadas R$ 750
+instalações R$ 500
+veículos R$ 2.000
+reserva para contingências R$ 350
+ações em tesouraria R$ 280
+Considere que tenham sido selecionadas algumas contas
+integrantes do plano de contas de determinada companhia,
+conforme especificado na tabela precedente. Com relação a esse
+rol de contas, julgue os itens subsequentes.
+112 O número de contas credoras é igual ao número de contas
+devedoras.
+JUSTIFICATIVA - CERTO. A lista é composta por seis contas
+devedoras e seis credoras. São devedoras caixa, bancos conta
+movimento, juros passivos a transcorrer, instalações, veículos e
+ações em tesouraria. As demais são credoras.
+113 Para que um plano de contas seja considerado completo,
+além do rol de contas, ele deve conter a função, o
+funcionamento, o método de encerramento e o método de
+demonstração dessas contas, acompanhas dos seus
+respectivos saldos.
+JUSTIFICATIVA - ERRADO. Os saldos das contas não integram o
+plano de contas, mas, sim, razonete, balancete e demonstrativos
+contábeis.
+114 O registro contábil da baixa de uma duplicata descontada não
+quitada, com os juros correspondentes, pode ser realizado
+por meio de uma partida de segunda fórmula.
+JUSTIFICATIVA - ERRADO. A baixa de uma duplicata
+descontada não quitada é feita a crédito da conta Bancos Conta
+Movimento, com débito nas contas Duplicatas Descontadas e
+Despesa com Encargos Financeiros. Dois débitos e um crédito
+caracteriza uma partida de terceira fórmula.
+Acerca dos reflexos de determinados eventos contábeis sobre o
+patrimônio/resultado das empresas, julgue os itens a seguir.
+115 O registro do imposto de renda retido na fonte, advindo da
+folha de pagamento, proporcionará um aumento no passivo
+circulante da empresa no momento do reconhecimento da
+despesa com salários.
+JUSTIFICATIVA - CERTO. A contabilização da folha de
+pagamento reflete o valor que será pago ao funcionário/empregado
+e os respectivos tributos a serem recolhidos aos cofres públicos no
+momento de seu reconhecimento. Assim, o registro do imposto de
+renda retido na fonte proporcionará uma redução no valor bruto dos
+salários e um aumento nas obrigações da empresa — passivo.
+CEBRASPE – PCDF-AGENTE – Aplicação: 2021
+116 A contabilização da variação monetária ativa, advinda de
+operações de crédito em moeda estrangeira, fará que o
+resultado do exercício seja reduzido no mês em que a
+variação ocorrer.
+JUSTIFICATIVA - ERRADO. A variação monetária ativa advém
+de uma operação com moeda estrangeira que proporcionou um
+aumento no resultado do exercício, e não uma redução. A variação
+passiva é responsável pela redução do resultado do exercício.
+No que se refere ao registro contábil e aos seus reflexos nos
+componentes da demonstração do resultado e do balanço
+patrimonial das empresas, julgue os itens subsequentes.
+117 A provisão para crédito de liquidação duvidosa de curto
+prazo é responsável pela evidenciação da expectativa da
+empresa em receber de seus clientes. A reversão do valor
+registrado na conta de provisão proporcionará um aumento
+no resultado do exercício e um aumento no saldo do ativo
+circulante.
+JUSTIFICATIVA - CERTO. A baixa implica débito da provisão,
+que elimina uma conta retificadora de ativo circulante, e crédito no
+resultado do exercício, que aumenta o lucro. Assim, a provisão para
+crédito de liquidação duvidosa de curto prazo é responsável pela
+evidenciação da expectativa da empresa em receber de seus
+clientes. A baixa da provisão proporcionará um aumento no
+resultado do exercício e um aumento no saldo do ativo circulante.
+118 A baixa de um bem que tenha sido totalmente depreciado e
+para o qual não tenha havido previsão de valor residual não
+afetará o resultado do exercício, tampouco o saldo do grupo
+de contas do ativo do qual aquele bem faça parte.
+JUSTIFICATIVA - CERTO. A baixa do bem totalmente
+depreciado implica, necessariamente, eliminação de sua
+evidenciação. Tal situação não afetará o resultado, tampouco o
+balanço patrimonial. Nesses casos, ocorre um débito na depreciação
+acumulada e um crédito no respectivo bem.
+No que diz respeito às operações típicas de uma empresa e ao seu
+registro/evidenciação, julgue os itens subsecutivos.
+119 O pagamento antecipado dos encargos financeiros advindos
+de um empréstimo plurianual captado no ano fiscal anterior
+reduzirá o lucro do exercício no ano fiscal anterior, sem
+impacto sobre os períodos fiscais subsequentes.
+JUSTIFICATIVA - ERRADO. A contabilização de captação de
+empréstimos com o pagamento antecipado de encargos gera o
+registro dos encargos/juros a pagar, que, por sua vez, impactará
+tanto o balanço patrimonial quanto o resultado do exercício nos
+períodos fiscais subsequentes.
+120 O desconto financeiro concedido pela antecipação do
+recebimento de aluguéis, já registrados na contabilidade da
+empresa em mês anterior, proporcionará uma redução no
+valor recebido pela empresa, sem impacto sobre o resultado
+do exercício apurado no mês da concessão do
+desconto.JUSTIFICATIVA - ERRADO. A contabilização de
+desconto financeiro reduzirá o valor recebido pela empresa e
+também seu resultado do exercício. O correto registro implica um
+débito na conta de desconto financeiro concedido — resultado do
+exercício — e um crédito em contas a pagar — ativo.
+Espaço livre
+
