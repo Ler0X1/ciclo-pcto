@@ -15,6 +15,8 @@ Fonte: cadernos e gabaritos oficiais publicados pelo Cebraspe (cdn.cebraspe.org.
 | 2021_PC-AL_agente.txt | PC-AL 2021 – Agente | 120 itens C/E |
 | 2021_PC-SE_agente.txt | PC-SE 2021 – Agente | 100 itens C/E + gabarito definitivo |
 
+`discursivas_2026.txt`: temas, comandos e padrão de resposta das discursivas da PC-MA 2026 (Oficial Investigador) e da PC-AL 2026 (Agente).
+
 `classificacao.py`: assunto de cada questão/item das 9 provas (base das estrelas e porcentagens do app).
 
 Observações:
